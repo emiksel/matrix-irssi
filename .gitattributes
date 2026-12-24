@@ -1,5 +1,5 @@
 * text=auto
-*.pl -text
+*.pl -text linguist-language=Perl
 *.sha256 -text
 SHA256SUMS -text
 website/** -text
