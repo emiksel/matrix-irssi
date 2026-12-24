@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050807">
+  <meta name="description" content="MATRIX 5.2.0 FINAL by mxl adds a mouse-driven sidebar, nicklist, effects and a unified inbox to Irssi. Try the interactive IRC demo or download the Perl script.">
+  <meta name="author" content="mxl">
+  <link rel="canonical" href="https://matrix.ipv4.pl/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/DMMono_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MATRIX 5.2.0 FINAL for Irssi">
+  <meta property="og:description" content="Experience IRC differently. Explore the interactive terminal, watch the release film and install MATRIX in Irssi.">
+  <meta property="og:image" content="https://matrix.ipv4.pl/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MATRIX 5.2.0 FINAL for Irssi, a terminal interface by mxl">
+  <meta property="og:url" content="https://matrix.ipv4.pl/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MATRIX 5.2.0 FINAL · A mouse-driven IRC interface for Irssi</title>
+  <link rel="stylesheet" href="styles.css?v=520-2">
+  <link rel="stylesheet" href="demo.css?v=520-2">
+  <script defer src="demo.js?v=520-2"></script>
+  <script defer src="site.js?v=520-2"></script>
+</head>
+<body id="top">
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 6M4 3v6h6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></symbol>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="MATRIX home"><img src="assets/mark.svg" width="33" height="26" alt="">MATRIX</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#demo">Live demo</a><a href="#features">Features</a><a href="#installation">Installation</a><a href="#customize">Customize</a><a href="#faq">FAQ</a>
+    </nav>
+    <a href="matrix-5.2.0.pl" download class="nav-download">Get MATRIX <svg class="icon"><use href="#i-next"/></svg></a>
+    <button class="tool nav-menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main id="content">
+  <div class="hero">
+    <div class="rain-field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="intro">
+        <a href="#installation" class="release"><span>5.2.0 FINAL</span> <b></b> MATRIX FOR IRSSI</a>
+        <h1>Experience IRC <em>differently.</em></h1>
+        <p>Switch channels, catch mentions and manage private chats across networks with a click. All inside Irssi.</p>
+        <div class="actions">
+          <a class="btn primary" href="matrix-5.2.0.pl" download><svg class="icon"><use href="#i-download"/></svg>Download</a>
+          <a class="btn secondary" href="#video" id="watch"><svg class="icon"><use href="#i-play"/></svg>Watch Demo</a>
+          <a class="btn tertiary" href="#installation"><svg class="icon"><use href="#i-book"/></svg>Installation</a>
+        </div>
+      </div>
+      <section id="demo" aria-label="Interactive terminal demo" tabindex="-1">
+        <div class="terminal" id="terminal">
+          <div class="term-bar">
+            <div class="term-state"><span></span><strong id="status-label">Live demo</strong></div>
+            <div class="term-title"><svg class="icon"><use href="#i-term"/></svg>mxl@ircnet <span>~</span> irssi</div>
+            <div class="term-controls">
+              <button class="tool" id="pause" aria-label="Pause motion and traffic" title="Pause motion and traffic"><svg class="icon"><use href="#i-pause"/></svg></button>
+              <button class="tool" id="reset" aria-label="Reset demo" title="Reset demo"><svg class="icon"><use href="#i-reset"/></svg></button>
+              <button class="tool" id="expand" aria-label="Expand demo" aria-expanded="false" title="Expand demo"><svg class="icon"><use href="#i-expand"/></svg></button>
+            </div>
+          </div>
+          <div id="matrix-demo"></div>
+        </div>
+        <div class="term-hint">
+          <span>Try a channel, open <b>Menu</b> or double-click a nick.</span><span>Simulated IRC · No live connection</span>
+        </div>
+      </section>
+      <noscript>Enable JavaScript for the interactive terminal. Installation, the film and the download are still available.</noscript>
+    </div>
+  </div>
+
+  <section id="features" class="wrap section">
+    <div class="section-title reveal">
+      <div class="kicker">Features</div>
+      <h2>Find the conversation that matters.</h2>
+    </div>
+    <div class="feature-list reveal">
+      <article>
+        <div class="sample" aria-hidden="true">
+          <div class="tree">
+            <div><i>[-]</i> IRCnet</div>
+            <div class="swap-a"><small>03</small> #debian</div>
+            <div class="swap-b"><small>02</small> <i>#ircnet</i> <b>[P]</b></div>
+            <div><i class="flash">[+]</i> IRCnet2</div>
+          </div>
+        </div>
+        <h3>One sidebar for every network</h3>
+        <p>Drag channels to swap places and pin the ones you visit most. A blinking plus flags a PM or mention even when the network is folded.</p>
+        <button class="try" data-show="networks">Try the sidebar <svg class="icon"><use href="#i-next"/></svg></button>
+      </article>
+      <article>
+        <div class="sample" aria-hidden="true">
+          <div class="updates"><div><small>19:41</small> <b>orbit</b> <i>mxl,</i> got a minute?</div><div><small>19:42</small> <b>zero</b> just signed up</div><div><small>19:43</small> <b>mxl</b> I'll have a look.</div></div>
+        </div>
+        <h3>Pick up where you left off</h3>
+        <p>Open <code>/inbox</code> for PMs and mentions. When you catch up, choose <strong>Close read PMs</strong> under Messages to keep only the unread chats.</p>
+        <button class="try" data-show="pm">Open a PM <svg class="icon"><use href="#i-next"/></svg></button>
+      </article>
+      <article>
+        <div class="sample" aria-hidden="true">
+          <div class="actors"><div><i>@</i>mxl</div><div><i>+</i>orbit</div><div> NeoByte</div><svg class="pointer" viewBox="0 0 20 24"><path fill="#f3f9f5" stroke="#111" d="M2 1v20l5-5 3 7 4-2-3-7h7z"/></svg></div>
+          <div class="actor-menu"><b>orbit</b><div>Query</div><div><i>WHOIS</i></div><div>Ping</div></div>
+        </div>
+        <h3>Act on a nickname</h3>
+        <p>Right-click a public message author or a nick in the GNU Screen list to run WHOIS or PING. Double-click to start a private chat.</p>
+        <button class="try" data-show="whois">Try WHOIS <svg class="icon"><use href="#i-next"/></svg></button>
+      </article>
+    </div>
+  </section>
+
+  <section id="film" class="wrap section">
+    <div class="split-title reveal">
+      <div><div class="kicker">Official demo</div><h2>From the shell to #ircnet.</h2></div>
+      <a class="text-link" href="MATRIX-5.2.0-FINAL-Official-Demo.mp4" download><svg class="icon"><use href="#i-download"/></svg>Download MP4</a>
+    </div>
+    <div class="film-frame reveal">
+      <video id="video" controls playsinline preload="none" poster="assets/poster.jpg" aria-label="MATRIX 5.2.0 FINAL official visual walkthrough" src="MATRIX-5.2.0-FINAL-Official-Demo.mp4">
+        <a href="MATRIX-5.2.0-FINAL-Official-Demo.mp4">Open film in a new player</a>
+      </video>
+    </div>
+    <p id="media-error" role="status" hidden>The film could not play in this browser. <a href="MATRIX-5.2.0-FINAL-Official-Demo.mp4" download>Download the MP4</a> to watch it in a player that supports H.264.</p>
+    <p class="film-note">Follow mxl through installation, two IRC networks and a busy inbox. The conversations and server traffic are simulated.</p>
+    <ol class="chapters" aria-label="Jump to a film chapter">
+      <li><button data-at="7.770" aria-controls="video"><time datetime="PT0M7S">00:07</time>Install MATRIX</button></li>
+      <li><button data-at="24.416" aria-controls="video"><time datetime="PT0M24S">00:24</time>Connect to IRC</button></li>
+      <li><button data-at="49.824" aria-controls="video"><time datetime="PT0M49S">00:49</time>Nick colours and SASL</button></li>
+      <li><button data-at="103.151" aria-controls="video"><time datetime="PT1M43S">01:43</time>Mentions and PMs</button></li>
+      <li><button data-at="156.758" aria-controls="video"><time datetime="PT2M36S">02:36</time>Arrange channels</button></li>
+      <li><button data-at="182.605" aria-controls="video"><time datetime="PT3M2S">03:02</time>WHOIS and nicklist</button></li>
+      <li><button data-at="270.179" aria-controls="video"><time datetime="PT4M30S">04:30</time>Settings and Msg Guard</button></li>
+      <li><button data-at="318.116" aria-controls="video"><time datetime="PT5M18S">05:18</time>Styles and effects</button></li>
+      <li><button data-at="393.020" aria-controls="video"><time datetime="PT6M33S">06:33</time>Privacy Mode</button></li>
+      <li><button data-at="411.174" aria-controls="video"><time datetime="PT6M51S">06:51</time>Save a profile</button></li>
+    </ol>
+  </section>
+
+  <section id="installation" class="wrap section split">
+    <div class="side reveal">
+      <div class="kicker">Installation</div>
+      <h2>Load MATRIX <br>in Irssi.</h2>
+      <p>Start in a Linux shell with curl, Perl and a Perl-enabled Irssi. Use GNU Screen for the built-in nicklist.</p>
+    </div>
+    <ol class="steps reveal">
+      <li><h3>Download the script</h3><p>Run this in a fresh working directory.</p>
+        <div class="snippet"><code>curl -fsSLO https://matrix.ipv4.pl/matrix-5.2.0.pl</code></div></li>
+      <li><h3>Verify the download</h3><p>Compare the output with the <a href="assets/matrix-5.2.0.pl.sha256" download>release checksum</a>. Continue only if they match.</p>
+        <div class="snippet"><code>sha256sum matrix-5.2.0.pl</code></div></li>
+      <li><h3>Install and start Irssi</h3><p>Move the file to the default scripts directory. If Irssi is already running in GNU Screen, skip the last line.</p>
+        <div class="snippet"><code>mkdir -p ~/.irssi/scripts
+mv matrix-5.2.0.pl ~/.irssi/scripts/
+screen -S matrix irssi</code></div></li>
+      <li><h3>Load MATRIX inside Irssi</h3><p>The interface appears automatically. Enter <code>/matrixhelp</code> for shortcuts or <code>/matrix doctor</code> to check your setup.</p>
+        <div class="snippet"><code>/script load matrix-5.2.0.pl</code></div></li>
+    </ol>
+  </section>
+
+  <section id="customize" class="wrap section">
+    <div class="section-title reveal"><div class="kicker">Customization</div><h2>Set the mood.</h2>
+      <p>Try a different palette, change the speed of the rain or switch to Stars. Your choices also update the <a href="#demo">live demo</a>.</p>
+    </div>
+    <div id="matrix-custom"></div>
+    <p class="custom-note">In Irssi, use <code>/matrix profile save night</code> to keep your setup. Load it again with <code>/matrix profile load night</code>.</p>
+  </section>
+
+  <section id="faq" class="wrap section split">
+    <div class="side reveal"><div class="kicker">FAQ</div><h2>Common questions.</h2></div>
+    <div class="faq-list">
+      <details><summary>Can I keep my existing Irssi setup?</summary><p>Yes. MATRIX runs inside Irssi. Load it in your current session to try it. To remove the interface, use <code>/script unload NAME</code> with the MATRIX name from <code>/script list</code>. Back up your settings before changing scripts.</p></details>
+      <details><summary>How do I load MATRIX on startup?</summary><p>After installing and testing <code>matrix-5.2.0.pl</code>, run this in the shell. Skip this step if you already have an autorun entry for MATRIX.</p><div class="snippet"><code>mkdir -p ~/.irssi/scripts/autorun
+ln -s ../matrix-5.2.0.pl ~/.irssi/scripts/autorun/matrix-5.2.0.pl</code></div></details>
+      <details><summary>Why is my nicklist missing?</summary><p>Start Irssi inside GNU Screen, join a channel and enter <code>/nicklist screen</code>. Try <code>/matrix doctor</code> if the layout needs checking. Use <code>/nicklist off</code> to hide it.</p></details>
+      <details><summary>Why does right-clicking a PM only select it?</summary><p>With Close guard enabled, right-click the same PM twice within 1.5 seconds. MATRIX uses Irssi’s <code>WC</code> alias to close a single-item window. In a custom configuration, check <code>/alias WC</code>. If it is missing, restore it with <code>/alias WC window close</code>. To close the active window directly, use <code>/window close</code>.</p></details>
+      <details><summary>How do I copy text with the mouse enabled?</summary><p>Hold Left Shift while selecting or pasting in your terminal. If your terminal handles mouse events differently, toggle MATRIX mouse support with <code>/matrixmouse off</code> and restore it with <code>/matrixmouse on</code>.</p></details>
+      <details><summary>How do I match the live demo?</summary><p>Use <code>/matrix whois active</code> to show local WHOIS replies in the requesting window. The default destination is Status. To spread nick colours across a channel, set <code>/set scrollback_format ON</code> and use <code>/matrix nickcolors mixed</code>. Enable sidebar shortcuts with <code>/matrix controls full</code>.</p></details>
+      <details><summary>What does Privacy Mode hide?</summary><p>It masks conversations and blocks submissions. Local input and network totals remain visible. Logging continues if enabled. Use <code>/matrix privacy off</code> to return to chat. For screenshots, <code>/hide 3</code> masks the channel name and topic in window 3 while leaving chat and nicks visible.</p></details>
+      <details><summary>Can I turn off the effects?</summary><p>Use <code>/matrix motion off</code> to pause MATRIX effects or select <code>/matrix style minimal</code>. To turn off only live channel effects, use <code>/matrix effect off</code>.</p></details>
+      <details><summary>Does the browser demo connect to IRC?</summary><p>No. It simulates a selection of MATRIX features with fictional traffic in this tab. The download runs in Irssi and uses your own IRC connections.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <a class="brand" href="#top"><img src="assets/mark.svg" width="26" height="21" alt="">MATRIX</a>
+  <span>5.2.0 FINAL</span><span>Developed by mxl</span>
+  <a href="#top" class="to-top">Back to top <svg class="icon"><use href="#i-next"/></svg></a>
+</footer>
+<div id="toast" role="status"></div>
+</body>
+</html>
