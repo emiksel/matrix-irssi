@@ -1,9 +1,9 @@
 <h1 align="center"><img src="website/assets/mark.svg" width="38" alt=""> MATRIX for Irssi</h1>
 
-<p align="center"><strong>5.2.0 FINAL</strong> &nbsp;·&nbsp; Perl &nbsp;·&nbsp; GNU GPL v2 &nbsp;·&nbsp; by <a href="https://github.com/emiksel">mxl</a></p>
+<p align="center"><strong>5.3.0 FINAL</strong> &nbsp;·&nbsp; Perl &nbsp;·&nbsp; GNU GPL v2 &nbsp;·&nbsp; by <a href="https://github.com/emiksel">mxl</a></p>
 
 <p align="center">
-  <a href="https://github.com/emiksel/matrix-irssi/releases/download/v5.2.0/matrix-5.2.0.pl"><strong>Download the script</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/matrix-5.3.0.pl"><strong>Download the script</strong></a> &nbsp;·&nbsp;
   <a href="https://matrix.ipv4.pl/#demo">Try the interactive demo</a> &nbsp;·&nbsp;
   <a href="https://matrix.ipv4.pl/#video">Watch the film</a> &nbsp;·&nbsp;
   <a href="docs/commands.md">Commands</a>
@@ -11,9 +11,16 @@
 
 MATRIX gives [Irssi](https://irssi.org/) a clickable sidebar and a shared inbox for all your IRC networks. Fold a busy network down to one line. If someone mentions you or sends a private message, the **+** blinks. Open `/inbox` to see who needs a reply.
 
-[![MATRIX opens the inbox alongside IRC conversations and the GNU Screen nicklist. Select the preview to watch the walkthrough.](docs/media/inbox.gif)](https://matrix.ipv4.pl/#video)
+[![MATRIX 5.3.0 shows the current channel, its management panel and the GNU Screen nicklist. Select the preview to watch the walkthrough.](docs/media/channel.jpg)](https://matrix.ipv4.pl/#video)
 
-**[Watch the 7-minute walkthrough](https://matrix.ipv4.pl/#video)** · [Chapter index and full-size screenshots](docs/demo.md) · [Download MP4](https://github.com/emiksel/matrix-irssi/releases/download/v5.2.0/MATRIX-5.2.0-FINAL-Official-Demo.mp4)
+**[Watch the 9:44 walkthrough](https://matrix.ipv4.pl/#video)** · [Chapter index and full-size screenshots](docs/demo.md) · [Download MP4](https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/MATRIX-5.3.0-FINAL-Official-Demo.mp4)
+
+## New in 5.3.0
+
+- **Channel Management** opens from **[i]** beside Menu. Check the channel, operators and statistics. Edit the topic, stage mode changes and inspect bans, exceptions and invite exceptions. Review the target and proposed change before confirming. Server permissions still apply.
+- **Colour settings** brings together the theme, chat, panels and effects. Pink, Violet, White and Dark join the five existing styles. Select a style first, then adjust individual colours. The picker stays open for live comparisons, including indexed terminal colours.
+- **Nicklist Activity** shows 5, 10, 15 or 20 recent speakers above the complete list. Each speaker expires independently after 5, 10, 15, 30 or 60 minutes. The default is 15 minutes.
+- **Save Matrix** stores colours, layout and effects in the active profile. Use **Save As** for a separate setup.
 
 ## Install
 
@@ -22,15 +29,15 @@ You need Perl-enabled Irssi on Linux. For the right-hand nicklist, start Irssi i
 In a fresh directory, download the script and verify it before installing. If you have an older copy, [check the upgrade steps](docs/setup.md#upgrading) first.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.2.0/matrix-5.2.0.pl &&
-printf '%s\n' 'b4a76215949c90e23f09e450cf757a9c6579e36c259405f4aafaf026f905c0e7  matrix-5.2.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.2.0.pl "$HOME/.irssi/scripts/matrix-5.2.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/matrix-5.3.0.pl &&
+printf '%s\n' '48bb5c36ac362db6dd5c1ddebd1a6d530e98b2e6727197a88e4e66f38271198b  matrix-5.3.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.3.0.pl "$HOME/.irssi/scripts/matrix-5.3.0.pl"
 ```
 
 Start `screen -S matrix irssi` or use your current Irssi session. Then enter these commands **inside Irssi**.
 
 ```text
-/script load matrix-5.2.0.pl
+/script load matrix-5.3.0.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -52,7 +59,7 @@ Start `screen -S matrix irssi` or use your current Irssi session. Then enter the
 
 ## Explore
 
-- [Command reference](docs/commands.md) covers navigation, alerts, Msg Guard, effects, profiles and logging.
+- [Command reference](docs/commands.md) covers Channel Management, colour settings, navigation, alerts, Msg Guard, effects, profiles and logging.
 - [Official project site](https://matrix.ipv4.pl/) includes a browser simulation with fictional traffic. [Website source](website/README.md) is included here.
 - [Release notes](CHANGELOG.md) · [GitHub Releases](https://github.com/emiksel/matrix-irssi/releases) · [Report a bug](https://github.com/emiksel/matrix-irssi/issues/new/choose)
 

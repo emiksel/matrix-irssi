@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.3.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.3.0) · 25 December 2026
+
+- **Channel Management** opens from **[i]** beside Menu. Check the channel, operators and statistics. Edit the topic, stage mode changes and inspect bans, exceptions and invite exceptions. Review the target and proposed change before confirming. Server permissions still apply.
+- **Colour settings** brings together the theme, chat, panels and effects. Pink, Violet, White and Dark join the five existing styles. Select a style first, then adjust individual colours. The picker stays open for live comparisons, including indexed terminal colours.
+- **Nicklist Activity** shows 5, 10, 15 or 20 recent speakers above the complete list. Each speaker expires independently after 5, 10, 15, 30 or 60 minutes. The default is 15 minutes.
+- **Save Matrix** stores colours, layout and effects in the active profile. Use **Save As** for a separate setup.
+
+### Visual fixes and demo
+
+- Changing Style clears manual colour choices. Use Mixed to restore individual nick colours. Timestamp digits follow the selected clock colour while the brackets stay dim.
+- Kick and ban events respect their chosen colour, including the kick reason. A block cursor keeps Typing FX visible.
+- The interactive website and 9:44 walkthrough demonstrate the release with simulated IRCnet and IRCnet2 sessions.
+
 ## [5.2.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.2.0) · 24 December 2026
 
 This release promotes RC77 to 5.2.0 FINAL with the version updated and no further functional changes.
