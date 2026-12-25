@@ -1,52 +1,64 @@
 # MATRIX in action
 
-[Watch in the project player](https://matrix.ipv4.pl/#video) · [Download the original MP4](https://github.com/emiksel/matrix-irssi/releases/download/v5.2.0/MATRIX-5.2.0-FINAL-Official-Demo.mp4) · [Try it in your browser](https://matrix.ipv4.pl/#demo)
+[Watch in the project player](https://matrix.ipv4.pl/#video) · [Download the original MP4](https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/MATRIX-5.3.0-FINAL-Official-Demo.mp4) · [Try it in your browser](https://matrix.ipv4.pl/#demo)
 
-**7:17 · 2560 × 1440 · 60 fps · H.264 · Silent with on-screen captions**
+**9:44 · 2560 × 1440 · 60 fps · H.264 · Silent with on-screen captions**
 
-Follow mxl across IRCnet and IRCnet2 in Irssi. The demo uses local test traffic, including the conversations about SASL registration. The shell login and download are simulated. See the [installation instructions](setup.md) for your own session.
+Follow mxl across IRCnet and IRCnet2 in Irssi. The demo uses local test traffic, including the conversations about SASL registration. The installation sequence is simulated. The channel scenes use the release script in Irssi and GNU Screen against local IRC simulators. Individual examples use separate sessions. The captions are in English. See the [installation instructions](setup.md) for your own session.
 
 ## Chapters
 
-Select a time to seek in a compatible browser. The project player also has chapter buttons.
+Use the buttons below the video on the [project site](https://matrix.ipv4.pl/#video) or open the MP4 in a chapter-aware player.
 
-| Time | Chapter |
+| Start | Scene |
 | --- | --- |
-| [00:00](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=0) | MATRIX 5.2.0 FINAL |
-| [00:07](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=7.770) | Install MATRIX |
-| [00:24](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=24.416) | Connect to IRC |
-| [00:49](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=49.824) | Nick colours and SASL |
-| [01:43](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=103.151) | Mentions and PMs |
-| [02:36](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=156.758) | Arrange channels |
-| [03:02](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=182.605) | WHOIS and nicklist |
-| [04:30](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=270.179) | Settings and Msg Guard |
-| [05:18](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=318.116) | Styles and effects |
-| [06:33](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=393.020) | Privacy Mode |
-| [06:51](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=411.174) | Save a profile |
-| [07:07](https://matrix.ipv4.pl/MATRIX-5.2.0-FINAL-Official-Demo.mp4#t=427.977) | Closing credits |
+| [00:00](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=0.000) | MATRIX 5.3.0 FINAL |
+| [00:06](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=6.000) | Set up MATRIX |
+| [00:34](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=34.500) | Two networks, one session |
+| [00:57](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=57.700) | A conversation on #ircnet |
+| [01:38](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=98.283) | Mentions and private messages |
+| [02:27](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=147.483) | Arrange the sidebar |
+| [03:01](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=181.467) | Nick actions and WHOIS |
+| [03:21](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=201.350) | Styles and chat colours |
+| [05:09](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=309.017) | Nicklist activity |
+| [06:01](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=361.417) | Channel Management |
+| [06:44](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=404.400) | Modes and access lists |
+| [07:34](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=454.800) | Messages and protection |
+| [08:08](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=488.933) | Save your setup |
+| [08:34](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=514.383) | Rain, Stars and Typing FX |
+| [09:19](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=559.783) | Privacy Mode |
+| [09:37](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=577.133) | MATRIX for Irssi |
+
+## Try the controls
+
+The [interactive terminal](https://matrix.ipv4.pl/#demo) uses a local model of the interface. Pick a style and then adjust a chat event. Select **[i]** to try reviewing a mode or topic. Open the **Activity** shortcut to bring recent speakers to the top of the nicklist. Reset restores the demo session.
 
 ## Screenshots
 
-### Spot activity on another network
+### Channel Management
 
-A folded network can signal an unread alert while you stay in your current channel.
+![Channel Management](media/channel.jpg)
 
-![Two IRC networks, a channel conversation and the right-hand nicklist](media/networks.jpg)
+### Indexed colours
 
-### Go straight to a mention
+![Indexed colours](media/colours.jpg)
 
-The inbox lists previews across networks. The first unread mention is marked in the channel.
+### Recent speakers and the full nicklist
 
-![Inbox with mentions and PMs beside the active conversation](media/inbox.jpg)
+![Recent speakers and the full nicklist](media/activity.jpg)
 
-### Keep WHOIS in context
+### Two networks in GNU Screen
 
-Use `/matrix whois active` to display a reply in the window where you requested it.
+![Two networks in GNU Screen](media/networks.jpg)
 
-![WHOIS output in the channel with the list of nicks on the right](media/whois.jpg)
+### Mentions and private messages
 
-### Step away
+![Mentions and private messages](media/inbox.jpg)
 
-Privacy Mode hides chat while showing a clock and notification totals. Local input stays visible and logging can continue.
+### WHOIS in the active window
 
-![Privacy Mode showing a green clock and per-network PM counters](media/privacy.jpg)
+![WHOIS in the active window](media/whois.jpg)
+
+### Privacy Mode
+
+![Privacy Mode](media/privacy.jpg)
