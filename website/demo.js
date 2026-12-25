@@ -1,8 +1,8 @@
 /*
- * MATRIX 5.2.0 browser demo. All traffic stays in this tab.
+ * MATRIX 5.3.0 browser demo. All traffic stays in this tab.
  * No IRC client, sockets, analytics or persistent storage.
  * Menu paths, palettes, timings, rank controls, PM grouping and masking
- * are modelled on the embedded 5.2.0 Perl source shipped with the site.
+ * are modelled on the embedded 5.3.0 Perl source shipped with the site.
  */
 (() => {
 'use strict';
@@ -31,7 +31,18 @@ const palette = {
   minimal:['#6c6c6c','#bcbcbc','#eee','#f7f7f7'],pink:['#af0087','#ff5faf','#ffafd7','#ff73be'],
   violet:['#5f5faf','#af87ff','#d7afff','#c6a9ff'],white:['#808080','#c6c6c6','#eee','#fff']
 };
+palette.dark=['#4e4e4e','#8a8a8a','#bcbcbc','#989fa4'];
+palette.white=['#949494','#e4e4e4','#fff','#fff'];
 palette.green=palette.classic;
+const extra={red:'#ff5f5f',orange:'#ff8700',gold:'#ffd700',lime:'#afff00',blue:'#5fafff',cyan:'#00ffff',purple:'#af5fff',rose:'#ff8787',silver:'#bcbcbc'};
+const levels=['00','5f','87','af','d7','ff'];
+const indexed=Array.from({length:256},(_,i)=>{
+ const j=i-16;
+ const rgb=i<16?'000000 800000 008000 808000 000080 800080 008080 c0c0c0 808080 ff0000 00ff00 ffff00 0000ff ff00ff 00ffff ffffff'.split(' ')[i]:i<232?levels[Math.floor(j/36)]+levels[Math.floor(j/6)%6]+levels[j%6]:(8+(i-232)*10).toString(16).padStart(2,'0').repeat(3);
+ extra['#'+i]='#'+rgb;
+ return '#'+i;
+});
+for(const [v,c] of Object.entries(extra))palette[v]=[c+'66',c,c,c];
 const nickTones={
   mixed:[81,215,147,220,83,205,117,208,156,111,204,159,179,141,48,210,75,229,169,121,69,223,213,44,191,177,87,203,153,118,218,39,186,171,114,231],
   classic:[40,83,119,157,48,121,191,86],neon:[46,201,51,226,129,213,118,45],
@@ -41,8 +52,9 @@ const tones = {green:'#5fff5f',pink:'#ff5faf',cyan:'#5fffff',gold:'#ffd700',viol
 function colour(n,method=s.nickcolours){
   if(method==='off') return n==='mxl'?'#f7fafa':'#b8c2bf';
   const override=s.overrides[active.net+'/'+n];
-  if(override)return tones[override];
-  const list=nickTones[method==='style'?s.style:method], i=Math.max(0,active.members.indexOf(n));
+  if(override)return paint(override);
+  if(method!=='mixed')return paint(method);
+  const list=nickTones.mixed, i=Math.max(0,active.members.indexOf(n));
   if(s.colours==='16')return Object.values(tones)[i%10];
   const k=list[i%list.length], p=k-16, cube=[0,95,135,175,215,255];
   return k>=232?'hsl(0 0% '+(Math.round((8+(k-232)*10)/2.55))+'%)':'rgb('+[cube[Math.floor(p/36)],cube[Math.floor(p/6)%6],cube[p%6]].join(',')+')';
@@ -165,13 +177,15 @@ function makeRoom(network,name,n,history='',pm=false,unread=0,mentions=0){
   if(name==='#unix')people.push('neo');
   let room={id:key(network,name),net:network,name,n,pm,unread,mentions,hidden:false,pin:false,mute:false,
     members:people,ops:['mxl','orbit','skynet'],voices:['Kiro','zero','NeoByte','nova'],
+    topic:cache[name]?.[0]||'',flags:'nt',access:{b:['*!*@relay.example','guest!*@test.example'],e:['*!*@staff.example'],I:['visitor!*@*.example']},
     time:Date.now()-8000,log:[],status:name==='Status'};
   lines.forEach((v,i)=>{if(i===lines.length-1&&mentions)room.log.push(['~',Date.now()-8100]);room.log.push([v,room.time-(lines.length-1-i)*6300])});
   rooms.push(room);return room;
 }
 function reset(){
   s=JSON.parse(JSON.stringify(defaults));
-  rooms=[];stack=[];profile=undefined;undo=null;reading=false;folded=[false,false];page='chat';nickOffset=0;last=['#ircnet','#shell'];tick=0;pendingClose=null;nick=null;savedDraft='';
+  targetRoom=null;pending=null;profiles.clear();profileName='default';
+  rooms=[];stack=[];undo=null;reading=false;folded=[false,false];page='chat';nickOffset=0;last=['#ircnet','#shell'];tick=0;pendingClose=null;nick=null;savedDraft='';
   net.forEach((network,i)=>makeRoom(i,'Status',1,`! Irssi: Connecting to ${servers[i]}
 ! Irssi: Connection to ${servers[i]} established
 ! Welcome to the Internet Relay Network mxl!mxl@127.0.0.1
@@ -189,34 +203,40 @@ function reset(){
   active=at(0,'#ircnet'); $('.mt-scroll').scrollTop=0; input.value=''; $('.mt-notice').hidden=true;
   render();schedule();
 }
-const modes=['rain','stars','off'], colours=['style','green','neon','ice','amber','pink','violet','white'];
-const sizes=['light','normal','heavy'], speeds=['slow','normal','fast'], styles=['classic','neon','ice','amber','minimal'];
-const on=['on','off'], ranks=['red','green','yellow','cyan','blue','pink','white','grey','dim'];
-// Branch IDs retain the 5.2.0 menu hierarchy. Nonvisual server/filesystem
-// tools show their scope here instead of pretending to configure a host.
+const modes=['rain','stars','off'],styles=['classic','neon','ice','amber','pink','violet','white','dark','minimal'];
+const colours=['style',...styles,...Object.keys(extra).filter(v=>!v.startsWith('#'))];
+const sizes=['light','normal','heavy'],speeds=['slow','normal','fast'];
+const on=['on','off'],ranks=['red','green','yellow','cyan','blue','pink','white','grey','dim'];
 const groups={
-  home:['MATRIX MENU','#SETTINGS','appearance','sidebar','nicknames','listOptions','effects','away','cycle','screenOptions','#MESSAGES','inbox','closeRead','closeAll','guardOptions','#SYSTEM','logs','doctor','help','profiles'],
-  appearance:['Appearance','style','colours','clock','cursor'],
-  sidebar:['Sidebar','controls','accents','blink','order','confirm'],
-  nicknames:['Nicknames','nickcolours','align','whois'],
-  listOptions:['Nicklist','list','ranks','sort','#WIDTH','list_auto','width','maximum'],
-  ranks:['Rank colours','op','halfop','voice','normal'],
-  effects:['Effects','#ANIMATION','motion','channel','privacy','#WINDOWS','switch','duration','#KEYBOARD','typing','flash'],
-  channel:['Channel FX','effect','rain','stars'],
-  rain:['Rain','rain_colour','rain_speed','rain_density'],
-  stars:['Stars','stars_colour','brightness','frequency','stars_speed','stars_density'],
-  screenOptions:['GNU Screen','nicks','screen','keys'],
-  away:['Away','#AUTOMATIC','autoaway','idle','reason','#NOTIFICATIONS','notice','reply','text','include','#REPORT','unread','message'],
-  cycle:['Auto cycle','kickRejoin','alone','delay'],
-  guardOptions:['Msg Guard','#ALL NETWORKS','guard','ctcp','statusGuard','#ACTIONS','unlock','purge'],
-  profiles:['Matrix Save Settings','#ACTIVE PROFILE','#default','autoSave','save','load','delete','factory'],
-  logs:['Logs','logging','details']
+ home:['MATRIX MENU','#PERSONALISATION','appearance','colset','sidebar','nicknames','listOptions','effects','#MESSAGES','inbox','closeRead','closeAll','guardOptions','#AUTOMATION','away','cycle','#SYSTEM','logs','screenOptions','help','#PROFILES','save','saveAs','load','autoSave','profiles'],
+ profiles:['Manage profiles','delete','factory'],
+ appearance:['Appearance','style','colours','#CLOCK','clock','clockTone','#INFO BAR','infoTone','#CURSOR','cursor'],
+ sidebar:['Sidebar','sideHues','controls','accents','blink','rightclick','confirm'],
+ nicknames:['Nicknames','nickcolours','align','whois'],
+ listOptions:['Nicklist','list','ranks','sort','limit','timeout','#WIDTH','list_auto','width','maximum'],
+ ranks:['Rank colours','op','halfop','voice','normal'],
+ effects:['Effects','#ANIMATION','motion','channel','privacy','#WINDOWS','switch','duration','windows_colour','#KEYBOARD','typing','flash','typing_colour'],
+ channel:['Channel FX','effect','rain','stars'],
+ rain:['Rain','rain_colour','rain_speed','rain_density'],
+ stars:['Stars','stars_colour','brightness','frequency','stars_speed','stars_density'],
+ screenOptions:['GNU Screen','nicks','screen','keys'],
+ away:['Away','#AUTOMATIC','autoaway','idle','reason','#NOTIFICATIONS','notice','reply','text','include','#REPORT','unread','message'],
+ cycle:['Auto cycle','kickRejoin','alone','delay'],
+ guardOptions:['Msg Guard','#ALL NETWORKS','guard','ctcp','statusGuard','#ACTIONS','unlock','purge'],
+ logs:['Logs','logging','details'],
+ colset:['Colour settings','#THEME','style','colours','#CHAT','messages','events','nickcolours','clockTone','#PANELS','sideHues','listHues','barHues','cursorHues','#EFFECTS','rain_colour','stars_colour','windows_colour','typing_colour'],
+ messages:['Chat messages','bodyTone','selfTone','mentionTone','actionTone'],
+ events:['Chat events','joinTone','partTone','nickTone','topicTone','modeTone','kickTone','newTone'],
+ sideHues:['Sidebar','networkTone','statusTone','alertTone','controlTone','railTone'],
+ listHues:['Nicklist','list','ranks','activeTone'],
+ barHues:['Info bar','infoTone'],
+ cursorHues:['Cursor & Input','cursorTone','inputTone']
 };
 const options={
-  style:['Style',styles],colours:['Colours',['auto','16','256']],clock:['Clock',on],cursor:['Cursor',['block','underscore']],
-  controls:['Controls',['full','off']],accents:['Accents',on],blink:['Blink numbers',on],order:['Save order',on,'on'],confirm:['Close guard',on],
-  nickcolours:['Nick colours',['mixed','style','classic','neon','ice','amber','off']],align:['Nick align',['left','right']],whois:['WHOIS',['status','active']],
-  list:['Colours',['follow','default','mixed','ranks']],sort:['Nick order',['rank','activity']],list_auto:['Auto width',on],
+  style:['Style',styles],colours:['Colour mode',['auto','16','256']],clock:['Format',on],cursor:['Shape',['block','underscore']],
+  controls:['Controls',['full','off']],accents:['Accents',on],blink:['Blink numbers',on],rightclick:['Right click',['close','manage']],confirm:['Confirm close',on],
+  nickcolours:['Nick colours',['mixed',...colours.filter(x=>x!=='minimal'),'off']],align:['Nick align',['left','right']],whois:['WHOIS',['status','active']],
+  list:['Colours',['follow','default','mixed','ranks',...colours]],sort:['Nick order',['rank','activity']],limit:['Activity limit',['5','10','15','20']],timeout:['Active for',['5','10','15','30','60']],list_auto:['Auto width',on],
   width:['Fixed width','8 10 11 12 14 16 18 20 24 28 32'.split(' ')],maximum:['Maximum','11 14 16 18 20 24 28 32 40 48 64 80'.split(' ')],
   op:['@ Operator',ranks],halfop:['Halfop',ranks],voice:['+ Voice',ranks],normal:['Normal',ranks],
   motion:['Motion',on],privacy:['Privacy FX',modes],effect:['Mode',modes],switch:['Transitions',['window','join','off']],
@@ -227,8 +247,19 @@ const options={
   autoaway:['Auto Away',on,'off'],idle:['Idle time','5 10 15 30 60 120 240 480'.split(' '),'60'],reason:['Away reason'],notice:['Auto NOTICE',on,'on'],reply:['Reply to PM',on,'off'],text:['NOTICE text'],include:['Include reason',on,'off'],unread:['Unread PMs',on,'on'],message:['Message text',on,'on'],
   kickRejoin:['Rejoin on kick',on,'off'],alone:['Alone, no op',on,'off'],delay:['Delay','2 3 5 10 15 30 60'.split(' '),'5'],
   inbox:['Inbox'],closeRead:['Close read PMs'],closeAll:['Close all PMs'],guard:['Protection',on],ctcp:['CTCP mode',['off','limit','strict','block']],statusGuard:['Status'],unlock:['Unlock'],purge:['Purge PMs'],
-  logging:['Logging'],details:['Log details'],doctor:['Diagnostics'],help:['Help'],autoSave:['Auto Save',on,'off'],save:['Save profiles'],load:['Load profiles'],delete:['Delete profiles'],factory:['Factory reset']
+  logging:['Logging'],details:['Log details'],doctor:['Diagnostics'],help:['Help'],autoSave:['Auto Save',on,'off'],save:['Save Matrix'],saveAs:['Save As'],load:['Load Matrix'],delete:['Delete profile'],factory:['Factory reset']
 };
+const toneTitles={clockTone:'Clock',infoTone:'Colour',bodyTone:'Messages',selfTone:'My messages',mentionTone:'Mentions',actionTone:'Actions',joinTone:'Join',partTone:'Part / Quit',nickTone:'Nick changes',topicTone:'Topic',modeTone:'Modes',kickTone:'Kick / Ban',newTone:'New messages',networkTone:'Network',statusTone:'Status',alertTone:'Alerts',controlTone:'Controls',railTone:'Dividers',cursorTone:'Cursor',inputTone:'Input',activeTone:'Activity',windows_colour:'Windows',typing_colour:'Typing FX',rain_colour:'Rain',stars_colour:'Stars'};
+const manual=new Set([...Object.keys(toneTitles),'list','nickcolours','op','halfop','normal','voice']);
+for(const [key,title] of Object.entries(toneTitles)){
+ const initial=key==='infoTone'?'clock':key.endsWith('_colour')||['cursorTone','clockTone'].includes(key)?'style':'default';
+ defaults[key]=initial;
+ options[key]=[title,initial==='style'?colours:[initial,...colours]];
+}
+for(const k of ['op','halfop','normal','voice'])options[k][1]=Array.from(new Set([...ranks,...colours]));
+Object.assign(defaults,{limit:'5',timeout:'15',rightclick:'close',autoSave:'off'});
+const profiles=new Map();
+let profileName='default';
 const info={
   reason:'Use /autoaway reason TEXT in Irssi. This preview does not set a network away state.',
   text:'Use /autoaway notice TEXT in Irssi to set the reply text.',
@@ -240,9 +271,10 @@ const info={
   delete:'The default profile is protected. Named profiles are available in Irssi.',
   statusGuard:'New senders   4/1s\nPer sender    8/3s\nMass block     60s\nMax PMs         40\nFlood cleanup   On\n\nCTCP\nSenders       4/1s\nPer sender   3/10s'
 };
-let profile;
+
 function label(k,v,selected=false){
   if(v==null)return '';
+  if(k==='timeout')return v+' min';
   if(k==='clock')return v==='on'?'HH:MM:SS':'HH:MM';
   if(k==='list'&&v==='ranks')return 'By rank';
   if(k==='list'&&v==='follow'&&selected)return 'Follow chat';
@@ -253,12 +285,104 @@ function label(k,v,selected=false){
 const top=()=>stack[stack.length-1];
 function menuRow(k){
   if(k.startsWith('#'))return '<div class="mt-h">'+k.slice(1)+'</div>';
-  const text=k==='width'&&s.list_auto==='on'?'Minimum':(groups[k]||options[k])[0];
-  const value=({channel:s.effect,effects:(allowsMotion()?'':'paused'),guardOptions:s.guard,away:s.autoaway,cycle:s.kickRejoin==='on'||s.alone==='on'?'on':'off',logs:'off',logging:'off',reason:'default',text:'default'})[k]??s[k]??options[k]?.[2];
+  const text=k==='colours'&&top()==='appearance'?'Colours':k==='width'&&s.list_auto==='on'?'Minimum':(groups[k]||options[k])[0];
+  const value=({save:profileName,channel:s.effect,effects:(allowsMotion()?'':'paused'),guardOptions:s.guard,away:s.autoaway,cycle:s.kickRejoin==='on'||s.alone==='on'?'on':'off',logs:'off',logging:'off',reason:'default',text:'default'})[k]??s[k]??options[k]?.[2];
   return btn('open:'+k,'<span>'+text+'</span><span>'+label(k,value)+'  &gt;</span>','mt-split');
 }
 const header=(text,close=false)=>btn('back','<span>'+(close?'':'&lt; ')+text+'</span><span>'+(close?'[x]':'Back')+'</span>','mt-split mt-head');
+// The preview keeps a separate channel state on each room.
+const modesByLetter={i:'Invite only',m:'Moderated',n:'No external',p:'Private',s:'Secret',t:'Topic lock'};
+const lists={b:'Ban list',e:'Exceptions',I:'Invite exceptions'};
+const tabs={root:'Channel',info:'Information',edit:'Edit topic',modes:'Modes',ops:'Operators',stats:'Statistics',review:'Review',...lists};
+let targetRoom,staged,editTopic,pending;
+const canManage=()=>!s.locked&&!active.pm&&!active.status&&active===targetRoom&&active.ops.includes('mxl');
+const diffModes=()=>[...'+-'].map(sign=>{
+  const bits=Object.keys(modesByLetter).filter(c=>staged.includes(c)!==active.flags.includes(c)&&staged.includes(c)===(sign==='+')).join('');
+  return bits?sign+bits:'';
+}).join('');
+function openChannel(r=active){
+  if(!r||r.pm||r.status||s.locked)return;
+  if(r!==active)focusRoom(r,false);
+  targetRoom=active;pending=null;page='side';stack=['cm-root'];render(true,true);
+}
+function channelPanel(id){
+  const ru=active;
+  if(ru!==targetRoom)return header('Channel')+'Choose a channel again.';
+  const txt=t=>'<div class="mt-info">'+esc(t)+'</div>', h=t=>'<div class="mt-h">'+t+'</div>';
+  const item=(act,name,val='')=>btn('cm:'+act,'<span>'+esc(name)+'</span><span>'+esc(val)+' &gt;</span>','mt-split');
+  let o=header(tabs[id])+txt(net[ru.net]+' / '+roomLabel(ru)+'  @mxl');
+  if(id==='root')return o+h('CHANNEL')+item('info','Information')+item('modes','Modes','+'+ru.flags)+item('edit','Edit topic')+
+    h('ACCESS')+Object.keys(lists).map(k=>item(k,lists[k],'+'+k)).join('')+h('PEOPLE')+item('ops','Operators',ru.ops.length)+item('stats','Statistics');
+  if(id==='info')return o+h('TOPIC')+txt(ru.topic||'No topic')+h('MODES')+txt('+'+ru.flags)+h('USERS')+txt(ru.members.length+' users, '+ru.ops.length+' operators');
+  if(id==='stats')return o+h('PEOPLE')+txt(ru.members.length+' members')+txt(ru.ops.length+' operators')+txt(ru.voices.length+' voiced')+h('RECENT ACTIVITY')+txt(recentUsers(ru).length+' speakers in '+s.timeout+' min')+txt(ru.log.filter(([v])=>ru.members.includes(v.split(' ')[0])).length+' messages in view');
+  if(id==='ops')return o+h('OPERATORS')+ru.ops.map(n=>btn('nick:'+n,'@'+esc(n),'mt-in mt-tint')).join('');
+  if(id==='edit')return o+h('TYPE HERE')+'<textarea id="mt-edit" aria-label="Channel topic" maxlength="200" rows="4" spellcheck="false">'+esc(editTopic)+'</textarea>'+item('previewTopic','[ Review ]')+item('clear','[ Clear ]')+btn('back','[ Cancel ]','mt-in mt-dim');
+  if(id==='modes')return o+h('CHANNEL MODES')+Object.entries(modesByLetter).map(([m,title])=>item('flip:'+m,'+'+m+' '+title,(staged.includes(m)?'On':'Off')+(staged.includes(m)!==ru.flags.includes(m)?'*':''))).join('')+h('PENDING')+txt(diffModes()||'No changes')+(diffModes()?item('previewMode','[ Review ]')+item('reset','[ Reset ]'):'');
+  if(lists[id])return o+h('MASKS +'+id)+(ru.access[id].map((mask,i)=>txt(mask)+item('remove:'+id+':'+i,'Remove '+(id==='b'?'ban':'exception'))).join('')||txt('List is empty'));
+  if(id==='review'&&pending)return o+h('CURRENT')+txt(pending.old||'Empty')+h('CHANGE')+txt(pending.summary)+btn('back','[ Cancel ]','mt-in')+btn('cm:apply','[ Confirm ]','mt-in mt-tint');
+  return o;
+}
+function channelAction(key,k,index){
+  if(active!==targetRoom||!top()?.startsWith('cm-'))return;
+  const r=active;
+  if(key==='flip'){
+    staged=staged.includes(k)?staged.replace(k,''):staged+k;
+    if(staged.includes(k)&&'ps'.includes(k))staged=staged.replace(k==='p'?'s':'p','');
+    staged=[...staged].sort().join('');
+  }else if(key==='reset')staged=r.flags;
+  else if(key==='clear')editTopic='';
+  else if(key==='apply'){
+    if(top()!=='cm-review'||!pending||!canManage())return;
+    const c=pending;
+    if(c.type==='topic'&&r.topic===c.old){r.topic=c.value;add(r,'! topic on '+r.name+' set by mxl: '+(r.topic||'(cleared)'))}
+    else if(c.type==='mode'&&'+'+r.flags===c.old){r.flags=c.value;add(r,'! mode/'+r.name+' ['+c.summary+'] by mxl')}
+    else if(c.type==='remove'&&r.access[c.k][c.i]===c.old){r.access[c.k].splice(c.i,1);add(r,'! mode/'+r.name+' ['+c.summary+'] by mxl')}
+    else return openChannel();
+    pending=null;stack=['cm-root'];render(false,true);notice('Change applied in the simulation.');return;
+  }else if(key==='previewTopic'||key==='previewMode'||key==='remove'){
+    if(!canManage())return notice('Channel operator privileges required.');
+    if(key==='previewTopic'){
+      const value=editTopic.replace(/[\u0000-\u001f]/g,' ').trim();
+      if(value===r.topic)return notice('Edit the topic first.');
+      pending={type:'topic',old:r.topic,value,summary:'TOPIC '+(value||'(clear topic)')};
+    }else if(key==='previewMode'){
+      if(!diffModes())return;
+      pending={type:'mode',old:'+'+r.flags,value:staged,summary:diffModes()};
+    }else{
+      const mask=r.access[k][index];if(!mask)return;
+      pending={type:'remove',k,i:index,old:mask,summary:'-'+k+' '+mask};
+    }
+    stack.push('cm-review');
+  }else if(Object.hasOwn(tabs,key)){
+    if(key==='edit')editTopic=r.topic;
+    if(key==='modes')staged=r.flags;
+    stack.push('cm-'+key);
+  }
+  renderNav(true);
+  if(['edit','clear'].includes(key))$('#mt-edit')?.focus({preventScroll:true});
+}
+host.addEventListener('input',e=>{if(e.target.id==='mt-edit')editTopic=e.target.value});
+host.addEventListener('keydown',e=>{if(e.target.id==='mt-edit'&&e.key==='Enter'){e.preventDefault();channelAction('previewTopic')}});
+const recentUsers=r=>Array.from(new Set(r.log.slice().reverse().filter(([,t])=>Date.now()-t<+s.timeout*60000).map(([v])=>v.split(' ')[0]).filter(n=>r.members.includes(n))));
+const paint=(v='style',fallback='var(--mt-mid)')=>v==='default'?fallback:palette[v==='style'?s.style:v]?.[3]||tones[v]||fallback;
+function shadePanel(k){
+  const [,setting,offset]=k.split('/');
+  const start=+offset;
+  if(offset===undefined)return header('256 colours')+Array.from({length:16},(_,i)=>btn('open:shade/'+setting+'/'+i*16,'<span>'+i*16+'–'+(i*16+15)+'</span><span>'+Array.from({length:8},(_,j)=>'<i style="background:'+paint('#'+(i*16+2*j+1))+'"></i>').join('')+' &gt;</span>','mt-split mt-shades')).join('');
+  return header('256 colours')+Array.from({length:16},(_,i)=>{
+    const value='#'+(i+start),checked=s[setting]===value;
+    return btn('set:'+setting+':'+value,(checked?'[x] ':'[ ] ')+value+' <i style="background:'+paint(value)+'"></i>','mt-in mt-shades','aria-pressed="'+checked+'"');
+  }).join('');
+}
+
 function panel(k){
+  if(k.startsWith('cm-'))return channelPanel(k.slice(3));
+  if(k.startsWith('shade/'))return shadePanel(k);
+  if(k==='saveAs')return header('Save As')+'<div class="mt-info">Profile in this tab</div><input id="mt-name" aria-label="Profile name" maxlength="16" autocomplete="off" placeholder="night">'+btn('named:save','[ Save ]','mt-in mt-tint');
+  if(['load','delete'].includes(k)){
+    const names=[...profiles.keys()].filter(x=>k==='load'||x!=='default');
+    return header(options[k][0])+(names.map(n=>btn('named:'+k+':'+n,esc(n),'mt-in mt-tint')).join('')||'<div class="mt-info">No saved profiles available.</div>');
+  }
   if(k==='user'||k?.startsWith('user-'))return userPanel(k);
   if(k==='inbox'||k==='all'){
     const alerts=rooms.filter(r=>r.unread&&(r.pm||r.mentions||k==='all')).sort((a,b)=>b.time-a.time);
@@ -270,13 +394,13 @@ function panel(k){
   if(groups[k])return header(groups[k][0],k==='home')+groups[k].slice(1).map(menuRow).join('');
   let out=header(options[k][0]);
   if(k==='closeRead'||k==='closeAll'||k==='purge')return out+'<div class="mt-in">ALL NETWORKS</div><div class="mt-in mt-white">'+(k==='closeRead'?'Keep unread PMs':'Includes unread')+'</div>'+btn('back','Cancel','mt-in mt-tint')+btn('purge:'+k,options[k][0],'mt-in '+(k==='closeRead'?'mt-white':'mt-warn'));
-  if(['save','load','factory'].includes(k))return out+'<div class="mt-info">This tab only</div>'+btn('profile:'+k,k==='factory'?'Reset default':cap(k)+' default','mt-in mt-tint');
+  if(k==='factory')return out+'<div class="mt-info">This tab only</div>'+btn('profile:'+k,k==='factory'?'Reset default':cap(k)+' default','mt-in mt-tint');
   if(info[k])return out+'<div class="mt-info" style="white-space:pre-wrap">'+esc(info[k])+'</div>';
   return out+options[k][1].map(v=>{
     const checked=v===(s[k]??options[k][2]);
-    const swatch=k.endsWith('_colour')?'style="color:'+palette[v==='style'?s.style:v][3]+'"':'';
-    return btn('set:'+k+':'+v,(checked?'[x] ':'[ ] ')+label(k,v,true),'mt-in '+(checked?'mt-tint':'mt-white'),swatch+' aria-pressed="'+checked+'"');
-  }).join('');
+    const swatch=(manual.has(k)||k==='style')&&palette[v==='style'?s.style:v]?'<span class="mt-chip" style="background:'+paint(v)+'"></span>':'';
+    return btn('set:'+k+':'+v,(checked?'[x] ':'[ ] ')+swatch+label(k,v,true),'mt-in '+(checked?'mt-tint':'mt-white'),'aria-pressed="'+checked+'"');
+  }).join('')+(manual.has(k)?btn('open:shade/'+k,'256 colours  &gt;','mt-in mt-tint'):'');
 }
 const filters=['Private messages','Channel text','Notices','CTCP','Actions (/me)'];
 function userPanel(k){
@@ -303,7 +427,7 @@ host.innerHTML=`<div class="mt-sim" role="group" aria-label="Interactive MATRIX 
  </div>
  <div class="mt-panes">
   <div class="mt-side" role="group" aria-label="Networks and menu">
-   ${btn('menu',dim('[ ')+tint('Menu')+dim(' ]'),'mt-launch',a11y('Menu'))}
+   <div class="mt-tools">${btn('manage',dim('[')+tint('i')+dim(']'),'mt-manage',a11y('Channel Management'))}${btn('menu',dim('[ ')+tint('Menu')+dim(' ]'),'mt-launch',a11y('Menu'))}</div>
    <div class="mt-scroll mt-nav"></div>
    ${btn('lock','','mt-lock')}
   </div>
@@ -340,14 +464,14 @@ function sidebar(){
     return header+'<div class="mt-block">'+rail(status?1:-1)+'</div>'+btn('focus:'+i+':Status',rail(status?0:-1)+'Status   '+(status?'[mxl(+io)]':dim('[mxl(+io)]')),'mt-row',a11y(name+' status'))+
     '<div class="mt-block">'+rail(a>=0?a+1:-1)+'</div>'+channels.map((r,j)=>{
       const selected=r===active, cls=r.mute?'mt-dim':selected?'mt-white':!r.unread?'mt-dim':'';
-      const text=rail(a-j)+'<span class="'+(r.mentions?'mt-alert':'')+'">'+(' '+r.n).slice(-2)+'</span>'+dim('/')+roomLabel(r)+(r.unread?' ('+r.unread+')':'')+(r.mentions?dim(' · '+age(r)):'')+(selected&&!r.hidden?dim('(')+'+nt'+dim(')'):'');
+      const text=rail(a-j)+'<span class="'+(r.mentions?'mt-alert':'')+'">'+(' '+r.n).slice(-2)+'</span>'+dim('/')+roomLabel(r)+(r.unread?' ('+r.unread+')':'')+(r.mentions?dim(' · '+age(r)):'')+(selected&&!r.hidden?dim('(')+'+'+r.flags+dim(')'):'');
       const controls=s.controls==='full'?['pin','mute','hidden'].map((k,l)=>btn('control:'+k+':'+r.id,'PMH'[l],'mt-pin '+(r[k]?'mt-tint':'mt-dim'),a11y((r[k]?'Un':'')+['pin','mute','hide'][l]+' '+roomLabel(r))+' aria-pressed="'+r[k]+'"')).join(''):'';
       return '<div class="mt-chan">'+btn('focus:'+r.id,text,'mt-row '+cls,a11y(roomLabel(r))+' draggable="true" aria-pressed="'+selected+'"')+controls+'</div>';
     }).join('')+(pms.length?'<div class="mt-block"> </div><div class="mt-block mt-dim">'+rail(p>=0?p+1:-1)+'PM</div>'+pms.map((r,j)=>btn('focus:'+r.id,rail(p-j)+'<span class="'+(r.unread?'mt-alert':'')+'">'+r.n+'</span>/'+r.name+(r.unread?dim(' ('+r.unread+') · '+age(r)):''),'mt-row '+(r.unread?'mt-white':'mt-dim'),a11y('PM with '+r.name)+' aria-pressed="'+(r===active)+'"')).join(''):'');
   }).join('<div class="mt-block"> </div>');
 }
 function stamp(time){
-  const t=timestamp(time);
+  const t=timestamp(time,s.clock==='on');
   return dim('[')+'<span class="mt-ts">'+t.slice(0,5)+'<span class="mt-seconds">'+t.slice(5)+'</span></span>'+dim(']');
 }
 function rankOf(r,n){return r.ops.includes(n)?'op':r.voices.includes(n)?'voice':'normal'}
@@ -357,14 +481,17 @@ function format([value,t]){
   const i=value.indexOf(' '), author=i<0?value:value.slice(0,i), text=esc(value.slice(i+1));
   let html=stamp(t);
   if(author==='~')html='<span class="mt-notify">── First unread mention ──</span>';
-  else if(author==='!')html+=dim('-!- ')+text;
-  else if(author==='+')html+=dim('-!- ')+tint('&gt;&gt;&gt; ')+'<span class="mt-white">'+text+'</span> '+dim('[')+text.toLowerCase()+'@shell.example'+dim(']')+' has joined '+roomLabel(active);
-  else if(author==='*')html+=' '+tint('* ')+text;
+  else if(author==='!'){
+    const key=/kicked|[+-]b[ \]]/i.test(text)?'kick':/^topic/i.test(text)?'topic':/^mode/i.test(text)?'mode':/is now known/i.test(text)?'nick':/has left|quit/i.test(text)?'part':'';
+    html+=dim('-!- ')+(key?'<span style="color:'+paint(s[key+'Tone'],key==='part'?'var(--mt-green)':'var(--mt-mid)')+'">'+text+'</span>':text);
+  }
+  else if(author==='+')html+=dim('-!- ')+'<span style="color:'+paint(s.joinTone,'var(--mt-green)')+'">&gt;&gt;&gt; </span>'+'<span class="mt-white">'+text+'</span> '+dim('[')+text.toLowerCase()+'@shell.example'+dim(']')+' has joined '+roomLabel(active);
+  else if(author==='*')html+=' '+'<span style="color:'+paint(s.actionTone,'var(--mt-green)')+'">* '+text+'</span>';
   else {
     const mention=/\bmxl\b/i.test(text), me=author==='mxl';
-    const name=nickButton(author,esc(author),mention?'#f095fa':me?'var(--mt-hi)':colour(author),'mt-author'+(s.align==='right'?' mt-right':''));
+    const name=nickButton(author,esc(author),mention?paint(s.mentionTone,'#f095fa'):me&&s.nickcolours==='mixed'?'var(--mt-hi)':colour(author),'mt-author'+(s.align==='right'?' mt-right':''));
     html+=dim('&lt;')+(active.pm?'':dim(prefix(rankOf(active,author))))+name+dim('&gt; ')+
-      '<span class="'+(mention?'mt-notify':me?'mt-white':'')+'">'+text.replace(/https:\/\/sasl\.ircnet\.com/g,tint('https://sasl.ircnet.com'))+'</span>';
+      '<span style="color:'+paint(mention?s.mentionTone:me?s.selfTone:s.bodyTone,mention?'#eb97fe':me?'var(--mt-hi)':'var(--mt-mid)')+'">'+text.replace(/https:\/\/sasl\.ircnet\.com/g,tint('https://sasl.ircnet.com'))+'</span>';
   }
   return '<div class="mt-msg"><span>'+html+'</span></div>';
 }
@@ -384,7 +511,8 @@ function status(){
 }
 function renderNav(reset=false){
   const old=nav.scrollTop, focus=nav.contains(document.activeElement)?document.activeElement?.dataset.mt:null;
-  $('.mt-launch').hidden=!!top()||s.locked;
+  $('.mt-tools').hidden=!!top()||s.locked;
+  $('.mt-manage').hidden=active.status||active.pm;
   $('.mt-lock').innerHTML=dim('[ ')+(s.locked?tint('Privacy ON '):dim('Privacy OFF'))+dim(' ]');
   $('.mt-lock').setAttribute('aria-label',s.locked?'Privacy ON':'Privacy OFF');
   nav.innerHTML=sidebar();
@@ -395,14 +523,11 @@ function renderList(){
   const enabled=s.nicks==='screen'&&!s.locked&&!active.pm&&!active.status;
   list.hidden=!enabled;
   if(!enabled){list.innerHTML='';return}
-  const rx=['op','voice','normal'],recent=active.log.map(([v])=>v.split(' ')[0]).reverse();
-  const people=active.members.slice().sort((x,y)=>{
-    if(s.sort==='activity'){
-      const a=recent.indexOf(x),b=recent.indexOf(y);
-      if(a!==b)return (a<0?10000:a)-(b<0?10000:b);
-    }
-    return rx.indexOf(rankOf(active,x))-rx.indexOf(rankOf(active,y))||x.localeCompare(y,'en',{sensitivity:'base'});
-  });
+  const rx=['op','voice','normal'];
+  const people=active.members.slice().sort((x,y)=>rx.indexOf(rankOf(active,x))-rx.indexOf(rankOf(active,y))||x.localeCompare(y,'en',{sensitivity:'base'}));
+  const recent=s.sort==='activity'?recentUsers(active).slice(0,+s.limit):[];
+  list.dataset.recent=recentUsers(active).join(',');
+  if(recent.length)people.unshift(...recent,'');
   const css=getComputedStyle(list),h=parseFloat(css.lineHeight);
   const rows=Math.max(3,Math.floor((list.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom))/(small()?Math.max(34,h):h)));
   const paged=people.length>rows, per=paged?rows-2:rows;
@@ -411,9 +536,11 @@ function renderList(){
   const arrow=(down,step)=>paged?btn('step:'+step,(down?'▼ +10':'▲ -10')+dim(down?end:nickOffset+1),'mt-nudge',(down?end===people.length:!nickOffset)?'disabled':''):'';
   const w=s.list_auto==='on'?Math.min(+s.maximum,Math.max(+s.width,...people.map(n=>n.length+3))):+s.width;
   sim.style.setProperty('--mt-nicks',w+'ch');
-  list.innerHTML=arrow(false,-10)+people.slice(nickOffset,end).map(n=>{
+  list.innerHTML=arrow(false,-10)+people.slice(nickOffset,end).map((n,j)=>{
+    if(!n)return '<div class="mt-gap" aria-hidden="true">&nbsp;</div>';
     const rank=rankOf(active,n);
-    let tone=s.list==='ranks'?tones[s[rank]]:s.list==='default'?(rank==='op'?'var(--mt-hi)':rank==='voice'?'var(--mt-mid)':'var(--mt-dim)'):colour(n,s.list==='follow'?s.nickcolours:'mixed');
+    let tone=s.list==='ranks'?paint(s[rank]):s.list==='default'?(rank==='op'?'var(--mt-hi)':rank==='voice'?'var(--mt-mid)':'var(--mt-dim)'):colour(n,s.list==='follow'?s.nickcolours:s.list);
+    if(nickOffset+j<recent.length)tone=paint(s.activeTone,tone);
     const pre=prefix(rank),marker=s.list==='ranks'?pre:rank==='op'?'<span class="mt-white">@</span>':dim(pre);
     return nickButton(n,marker+n,tone,'mt-people');
   }).join('')+arrow(true,10);
@@ -432,7 +559,7 @@ function face(short=false){
 }
 function clock(){
   if(s.locked){$('.mt-private').innerHTML=face(log.clientWidth<simFont*34||log.clientHeight<simFont*12);$('.mt-clock').textContent=''}
-  else $('.mt-clock').textContent='['+timestamp(Date.now(),s.clock==='on')+']';
+  else $('.mt-clock').innerHTML=stamp(Date.now());
   const mini=custom?.querySelector('.mt-mini-clock');
   if(mini&&(previewVisible||!mini.firstChild))mini.innerHTML=face();
 }
@@ -443,7 +570,7 @@ function renderView(){
   sim.classList.toggle('mt-blink',s.blink==='on'&&!paused&&allowsMotion());
   $('.mt-side').classList.toggle('mt-full',s.controls==='full');
   $('.mt-input').classList.toggle('mt-blockcursor',s.cursor==='block');
-  $('.mt-topic').textContent=s.locked?'':active.pm?active.name+'!'+active.name.toLowerCase()+'@shell.example':active.status?'':active.hidden?'-- hide --':cache[active.name][0];
+  $('.mt-topic').textContent=s.locked?'':active.pm?active.name+'!'+active.name.toLowerCase()+'@shell.example':active.status?'':active.hidden?'-- hide --':active.topic;
   $('.mt-private').hidden=!s.locked;
   $('.mt-tabs [data-mt="tab:nick"]').disabled=s.nicks!=='screen'||active.pm||active.status||s.locked;
   $('.mt-tabs [data-mt="menu"]').disabled=s.locked;
@@ -451,6 +578,10 @@ function renderView(){
   const tab=page==='side'&&top()?'menu':'tab:'+page;
   for(const node of host.querySelectorAll('.mt-tabs button'))node.setAttribute('aria-pressed',String(node.dataset.mt===tab));
   const accent=palette[s.style][3];
+  for(const [key,base] of Object.entries({clock:accent,info:paint(s.clockTone),network:'var(--mt-hi)',status:'var(--mt-hi)',alert:accent,control:accent,rail:accent,cursor:accent,input:'var(--mt-hi)',typing:accent,new:'#eb97fe'})){
+    const val=s[key+'Tone']||s[key+'_colour'];
+    host.style.setProperty('--tone-'+key,val==='clock'?paint(s.clockTone):paint(val,base));
+  }
   host.style.setProperty('--mt-green',accent);
   custom?.style.setProperty('--mt-green',accent);
   if(s.locked)$('.mt-notice').hidden=true;
@@ -487,13 +618,19 @@ function notice(text){
   clearTimeout(timer);timer=setTimeout(()=>{n.hidden=true},3500);
 }
 function configure(k,v){
-  if(!Object.hasOwn(options,k)||!options[k][1]?.includes(v))return false;
+  if(!Object.hasOwn(options,k)||(!options[k][1]?.includes(v)&&!(manual.has(k)&&indexed.includes(v))))return false;
+  if(k==='style'){
+    for(const id of manual)s[id]=defaults[id];
+    s.nickcolours='style';s.list='follow';s.overrides={};
+  }
+  if(k==='nickcolours')s.overrides={};
+  if(['limit','timeout','sort'].includes(k))nickOffset=0;
   s[k]=v;
   if(['op','halfop','voice','normal'].includes(k))s.list='ranks';
   if(k==='width'&&+v>+s.maximum)s.maximum=v;
   if(k==='maximum'&&+v<+s.width)s.width=v;
   if(k==='nicks'&&v==='off'&&page==='nick')page='chat';
-  if(s.autoSave==='on')profile=saveProfile();
+  if(s.autoSave==='on')profiles.set(profileName,saveProfile());
   if(!Object.hasOwn(defaults,k))notice('Preview setting only. No IRC connection or disk access.');
   return true;
 }
@@ -553,7 +690,7 @@ function userAction(op,arg,value){
       s.ignored[id]=[...set];stack.pop();renderNav();return;
     }
     if(arg==='kick'){
-      active.members=active.members.filter(n=>n!==nick);add(active,'! <<< '+nick+' was kicked from '+roomLabel(active)+' by mxl');
+      active.members=active.members.filter(n=>n!==nick);active.ops=active.ops.filter(n=>n!==nick);active.voices=active.voices.filter(n=>n!==nick);add(active,'! <<< '+nick+' was kicked from '+roomLabel(active)+' by mxl');
     }else{
       const k=arg.endsWith('op')?'ops':'voices', addMode=!arg.startsWith('de');
       active[k]=active[k].filter(n=>n!==nick);if(addMode)active[k].push(nick);
@@ -595,17 +732,37 @@ function action(a,e){
   }
   if(s.locked)return;
   switch(kind){
+    case 'manage':return openChannel();
+    case 'cm':return channelAction(p,q,v);
+    case 'named':{
+      if(p==='save'){
+        let name=$('#mt-name').value.trim().toLowerCase();
+        if(!/^[a-z0-9][a-z0-9_-]{0,15}$/.test(name))return notice('Start with a letter or digit. Use up to 16 letters, numbers, - or _.');
+        if(name==='default'||profiles.has(name))return notice('Name already used. Select another name.');
+        profileName=name;profiles.set(name,saveProfile());
+      }else if(p==='delete'){profiles.delete(q);if(profileName===q)profileName='default'}
+      else if(profiles.has(q)){profileName=q;Object.assign(s,JSON.parse(JSON.stringify(profiles.get(q))))}
+      stack.pop();render(true,true);notice('Profiles are local to this tab. Active profile: '+profileName);return;
+    }
     case 'menu':stack=['home'];page='side';render(true,true);break;
     case 'back':back();break;
     case 'open':
+      if(p==='save'){profiles.set(profileName,saveProfile());notice('Saved '+profileName+' in this tab.');return}
+      if(p==='events'&&!active.pm&&!active.status&&!active.examples){
+        active.examples=true;['+ Lumen','! <<< Lumen has left '+active.name,'! orbit is now known as orbit_','! orbit_ is now known as orbit','! topic on '+active.name+' set by mxl: '+active.topic,'! mode/'+active.name+' [+t] by mxl','! <<< Sol was kicked by orbit [Test room]'].forEach(v=>add(active,v));
+        reading=false;
+      }
       if(['all','inbox'].includes(p))stack=[];
       stack.push(p);page='side';render(true,true);break;
-    case 'set':configure(p,q);stack.pop();render(true,true);break;
+    case 'set':{
+      if(!configure(p,q))break;
+      if(manual.has(p)||p==='style')render(true);
+      else{stack.pop();render(true,true)}
+      break;
+    }
     case 'profile':
-      if(p==='save')profile=saveProfile();
-      if(p==='factory'){profile=undefined;s=JSON.parse(JSON.stringify(defaults))}
-      if(p==='load')Object.assign(s,JSON.parse(JSON.stringify(profile||defaults)));
-      stack.pop();render(true,true);notice('Default profile '+({save:'saved',load:'loaded',factory:'reset'})[p]+' in this tab.');break;
+      if(p==='factory'){profiles.clear();profileName='default';s=JSON.parse(JSON.stringify(defaults));stack=[];page='chat';render(false,true);notice('Profiles reset in this tab.')}
+      break;
     case 'purge':remove(r=>r.pm&&(p!=='closeRead'||!r.unread));break;
     case 'fold':folded[p]=!folded[p];renderNav();break;
     case 'net':
@@ -639,6 +796,7 @@ host.addEventListener('contextmenu',e=>{
   if(kind==='net'){folded[p]=true;renderNav();return}
   if(kind!=='focus')return;
   const r=at(+p,q);if(!r||r.status)return;
+  if(s.rightclick==='manage'&&!r.pm)return openChannel(r);
   if(s.confirm==='on'&&(pendingClose?.id!==r.id||Date.now()-pendingClose?.time>1500)){
     pendingClose={id:r.id,time:Date.now()};
     return notice('MATRIX: repeat right-click within 1.5 s to close the selected conversation.');
@@ -646,6 +804,7 @@ host.addEventListener('contextmenu',e=>{
   pendingClose=null;$('.mt-notice').hidden=true;remove(x=>x===r);
 });
 host.addEventListener('keydown',e=>{
+  if(e.target.id==='mt-name'&&e.key==='Enter'){e.preventDefault();action('named:save',e);return}
   if(e.key==='Escape'&&(top()||page!=='chat')){e.preventDefault();e.stopPropagation();back()}
 });
 nav.addEventListener('dragstart',e=>{
@@ -690,6 +849,13 @@ function command(line){
   if(cmd==='/matrix'){
     if(a==='menu')return b==='off'?(stack=[],page='chat',render()):action('menu');
     if(a==='doctor')return action('open:doctor');
+    if(a==='profile'&&b==='list')return notice('Active: '+profileName+' · Saved: '+([...profiles.keys()].join(', ')||'none'));
+    if(a==='profile'&&b==='save'&&(!c||/^[a-z0-9][a-z0-9_-]{0,15}$/.test(c))){
+      profileName=c||profileName;profiles.set(profileName,saveProfile());render(true);return notice('Saved '+profileName+' in this tab.');
+    }
+    if(a==='profile'&&b==='load'&&profiles.has(c)){
+      profileName=c;Object.assign(s,JSON.parse(JSON.stringify(profiles.get(c))));render(true);return notice('Loaded '+profileName+' in this tab.');
+    }
     if(a==='unread')return action('open:all');
     if(a==='next')return focusRoom(rooms.find(r=>r.mentions||r.pm&&r.unread));
     if(a==='privacy'&&b==='effect'){k='privacy';v=c}
@@ -748,7 +914,7 @@ input.addEventListener('input',e=>{
   if(s.locked||!e.data||e.data.length!==1||paused||!allowsMotion()||s.typing==='off'||s.keys==='off')return;
   const p=input.parentElement,old=p.querySelector('.mt-glyph');old?.remove();
   const ch=document.createElement('span');ch.className='mt-glyph';ch.textContent=alphabet[Math.floor(Math.random()*36)];
-  ch.style.cssText='position:absolute;pointer-events:none;top:0;left:'+Math.max(0,input.selectionStart-1)+'ch;background:var(--mt-bg);color:var(--mt-green)';
+  ch.style.cssText='position:absolute;pointer-events:none;top:0;left:'+Math.max(0,input.selectionStart-1)+'ch;background:var(--mt-bg);color:var(--tone-typing)';
   if(input.selectionStart*simFont*.61<input.clientWidth){p.appendChild(ch);setTimeout(()=>ch.remove(),+s.flash)}
 });
 let pendingMessage;
@@ -766,7 +932,7 @@ function schedule(){
         const msg=format(room.log.at(-1));lines.insertAdjacentHTML('beforeend',msg);
         if(!reading)log.scrollTop=log.scrollHeight;
         fx.mask();fx.frame(performance.now(),true);
-        if(s.sort==='activity')renderList();
+        if(s.sort==='activity'){list.dataset.recent=recentUsers(active).join(',');renderList()}
       }
       if(!top()||['all','inbox'].includes(top()))renderNav();
       status();
@@ -886,7 +1052,7 @@ class Effects {
     const ctx=this.ctx;
     this.canvas.classList.toggle('mt-trans',transition);
     const effect=transition?'rain':!allowsMotion()?'off':this.preview?s.effect:s.locked?s.privacy:active.pm||active.status?'off':s.effect;
-    const shade=s[effect+'_colour'], colours=palette[transition||!shade||shade==='style'?s.style:shade];
+    const shade=transition?s.windows_colour:s[effect+'_colour'], colours=palette[!shade||shade==='style'?s.style:shade];
     const speed=transition?'fast':s[effect+'_speed'],density=transition?'heavy':s[effect+'_density'];
     this.next=t+(effect==='rain'?{slow:120,normal:80,fast:32}[speed]:effect==='stars'?(speed==='fast'?80:140):1000);
     const dt=paused?0:Math.min(.2,(t-this.time)/1000);this.time=t;
@@ -959,6 +1125,9 @@ function show(mode){
     folded=[false,true];page='side';stack=[];render(true,true);return;
   }
   if(active.pm||active.status)focusRoom(at(0,'#ircnet')||rooms.find(r=>!r.status&&!r.pm),false);
+  if(mode==='manage')return openChannel();
+  if(mode==='colours'){stack=['home','colset'];page='side';render(true,true);return}
+  if(mode==='activity'){s.nicks='screen';configure('sort','activity');stack=[];page=small()?'nick':'chat';render(true,true);return}
   if(mode==='whois'){s.whois='active';if(at(0,'#ircnet'))focusRoom(at(0,'#ircnet'),false);return whois('mxl')}
   if(mode==='nicklist'){s.nicks='screen';page=small()?'nick':'chat'}
   if(['rain','stars'].includes(mode)){s.effect=mode;page='chat'}
@@ -983,6 +1152,9 @@ document.fonts.ready.then(()=>{fx.font=0;if(preview)preview.font=0;renderList();
 document.addEventListener('visibilitychange',()=>{schedule();resume()});
 setInterval(()=>{
   if(!paused&&(visible||previewVisible)&&!document.hidden)clock();
+  if(visible&&!paused&&!document.hidden&&s.sort==='activity'&&list.dataset.recent!==recentUsers(active).join(',')){
+    list.dataset.recent=recentUsers(active).join(',');renderList();
+  }
 },1000);
 setInterval(()=>{
   if(visible&&!paused&&!document.hidden&&!top()&&!dragging&&!nav.contains(document.activeElement))renderNav();

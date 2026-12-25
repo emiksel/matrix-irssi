@@ -42,7 +42,7 @@
       else link.removeAttribute('aria-current');
     });
   }, {rootMargin:'-20% 0px -65%'});
-  all('a',nav).forEach(a => observer.observe($(a.hash)));
+  all('a[href^="#"]',nav).forEach(a => observer.observe($(a.hash)));
   const reveal = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) if (isIntersecting) {
       target.classList.remove('pending');
