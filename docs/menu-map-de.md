@@ -1,0 +1,553 @@
+# MATRIX 5.3.2 FINAL — Menüübersicht
+
+[Benutzerhandbuch mit Optionen und Standardwerten](user-guide-de.md) · [Projekt auf GitHub](https://github.com/emiksel/matrix-irssi)
+
+[EN](menu-map.md) · [PL](menu-map-pl.md) · [IT](menu-map-it.md) · **DE**
+
+Diese Übersicht folgt der Menüreihenfolge von MATRIX 5.3.2. Klicke auf **Menu** oben in der linken Seitenleiste oder gib `/matrix menu` ein. Großgeschriebene Gruppennamen sind Überschriften. Klicke auf eine Zeile, um ihr Untermenü zu öffnen oder die Option zu ändern. **Back**, die rechte Maustaste und Seitensteuerungen helfen bei der Navigation. Menüüberschriften sind keine zusätzlichen Klickschritte. Menübezeichnungen und Werte bleiben entsprechend der Oberfläche auf Englisch.
+
+Einige Optionen hängen vom Terminal, Kanalberechtigungen oder gespeicherten Profilen ab. Schmale Bereiche können Nick sort, Nick hues, Blink, Switch, Active for, Twinkle, Star count, Private msgs, Keep oder Invites +I anzeigen. Das Menü kann bei geringer Breite Bezeichnungen kürzen. Standardwerte sind Werkseinstellungen; vorhandene Konfigurationen können abweichen. Ein gemeinsames Untermenü wird einmal ausgeklappt. Bedingte, durch / getrennte Bezeichnungen sind Alternativen. Dynamische Werte und Titel wie Profilnamen und Zugriffsmasken werden generisch dargestellt. Einige Aktionen öffnen direkt Review. Die verknüpfte Referenz beschreibt dieselben Einstellungen an allen Zugangsstellen.
+
+
+## MATRIX MENU
+
+- **PERSONALISATION**
+  - **Appearance** — Gesamterscheinungsbild, Uhren und Cursor auswählen.
+    - Style — Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal (Standard: Classic). Den visuellen Hauptstil auswählen. Das Auswählen oder erneute Auswählen setzt manuelle Rollenfarben zurück und pausiert individuelle Nickfarben. Minimal pausiert Animationen.
+    - Colours — Auto / 16 / 256 (Standard: Auto). Auto erkennt die Farbunterstützung anhand von TERM. 16 für einfache Terminals oder 256 für geeignete Terminals und Screen verwenden.
+    - **CLOCK**
+      - Format — HH:MM:SS / HH:MM (Standard: HH:MM:SS). Uhr mit oder ohne Sekunden anzeigen.
+      - Colour — Farbe der Uhr und Chat-Zeitstempel festlegen. Style folgt dem gewählten Thema. [Werte](user-guide-de.md#menu-appearance).
+    - **INFO BAR**
+      - Colour — Gesamtfarbe der Infoleiste festlegen. Follow clock verwendet die Uhrenfarbe. [Werte](user-guide-de.md#menu-appearance).
+    - **CURSOR**
+      - Shape — Block / Underscore (Standard: Underscore). Einen ausgefüllten Block oder Unterstrich als Eingabecursor wählen. Das tatsächliche Aussehen hängt vom Terminal ab.
+  - **Colour settings** — Alle Farbeinstellungen an einem Ort.
+    - **THEME**
+      - Style — Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal (Standard: Classic). Den visuellen Hauptstil auswählen. Das Auswählen oder erneute Auswählen setzt manuelle Rollenfarben zurück und pausiert individuelle Nickfarben. Minimal pausiert Animationen.
+      - Colour mode — Auto / 16 / 256 (Standard: Auto). Auto erkennt die Farbunterstützung anhand von TERM. 16 für einfache Terminals oder 256 für geeignete Terminals und Screen verwenden.
+    - **CHAT**
+      - **Messages** — Farben für verschiedene Chat-Textarten wählen.
+        - My nick — Dein eigener Nick im Chat. [Werte](user-guide-de.md#menu-chat-colours).
+        - My messages — Text deiner eigenen Kanalnachrichten. [Werte](user-guide-de.md#menu-chat-colours).
+        - Messages — Text gewöhnlicher eingehender Kanalnachrichten. [Werte](user-guide-de.md#menu-chat-colours).
+        - Mentions — Text hervorgehobener Kanalnachrichten. [Werte](user-guide-de.md#menu-chat-colours).
+        - Private messages — Nachrichtentext in Privatgesprächen. [Werte](user-guide-de.md#menu-chat-colours).
+        - Actions — Aktionszeilen wie /me waves. [Werte](user-guide-de.md#menu-chat-colours).
+      - **Events** — Farben für Chat-Ereignisse wählen.
+        - Join — Wenn jemand einen Kanal betritt. [Werte](user-guide-de.md#menu-chat-events).
+        - Part — Wenn jemand einen Kanal verlässt. [Werte](user-guide-de.md#menu-chat-events).
+        - Quit — Wenn jemand die IRC-Verbindung trennt. [Werte](user-guide-de.md#menu-chat-events).
+        - Nick changes — Wenn jemand den Nick ändert. [Werte](user-guide-de.md#menu-chat-events).
+        - Topic — Topic-Informationen und Änderungen. [Werte](user-guide-de.md#menu-chat-events).
+        - Modes — Änderungen der Kanalmodi. [Werte](user-guide-de.md#menu-chat-events).
+        - Kick / Ban — Text von Kick- und Ban-Ereignissen. [Werte](user-guide-de.md#menu-chat-events).
+        - New messages — Visuelle Trennlinie für ungelesene Nachrichten. [Werte](user-guide-de.md#menu-chat-events).
+      - Nick colours — Die Palette für Chat-Nicks auswählen. Mixed vergibt unterschiedliche Farben; Style folgt dem Thema; eine benannte oder nummerierte Farbe vereinheitlicht Nickfarben; Off entfernt die allgemeine Palette. Explizite individuelle Farben sind auch bei Off möglich. Die Auswahl von Off löscht aktive individuelle Ausnahmen. Die native Erwähnungshervorhebung bleibt aktiv. [Werte](user-guide-de.md#menu-colour-settings).
+      - Clock — Farbe der Uhr und Chat-Zeitstempel festlegen. Style folgt dem gewählten Thema. [Werte](user-guide-de.md#menu-colour-settings).
+    - **PANELS**
+      - **Sidebar** — Farben der Seitenleiste wählen.
+        - **NETWORKS**
+          - Network — Netzwerküberschriften. [Werte](user-guide-de.md#menu-side-colours).
+          - Status — Beschriftungen der Statusfenster. [Werte](user-guide-de.md#menu-side-colours).
+        - **CHANNELS**
+          - Active channel — Aktuell ausgewählter Kanal. [Werte](user-guide-de.md#menu-side-colours).
+          - Channel names — Namen der anderen Kanäle. [Werte](user-guide-de.md#menu-side-colours).
+          - Channel numbers — Fensternummern neben den Kanälen. [Werte](user-guide-de.md#menu-side-colours).
+        - **ACTIVITY**
+          - Unread — Anzeigen gewöhnlicher ungelesener Aktivität. [Werte](user-guide-de.md#menu-side-colours).
+          - Mentions — Anzeigen für Nachrichten, die dich erwähnen. [Werte](user-guide-de.md#menu-side-colours).
+          - Private messages — Privatnachrichtenanzeigen. [Werte](user-guide-de.md#menu-side-colours).
+          - Blink colour — Farbe beim Blinken der Benachrichtigungen. [Werte](user-guide-de.md#menu-side-colours).
+        - **PANEL**
+          - Controls — Steuersymbole der Seitenleiste. [Werte](user-guide-de.md#menu-side-colours).
+          - Dividers — Trennlinien der Bereiche. [Werte](user-guide-de.md#menu-side-colours).
+          - Menu — Schaltfläche zum Öffnen des Menüs. [Werte](user-guide-de.md#menu-side-colours).
+          - Privacy — Privacy-Schaltfläche. [Werte](user-guide-de.md#menu-side-colours).
+      - **Nicklist** — Palette des rechten Bereichs, Rangfarben, Aktivität und eigenen Nick einstellen.
+        - Colours — Farbgebung der rechten Nickliste wählen. Follow chat folgt den Chat-Nickfarben (verwendet das Thema, wenn diese ohne Ausnahmen deaktiviert sind); Default nutzt eingebaute Rangfarben; Mixed vergibt Nickfarben; By rank nutzt Rank colours; eine benannte oder nummerierte Palette gibt allen den gewählten Farbton. [Werte](user-guide-de.md#menu-list-tints).
+        - **Rank colours** — Für jeden Rang eine andere Farbe wählen. Die Auswahl einer Rangfarbe schaltet die Liste auf By rank um.
+          - @ Operator — Farbe der Kanaloperatoren. [Werte](user-guide-de.md#menu-list-ranks).
+          - Halfop — Farbe der Half-Operatoren, sofern unterstützt. [Werte](user-guide-de.md#menu-list-ranks).
+          - + Voice — Farbe der Mitglieder mit Voice. [Werte](user-guide-de.md#menu-list-ranks).
+          - Normal — Farbe der Mitglieder ohne diese Ränge. [Werte](user-guide-de.md#menu-list-ranks).
+        - Activity — Farbe der Nicks in der Gruppe kürzlich aktiver Sprecher. Die vollständige Liste behält normale Farben; dein eigener Nick nutzt My nick, falls eingestellt. [Werte](user-guide-de.md#menu-list-tints).
+        - My nick — Farbe deines eigenen Nicks in der Liste. [Werte](user-guide-de.md#menu-list-tints).
+      - **Info bar** — Gesamtfarbe der Leiste und Farben einzelner Felder wählen.
+        - Bar colour — Gesamtfarbe der Infoleiste festlegen. Follow clock verwendet die Uhrenfarbe. [Werte](user-guide-de.md#menu-info-colours).
+        - **DETAILS**
+          - Network — Netzwerkfeld der Infoleiste. [Werte](user-guide-de.md#menu-info-colours).
+          - Channel — Kanalfeld der Infoleiste. [Werte](user-guide-de.md#menu-info-colours).
+          - PM — Privatnachrichtenfeld. [Werte](user-guide-de.md#menu-info-colours).
+          - Mentions — Erwähnungsfeld. [Werte](user-guide-de.md#menu-info-colours).
+          - Last — Feld für letzte Aktivität. [Werte](user-guide-de.md#menu-info-colours).
+      - **Cursor & Input** — Farben für Eingabe, Prompt, Cursor und Tippeffekt wählen.
+        - Cursor — Cursorfarbe festlegen, sofern vom Terminal unterstützt. [Werte](user-guide-de.md#menu-entry-colours).
+        - Prompt — Farbe des Eingabeprompts. [Werte](user-guide-de.md#menu-entry-colours).
+        - Input text — Farbe des eingegebenen Textes. [Werte](user-guide-de.md#menu-entry-colours).
+        - Typing FX — Farbe des Tippblitzes. [Werte](user-guide-de.md#menu-entry-colours).
+    - **EFFECTS**
+      - Rain — Farbe der Regenanimation wählen. Gemeinsam für Channel FX und Privacy FX. [Werte](user-guide-de.md#menu-colour-settings).
+      - Stars — Farbe der Sternanimation wählen. Gemeinsam für Channel FX und Privacy FX. [Werte](user-guide-de.md#menu-colour-settings).
+      - Windows — Farbe der Fensterübergangsanimation. [Werte](user-guide-de.md#menu-colour-settings).
+      - Typing FX — Farbe des Tippblitzes. [Werte](user-guide-de.md#menu-colour-settings).
+  - **Sidebar** — Die Gesprächsliste links konfigurieren.
+    - **Colours** — Einzelne Farben der Seitenleiste öffnen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-side-colours).)
+    - Controls — Full / Off (Standard: Off). Full zeigt die Steuerelemente P, M und H in Kanalzeilen. Off blendet sie aus, ohne die Kanäle unzugänglich zu machen.
+    - Accents — On / Off (Standard: On). Dekorative Akzente der Bereiche aktivieren.
+    - Blink numbers — On / Off (Standard: On). Benachrichtigungsnummern bei ungelesener Aufmerksamkeit blinken lassen. Beim Deaktivieren bleiben die Gesprächsanzeigen verfügbar.
+    - Right click — Close / Manage (Standard: Close). Rechtsklick auf einen Kanal schließt ihn oder öffnet Channel Management. Rechtsklick auf einen PM schließt diesen weiterhin.
+    - Confirm close — On / Off (Standard: On). Zum Schließen eines ausgewählten Gesprächs einen zweiten Rechtsklick innerhalb von 1,5 Sekunden verlangen.
+  - **Nicknames** — Nickfarben im Chat, Ausrichtung und WHOIS-Ausgabe ändern.
+    - Nick colours — Die Palette für Chat-Nicks auswählen. Mixed vergibt unterschiedliche Farben; Style folgt dem Thema; eine benannte oder nummerierte Farbe vereinheitlicht Nickfarben; Off entfernt die allgemeine Palette. Explizite individuelle Farben sind auch bei Off möglich. Die Auswahl von Off löscht aktive individuelle Ausnahmen. Die native Erwähnungshervorhebung bleibt aktiv. [Werte](user-guide-de.md#menu-nicknames).
+    - Nick align — Left / Right (Standard: Right). Nickspalten im Chat links oder rechts ausrichten.
+    - WHOIS — Status / Active window (Standard: Status). WHOIS-Ausgabe an Status oder das anfragende Fenster senden. Gilt für Nickmenüs und unterstützte WHOIS-Befehle.
+  - **Nicklist** — Die Liste der Kanalmitglieder rechts konfigurieren.
+    - Colours — Farbgebung der rechten Nickliste wählen. Follow chat folgt den Chat-Nickfarben (verwendet das Thema, wenn diese ohne Ausnahmen deaktiviert sind); Default nutzt eingebaute Rangfarben; Mixed vergibt Nickfarben; By rank nutzt Rank colours; eine benannte oder nummerierte Palette gibt allen den gewählten Farbton. [Werte](user-guide-de.md#menu-list-options).
+    - **Rank colours** — Für jeden Rang eine andere Farbe wählen. Die Auswahl einer Rangfarbe schaltet die Liste auf By rank um. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-list-ranks).)
+    - Nick order — Rank / Activity (Standard: Rank). Rank sortiert zuerst nach Rang, dann nach Nick. Activity stellt der vollständigen nach Rang sortierten Liste eine Gruppe kürzlich aktiver Sprecher voran.
+    - Activity limit — 5 / 10 / 15 / 20 (Standard: 5). Maximale Anzahl kürzlich aktiver Sprecher in Activity, nach jüngster Aktivität sortiert. Kurze Bereiche zeigen weniger an, damit die vollständige Liste erreichbar bleibt.
+    - Activity timeout — 5 / 10 / 15 / 30 / 60 min (Standard: 15 min). Jeder kürzlich aktive Sprecher scheidet nach dieser Zeit ohne weitere Nachricht einzeln aus. Der Benutzer bleibt in der vollständigen Liste.
+    - **WIDTH**
+      - Auto width — On / Off (Standard: Off). Breite des rechten Bereichs automatisch zwischen eingestelltem Minimum und Maximum anpassen.
+      - Minimum / Fixed width — 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32 (Standard: 16 Spalten). Feste Breite bei deaktiviertem Auto width; Mindestbreite bei Aktivierung. Eine Erhöhung über Maximum hebt auch Maximum an.
+      - Maximum — 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80 (Standard: 24 Spalten). Obere Breitengrenze im automatischen Modus. Eine Verringerung unter Minimum senkt auch Minimum.
+  - **Effects** — Animationen in Kanälen, im Privacy-Modus und beim Tippen steuern.
+    - **ANIMATION**
+      - Motion — On / Off (Standard: On). Hauptschalter für MATRIX-Animationen. Off pausiert Animationen; Minimal pausiert ebenfalls normale Animationen.
+      - **Channel FX** — Effekt in aktiven Kanalansichten wählen und einstellen.
+        - Mode — Rain / Stars / Off (Standard: Rain). Dekorativen Kanaleffekt auswählen. Er gilt für aktive Kanalansichten; alleinige Änderungen der Rain- oder Stars-Einstellungen ändern den gewählten Effekt nicht.
+        - **Rain** — Farbe, Geschwindigkeit und Dichte des Regens einstellen.
+          - Colour — Farbe der Regenanimation wählen. Gemeinsam für Channel FX und Privacy FX. [Werte](user-guide-de.md#menu-rain-options).
+          - Speed — Slow / Normal / Fast (Standard: Normal). Bewegungsgeschwindigkeit der Regenströme.
+          - Density — Light / Normal / Heavy (Standard: Normal). Anzahl dargestellter Regenströme.
+        - **Stars** — Aussehen und Animation der Sterne einstellen.
+          - Colour — Farbe der Sternanimation wählen. Gemeinsam für Channel FX und Privacy FX. [Werte](user-guide-de.md#menu-star-options).
+          - Brightness — Normal / Soft / Bright (Standard: Normal). Maximale Leuchtstärke der Sterne.
+          - Frequency — Normal / Rare / Often (Standard: Normal). Häufigkeit neuer Lichtpunkte.
+          - Twinkle speed — Normal / Slow / Fast (Standard: Normal). Geschwindigkeit, mit der Sterne aufleuchten und verblassen.
+          - Star density — Normal / Light / Heavy (Standard: Normal). Anzahl dargestellter Sterne.
+      - Privacy FX — Rain / Stars / Off (Standard: Rain). Privacy-Überlagerung wählen. Off verdeckt den Chat weiterhin und behält Uhr und Datum.
+    - **WINDOWS**
+      - Transitions — Window / Join / Off (Standard: Window). Window animiert Kanalwechsel per Maus; Join animiert das Betreten eines Kanals; Off deaktiviert Übergänge.
+      - Colour — Farbe der Fensterübergangsanimation. [Werte](user-guide-de.md#menu-effects).
+      - Duration — 180 / 250 / 360 / 500 / 700 / 900 ms (Standard: 360 ms). Dauer eines Fensterübergangs. Eine vorhandene gültige benutzerdefinierte Dauer im Bereich kann ebenfalls erscheinen.
+    - **KEYBOARD**
+      - Typing FX — On / Off (Standard: On). Visuelle Tippblitze aktivieren.
+      - Colour — Farbe des Tippblitzes. [Werte](user-guide-de.md#menu-effects).
+      - Flash time — 20 / 35 / 50 / 80 / 100 / 120 ms (Standard: 35 ms). Dauer eines Tippblitzes. Eine gültige vorhandene benutzerdefinierte Dauer im Bereich kann ebenfalls erscheinen.
+- **MESSAGES**
+  - Inbox — Liste ungelesener Privatnachrichten und Erwähnungen öffnen.
+  - **Close read PMs** — Gelesene Privatgespräche in allen Netzwerken schließen.
+    - **ALL NETWORKS**
+      - Cancel — Zurückkehren, ohne PMs zu schließen.
+      - Close read PMs — Ungelesene PMs offen lassen und gelesene in allen Netzwerken schließen.
+  - **Close all PMs** — Alle Privatgespräche einschließlich ungelesener schließen.
+    - **ALL NETWORKS**
+      - Cancel — Zurückkehren, ohne PMs zu schließen.
+      - Close all PMs — Alle offenen PMs in allen Netzwerken einschließlich ungelesener schließen.
+  - **Msg Guard** — Schutz vor Privatnachrichten- und CTCP-Floods steuern.
+    - **ALL NETWORKS**
+      - **Protection** — Festlegen, ob Msg Guard aktiviert ist.
+        - On — Schutz aktivieren (Werkseinstellung).
+        - **Off** — Schutz erst nach Bestätigung deaktivieren; aktuelle Sperren und Zähler zurücksetzen.
+          - Cancel — Schutz unverändert lassen.
+          - Disable guard — Schutz deaktivieren und Sperren zurücksetzen.
+      - **CTCP mode / CTCP paused** — Filterung von Client-zu-Client-Anfragen wählen. Der gespeicherte CTCP-Modus pausiert bei deaktiviertem Protection.
+        - **Strict** — Standard. Begrenzt technische Anfragen und weist nicht vertrauenswürdige Anfragen außer sicheren Diagnosen wie PING und VERSION ab.
+          - **ALL NETWORKS**
+            - Cancel — Vorherigen Modus beibehalten.
+            - Set CTCP Strict — Modus anwenden und CTCP-Sperren zurücksetzen. Die Auswahl des bereits aktiven Modus schließt das Menü ohne Zurücksetzen der Zähler.
+        - **Limit** — Technische CTCP-Anfragen ratenbegrenzen. Neue nicht vertrauenswürdige DCC-Anfragen können weiterhin blockiert werden.
+          - **ALL NETWORKS**
+            - Cancel — Vorherigen Modus beibehalten.
+            - Set CTCP Limit — Modus anwenden und CTCP-Sperren zurücksetzen. Die Auswahl des bereits aktiven Modus schließt das Menü ohne Zurücksetzen der Zähler.
+        - **Block** — Eingehende technische CTCP-Anfragen, die der Guard verarbeitet, blockieren; zulässige oder verfolgte Antwortpfade bleiben berücksichtigt.
+          - **ALL NETWORKS**
+            - Cancel — Vorherigen Modus beibehalten.
+            - Set CTCP Block — Modus anwenden und CTCP-Sperren zurücksetzen. Die Auswahl des bereits aktiven Modus schließt das Menü ohne Zurücksetzen der Zähler.
+        - **Off** — Technische CTCP-Filterung deaktivieren. Der gewöhnliche PM-Schutz bleibt unabhängig.
+          - **ALL NETWORKS**
+            - Cancel — Vorherigen Modus beibehalten.
+            - Set CTCP Off — Modus anwenden und CTCP-Sperren zurücksetzen. Die Auswahl des bereits aktiven Modus schließt das Menü ohne Zurücksetzen der Zähler.
+      - **Status** — Aktuelle Grenzwerte und aktive Sperren anzeigen.
+        - Protection — Aktueller Schutzstatus.
+        - **PM / NOTICE**
+          - New senders — Massengrenzwert für neue Absender.
+          - Per sender — Nachrichtengrenzwert je Absender.
+          - Mass block — Dauer der Massensperre.
+          - Max PMs — Grenzwert der maximalen Query-Anzahl.
+          - Flood cleanup — Durch Floods erzeugte Query-Fenster automatisch schließen.
+        - **CTCP**
+          - Mode / Paused — Aktueller CTCP-Modus.
+          - Senders — CTCP-Grenzwert für neue Absender.
+          - Per sender — CTCP-Grenzwert je Absender.
+          - Mass block — Dauer der CTCP-Massensperre.
+          - PING/VER — Sichere Diagnoseanfragen innerhalb der Guard-Grenzen zulassen.
+        - **NETWORK LOCKS**
+          - PM — Aktuelle Übersicht der PM-Sperren.
+          - CTCP — Aktuelle Übersicht der CTCP-Sperren.
+          - < Back — Zu Msg Guard zurückkehren.
+    - **ACTIONS**
+      - **Unlock** — Guard-Sperren und Zähler in allen Netzwerken zurücksetzen.
+        - **ALL NETWORKS**
+          - Cancel — Sperren bestehen lassen.
+          - Clear all blocks — Alle Guard-Zähler und Sperren zurücksetzen.
+      - **Purge PMs** — Alle Privatgespräche in allen Netzwerken schließen.
+        - **ALL NETWORKS**
+          - Cancel — PMs offen lassen.
+          - Close all PMs — Alle offenen PM-Gespräche schließen.
+- **AUTOMATION**
+  - **Away** — Automatisch als abwesend markieren und Abwesenheitsantworten verwalten.
+    - **AUTOMATIC**
+      - Auto Away — On / Off (Standard: Off). Nach der Leerlaufzeit als abwesend markieren. Eine Kanalnachricht oder /me beendet das automatische Away.
+      - Idle time — 5 / 10 / 15 / 30 / 60 / 120 / 240 / 480 min (Standard: 60 min). Zeit ohne Aktivität vor Auto Away. Ein vorhandener positiver benutzerdefinierter Wert kann ebenfalls angeboten werden.
+      - Away reason — Texteditor (siehe Away-Texteditor) (Standard: Away (leerer benutzerdefinierter Text)). Den an IRC gesendeten Abwesenheitsgrund einstellen. Der [Away-Texteditor](user-guide-de.md#menu-away-edit) bietet Save, Use default und Cancel. Einfachen einzeiligen Text mit höchstens 220 UTF-8-Bytes verwenden.
+    - **NOTIFICATIONS**
+      - Auto NOTICE — On / Off (Standard: On). Bei Abwesenheit automatisch eine private NOTICE an Personen senden, die dich erwähnen. Ratenbegrenzungen reduzieren Spam.
+      - Reply to PM — On / Off (Standard: Off). Bei Abwesenheit auch automatisch auf Privatnachrichten antworten, abhängig von Auto NOTICE und Flood-Schutz.
+      - NOTICE text — Texteditor (siehe Away-Texteditor) (Standard: I'm currently away. (leerer benutzerdefinierter Text)). Text der automatischen Abwesenheitsantwort wählen. Den [Away-Texteditor](user-guide-de.md#menu-away-edit) verwenden. Dasselbe Limit von einer Zeile und 220 Bytes gilt.
+      - Include reason — On / Off (Standard: Off). Den Abwesenheitsgrund bei Bedarf an automatische Notices anhängen. Dadurch kann er anderen Personen mitgeteilt werden.
+    - **REPORT**
+      - Unread PMs — On / Off (Standard: On). Ungelesene Privatnachrichten in den Bericht bei deiner Rückkehr aufnehmen.
+      - Message text — On / Off (Standard: On). Nachrichtentext statt nur Zusammenfassungen für den Away-Bericht behalten.
+  - **Auto cycle** — In bestimmten Situationen Kanäle automatisch erneut betreten oder verlassen und wieder betreten.
+    - Rejoin on kick — On / Off (Standard: Off). Nach einem Kick versuchen, den Kanal erneut zu betreten, mit Schutz vor wiederholten Versuchen. IRC-Sperren und Berechtigungen können dies verhindern.
+    - Alone, no op — On / Off (Standard: Off). Versuchen, einen Kanal zu verlassen und erneut zu betreten, wenn du einziges Mitglied ohne Operatorstatus bist. Geschützte Einladungs- oder Schlüsselkanäle werden übersprungen. Operatorstatus ist nicht garantiert.
+    - Delay — 2 / 3 / 5 / 10 / 15 / 30 / 60 s (Standard: 5 s). Wartezeit vor automatischem Cycle oder Wiedereintritt. Weitere Sicherheitsprüfungen können den Vorgang verzögern oder abbrechen.
+- **SYSTEM**
+  - **Logs** — Chats protokollieren und Protokollspeicher verwalten.
+    - Logging — On / Off (Standard: Off). Eigene lokale Textprotokolle von MATRIX aktivieren. Bei Error Speicher und Berechtigungen prüfen.
+    - **RECORD**
+      - Channels — On / Off (Standard: On). Kanalgespräche protokollieren.
+      - Private messages — On / Off (Standard: On). Gewöhnliche Privatgespräche protokollieren. MATRIX überspringt bekannte IRC-Dienstziele und erkannte Authentifizierungsbefehlspräfixe. Keine vertraulichen Texte teilen, da die Filterung keine Geheimhaltung garantiert.
+      - Channel events — On / Off (Standard: On). Kanalereignisse protokollieren.
+      - Network status — On / Off (Standard: On). Statusnachrichten protokollieren.
+    - **PRIVACY**
+      - Hidden channels — On / Off (Standard: Off). Mit Hide maskierte Kanäle einschließen. Der Privacy-Modus selbst pausiert die Protokollierung nicht.
+    - **STORAGE**
+      - **Rotation** — Festlegen, wie Dateien nach Datum aufgeteilt werden.
+        - Daily — Select (Standard: Default). Dateien nach Tagen trennen.
+        - Monthly — Dateien nach Monaten trennen.
+        - Single — Pro Ziel ein fortlaufendes Protokoll verwenden.
+      - **Retention** — Festlegen, wie lange MATRIX Protokolle aufbewahrt.
+        - Forever — Select (Standard: Default). Alte Protokolle nicht automatisch löschen.
+        - **7 days** — Protokolle so viele Tage behalten; kürzere Aufbewahrung kann nach Zustimmung ältere MATRIX-Protokolleinträge entfernen.
+          - Cancel — Bisherige Aufbewahrungsdauer beibehalten.
+          - Apply — Aufbewahrung von 7 Tagen anwenden; ältere MATRIX-Protokolleinträge können gelöscht werden.
+        - **30 days** — Protokolle so viele Tage behalten; kürzere Aufbewahrung kann nach Zustimmung ältere MATRIX-Protokolleinträge entfernen.
+          - Cancel — Bisherige Aufbewahrungsdauer beibehalten.
+          - Apply — Aufbewahrung von 30 Tagen anwenden; ältere MATRIX-Protokolleinträge können gelöscht werden.
+        - **90 days** — Protokolle so viele Tage behalten; kürzere Aufbewahrung kann nach Zustimmung ältere MATRIX-Protokolleinträge entfernen.
+          - Cancel — Bisherige Aufbewahrungsdauer beibehalten.
+          - Apply — Aufbewahrung von 90 Tagen anwenden; ältere MATRIX-Protokolleinträge können gelöscht werden.
+        - **180 days** — Protokolle so viele Tage behalten; kürzere Aufbewahrung kann nach Zustimmung ältere MATRIX-Protokolleinträge entfernen.
+          - Cancel — Bisherige Aufbewahrungsdauer beibehalten.
+          - Apply — Aufbewahrung von 180 Tagen anwenden; ältere MATRIX-Protokolleinträge können gelöscht werden.
+        - **365 days** — Protokolle so viele Tage behalten; kürzere Aufbewahrung kann nach Zustimmung ältere MATRIX-Protokolleinträge entfernen.
+          - Cancel — Bisherige Aufbewahrungsdauer beibehalten.
+          - Apply — Aufbewahrung von 365 Tagen anwenden; ältere MATRIX-Protokolleinträge können gelöscht werden.
+      - **Log details** — Aktuelle Protokoll- und Speicherinformationen anzeigen.
+        - Logging — Aktueller Zustand: On, Off oder Error.
+        - Networks — Anzahl protokollierter Netzwerke.
+        - Channels — Anzahl protokollierter Kanäle.
+        - PM — Anzahl protokollierter Privatgespräche.
+        - Today (session) — Heute in dieser Sitzung geschriebene Bytes.
+        - Total — Erfasster gesamter Protokollspeicher.
+        - Rotation — Aktuelle Dateirotation.
+        - Keep — Aktuelle Aufbewahrungsdauer.
+        - Errors — Anzahl der Protokollierungsfehler.
+        - Skipped — Beim Scan übersprungene Einträge oder Dateien.
+        - Refresh — Ausstehende Protokollschreibvorgänge ausführen und Speicher erneut erfassen. Große Verzeichnisse können Zeit benötigen.
+  - **GNU Screen** — Screen-spezifische Funktionen konfigurieren (nur in GNU Screen sichtbar).
+    - Nicklist — Screen / Off (Standard: Screen). Rechte Nickliste von GNU Screen anzeigen oder ausblenden. Diese Zeile entfällt, wenn die separate FIFO-Nickliste aktiv ist.
+    - Transitions — On / Off (Standard: On). Fensterübergänge innerhalb von GNU Screen erlauben, sofern die allgemeinen Übergangseinstellungen dies zulassen.
+    - Typing FX — On / Off (Standard: On). Tippeffekte innerhalb von GNU Screen zulassen, sofern globale Tippeffekte und Animationen aktiviert sind.
+  - Help — MATRIX-Befehle und Tipps in Irssi ausgeben.
+- **PROFILES**
+  - Save Matrix — Aktuelle Einstellungen im aktiven Profil speichern. Beim ersten Speichern wird default erstellt; nicht zugeordnete Einstellungen können Save As erfordern.
+  - **Save As** — Ein benanntes Profil aus den aktuellen Einstellungen erstellen.
+    - Type profile name — 1–16 Zeichen: a–z, 0–9, _ oder -; erstes Zeichen alphanumerisch. Eindeutigen Namen eingeben. Eingabe wird in Kleinbuchstaben umgewandelt.
+    - Save — Aktuelle Einstellungen unter diesem Namen speichern.
+    - Cancel — Editor ohne Speichern verlassen.
+  - **Load Matrix** — Ein gespeichertes Profil zum Wiederherstellen auswählen.
+    - Saved profile name — Ausgewähltes gespeichertes Profil wiederherstellen. Das aktive Profil ist mit * markiert. Beim Start wird das zuletzt ausgewählte Profil geladen.
+    - No profiles yet — Wird bei leerer Liste angezeigt.
+  - Auto Save — On / Off (Standard: Off). Änderungen automatisch im aktiven Profil speichern. Bei einer neuen Einrichtung wird durch Aktivieren default erstellt.
+  - **Manage profiles** — Umbenennen, löschen, alte Farben importieren oder das Profil default zurücksetzen.
+    - **ACTIVE PROFILE**
+      - Active profile name — Zeigt das aktive Profil oder den Werkszustand bzw. nicht zugeordneten Zustand.
+      - **Rename profile** — Ein benanntes Profil zum Umbenennen auswählen.
+        - default (locked) — default kann nicht umbenannt werden.
+        - **Saved profile name** — Ein anderes Profil als default wählen.
+          - Profile name — Gleiche Namensregeln wie bei Save As. Neuen Namen eingeben.
+          - Rename — Ausgewähltes Profil umbenennen.
+          - Cancel — Ursprünglichen Namen beibehalten.
+      - **Delete profile** — Ein benanntes Profil zum Löschen auswählen.
+        - default (locked) — default kann nicht gelöscht werden.
+        - **Saved profile name** — Zu löschendes Profil auswählen.
+          - Cancel — Profil behalten.
+          - Yes, delete — Ausgewähltes Profil dauerhaft löschen. Falls aktiv, default laden oder erstellen; war es für den Start ausgewählt, nächstes Mal mit default starten.
+      - **Import colours** — Erscheint nur, wenn ältere gespeicherte Themen verfügbar sind. Farben importieren, ohne andere Einstellungen zu ersetzen.
+        - **OLD THEMES**
+          - **Saved theme name** — Ein altes Thema auswählen.
+            - Cancel — Farben unverändert lassen.
+            - Apply colours — Nur Farbeinstellungen des älteren Themas anwenden. Mit Save Matrix im vollständigen Profil behalten.
+          - No saved colours — Wird angezeigt, wenn keine verfügbar sind.
+      - **Factory reset** — default auf anfängliche MATRIX-Einstellungen zurücksetzen. Andere Profile bleiben gespeichert.
+        - Cancel — Aktuelle Einstellungen unverändert lassen.
+        - Reset default — default auf Werkseinstellungen zurücksetzen und Auto Save ausschalten. Andere gespeicherte Profile bleiben erhalten.
+
+## Channel Management ([i])
+
+- **CHANNEL**
+  - **Information** — Kanaldetails und Topic anzeigen.
+    - **CHANNEL**
+      - Network / channel — Identität des ausgewählten Kanals.
+      - Access — Deine Rolle: Operator oder Member.
+      - Users — Anzahl der Benutzer.
+      - Operators — Anzahl der Operatoren.
+      - Voiced — Anzahl der Benutzer mit Voice.
+      - Modes — Aktuelle Kanalmodi.
+      - Key — Bei gesetztem Wert als ****** maskiert, sonst Off.
+      - Limit — Aktuelles Benutzerlimit oder Off.
+    - **TOPIC**
+      - Topic text — Aktuelles Topic oder (empty).
+      - Set by — Topic-Setzer, falls bekannt.
+      - **Edit topic** — Topic-Editor öffnen, wenn du es ändern darfst.
+        - TYPE HERE — Klartext (Standard: Aktuelles Topic). Aktuelles Topic bearbeiten. Mit Clear bewusst entfernen. Bei Änderung des Topics wird vorhandene IRC-Formatierung entfernt. Es gelten TOPICLEN und Zeilenlängenlimits des Servers.
+        - **[ Review ]** — Änderung validieren und genauen Kanal sowie geplante Aktion anzeigen. Enter öffnet ebenfalls Review.
+          - **TARGET**
+            - Network / channel — Prüfen, ob die geplante Operation den vorgesehenen Kanal betrifft.
+          - **CURRENT (topic edits only)**
+            - Current topic — Vorhandenes Topic und Formatierungswarnung, falls zutreffend.
+          - **PROPOSED CHANGE**
+            - Action and detail — Zeigt vorgesehenes Topic, Moduszeichenfolge, Maske, Limit oder verborgenen Schlüssel.
+            - [ Cancel ] — Zurückkehren, ohne die Änderung zu senden.
+            - [ Confirm ] — Erst senden, nachdem die letzte Review-Seite und vorherige Seiten angesehen wurden. Bei fehlgeschlagener Validierung nicht verfügbar. Antwort des IRC-Servers abwarten.
+        - [ Clear ] — Editor leeren (Ctrl+U).
+        - [ Cancel ] — Bearbeitung abbrechen (Ctrl+G).
+  - **Modes** — Unterstützte Kanalmodi anzeigen oder ändern.
+    - **CHANNEL MODES**
+      - Confirm changes — On / Off (Standard: On). On merkt gewöhnliche Flag-Änderungen mit * für Review vor. Off sendet unterstützte Flag-Umschaltungen direkt beim Klick. Deaktiviert, solange eine vorgemerkte Änderung besteht. Schlüssel-, Limit-, Topic- und Zugriffslistenänderungen erfordern weiterhin Review.
+      - +i Invite only — On / Off. Zum Betreten eine Einladung oder passende Einladungsausnahme verlangen.
+      - +m Moderated — On / Off. Nur sprechberechtigte Benutzer (meist Ops und Benutzer mit Voice) dürfen schreiben.
+      - +n No external — On / Off. Personen außerhalb des Kanals am Senden von Nachrichten dorthin hindern.
+      - +p Private — On / Off. Öffentliche Sichtbarkeit des Kanals gemäß Serverregeln begrenzen. MATRIX behandelt +p und +s als gegenseitig ausschließend.
+      - +s Secret — On / Off. Kanal nach Serverregeln aus gewöhnlichen öffentlichen Listen ausblenden. MATRIX entfernt bei Bedarf +p.
+      - +t Topic lock — On / Off. Topic-Bearbeitung auf Kanaloperatoren beschränken.
+    - **PENDING (when staged changes exist)**
+      - Pending mode string — Zeigt, was gesendet wird, z. B. +im oder -p+s.
+      - **[ Review ]** — Geplante Moduszeichenfolge und Ziel vor dem Anwenden prüfen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+      - [ Reset ] — Ausstehende Änderungen verwerfen und ursprünglichen Moduszustand aktualisieren.
+    - **ACCESS (when no staged changes exist)**
+      - Channel key — Zeigt maskierten Schlüssel oder Off.
+      - **Set key** — Neuen Kanalschlüssel setzen, wenn +k fehlt.
+        - TYPE HERE — Klartext (Standard: Leer). Schlüssel eingeben. Leerzeichen, Kommas, Doppelpunkte und ein einzelnes * sind ungültig. KEYLEN und IRC-Längenlimits gelten. Er wird am Bildschirm maskiert.
+        - **[ Review ]** — Änderung validieren und genauen Kanal sowie geplante Aktion anzeigen. Enter öffnet ebenfalls Review. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+        - [ Clear ] — Editor leeren (Ctrl+U).
+        - [ Cancel ] — Bearbeitung abbrechen (Ctrl+G).
+      - **Remove key** — Vorhandenen Schlüssel entfernen; öffnet bei bekanntem Schlüssel direkt Review, sonst den Editor Current key.
+        - TYPE HERE — Klartext (Standard: Aktueller Schlüssel, falls bekannt). Aktuellen Schlüssel entfernen; falls bekannt, kann MATRIX direkt mit dem bereits angegebenen Schlüssel zu Review wechseln. Der Schlüssel bleibt maskiert.
+        - **[ Review ]** — Änderung validieren und genauen Kanal sowie geplante Aktion anzeigen. Enter öffnet ebenfalls Review. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+        - [ Clear ] — Editor leeren (Ctrl+U).
+        - [ Cancel ] — Bearbeitung abbrechen (Ctrl+G).
+      - User limit — Zeigt Limit oder Off.
+      - **Set limit** — Positives Benutzerlimit für den Kanal festlegen.
+        - TYPE HERE — Ganzzahl 1–2147483647 (Standard: Aktuelles Limit oder leer). Maximale erlaubte Mitgliederzahl eingeben. Der Server kann ein kleineres Limit erzwingen.
+        - **[ Review ]** — Änderung validieren und genauen Kanal sowie geplante Aktion anzeigen. Enter öffnet ebenfalls Review. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+        - [ Clear ] — Editor leeren (Ctrl+U).
+        - [ Cancel ] — Bearbeitung abbrechen (Ctrl+G).
+      - **Remove limit** — +l entfernen, wenn gesetzt; öffnet direkt Review.
+        - **Review (opens directly)** — Entfernung des bestehenden Benutzerlimits (-l) prüfen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+  - **Edit topic** — Kanal-Topic bearbeiten, sofern erlaubt. Andernfalls erscheint Locked. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-topic).)
+- **ACCESS**
+  - **Ban list** — +b-Masken anzeigen oder verwalten.
+    - Loading... — Wird beim Abrufen der Serverliste angezeigt.
+    - Refresh — Aktuelle Liste vom Server abrufen.
+    - **Add ban** — Maskeneditor öffnen (nur Operatoren, Liste muss bereit sein).
+      - TYPE HERE — nick!user@host (Standard: Leer). Maske passend zu nick!user@host eingeben, z. B. SomeNick!*@*. Die Liste muss aktuell sein; doppelte Masken werden abgelehnt. Bei weitreichenden Wildcards beachten, wer betroffen ist.
+      - **[ Review ]** — Änderung validieren und genauen Kanal sowie geplante Aktion anzeigen. Enter öffnet ebenfalls Review. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+      - [ Clear ] — Editor leeren (Ctrl+U).
+      - [ Cancel ] — Bearbeitung abbrechen (Ctrl+G).
+    - **MASKS +b**
+      - No entries — Wird angezeigt, wenn die aktuelle Liste leer ist.
+      - **Mask** — Auf eine vorhandene Maske klicken, um Setzer und Zeitpunkt anzuzeigen.
+        - **MASK +b**
+          - Mask — Ausgewählte Servermaske.
+        - **SET BY**
+          - Setter — Wer die Maske hinzugefügt hat, falls bekannt.
+          - Date and time — Wann sie hinzugefügt wurde, falls vom Server angegeben.
+          - **Remove ban** — Zum Entfernen dieser Maske direkt Review öffnen; für Operatoren verfügbar, wenn der Eintrag noch aktuell ist.
+            - **Review** — Entfernung der genau ausgewählten Maske prüfen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+  - **Exceptions +e** — Ban-Ausnahmen anzeigen oder verwalten, sofern unterstützt.
+    - Loading... — Wird beim Abrufen der Serverliste angezeigt.
+    - Refresh — Aktuelle Liste vom Server abrufen.
+    - **Add exception** — Maskeneditor öffnen (nur Operatoren, Liste muss bereit sein).
+      - TYPE HERE — nick!user@host (Standard: Leer). Maske passend zu nick!user@host eingeben, z. B. SomeNick!*@*. Die Liste muss aktuell sein; doppelte Masken werden abgelehnt. Bei weitreichenden Wildcards beachten, wer betroffen ist.
+      - **[ Review ]** — Änderung validieren und genauen Kanal sowie geplante Aktion anzeigen. Enter öffnet ebenfalls Review. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+      - [ Clear ] — Editor leeren (Ctrl+U).
+      - [ Cancel ] — Bearbeitung abbrechen (Ctrl+G).
+    - **MASKS +e**
+      - No entries — Wird angezeigt, wenn die aktuelle Liste leer ist.
+      - **Mask** — Auf eine vorhandene Maske klicken, um Setzer und Zeitpunkt anzuzeigen.
+        - **MASK +e**
+          - Mask — Ausgewählte Servermaske.
+        - **SET BY**
+          - Setter — Wer die Maske hinzugefügt hat, falls bekannt.
+          - Date and time — Wann sie hinzugefügt wurde, falls vom Server angegeben.
+          - **Remove exception** — Zum Entfernen dieser Maske direkt Review öffnen; für Operatoren verfügbar, wenn der Eintrag noch aktuell ist.
+            - **Review** — Entfernung der genau ausgewählten Maske prüfen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+  - **Invite except. +I** — Einladungsausnahmen anzeigen oder verwalten, sofern unterstützt.
+    - Loading... — Wird beim Abrufen der Serverliste angezeigt.
+    - Refresh — Aktuelle Liste vom Server abrufen.
+    - **Add exception** — Maskeneditor öffnen (nur Operatoren, Liste muss bereit sein).
+      - TYPE HERE — nick!user@host (Standard: Leer). Maske passend zu nick!user@host eingeben, z. B. SomeNick!*@*. Die Liste muss aktuell sein; doppelte Masken werden abgelehnt. Bei weitreichenden Wildcards beachten, wer betroffen ist.
+      - **[ Review ]** — Änderung validieren und genauen Kanal sowie geplante Aktion anzeigen. Enter öffnet ebenfalls Review. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+      - [ Clear ] — Editor leeren (Ctrl+U).
+      - [ Cancel ] — Bearbeitung abbrechen (Ctrl+G).
+    - **MASKS +I**
+      - No entries — Wird angezeigt, wenn die aktuelle Liste leer ist.
+      - **Mask** — Auf eine vorhandene Maske klicken, um Setzer und Zeitpunkt anzuzeigen.
+        - **MASK +I**
+          - Mask — Ausgewählte Servermaske.
+        - **SET BY**
+          - Setter — Wer die Maske hinzugefügt hat, falls bekannt.
+          - Date and time — Wann sie hinzugefügt wurde, falls vom Server angegeben.
+          - **Remove exception** — Zum Entfernen dieser Maske direkt Review öffnen; für Operatoren verfügbar, wenn der Eintrag noch aktuell ist.
+            - **Review** — Entfernung der genau ausgewählten Maske prüfen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-cm-review).)
+- **PEOPLE**
+  - **Operators** — Operatoren und Benutzer mit Voice anzeigen; auf einen Nick klicken, um dessen Aktionen zu öffnen.
+    - **OPERATORS**
+      - **@nickname** — Aktuellen Operator auswählen, um dessen Nickmenü zu öffnen.
+        - Query — Privatgespräch mit dem ausgewählten Nick öffnen.
+        - WHOIS — Benutzerinformationen anfordern; Ausgabe folgt Menu → Nicknames → WHOIS.
+        - Ping — CTCP-PING-Anfrage zur Messung der Antwortzeit senden.
+        - Version — IRC-Clientversion des Benutzers anfordern.
+        - **Nick colour >** — Eine Farbe nur für diesen Nick auf dieser Verbindung vergeben oder entfernen.
+          - Nick colour — Auto entfernt die individuelle Einstellung. Style folgt dem Thema; eine benannte oder nummerierte Farbe setzt diesen Nick individuell. Das Menü bleibt während der Vorschau geöffnet. Der Titel [List] kennzeichnet reine Listenfarbe. Eine Farbauswahl reaktiviert diesen Nick nach einem Stilwechsel. [Werte](user-guide-de.md#menu-nick-colour).
+        - Copy nick — Kopieren des Nicks in die Terminalzwischenablage anfordern. Das Terminal kann OSC-52-Schreibvorgänge ablehnen; Auswahl mit Shift ist eine Alternative.
+        - **Ignore >** — Zu ignorierende Nachrichtenarten für diesen Nick auf dieser Verbindung wählen.
+          - < Back — Zum Nickmenü zurückkehren.
+          - On network — Genaue Verbindung, für die der Filter gilt.
+          - **Private messages** — Ignorieren dieser Nachrichtenart umschalten. [x] bedeutet derzeit ignoriert.
+            - < Ignore — Zurückgehen, ohne anzuwenden.
+            - On network — Zeigt die betroffene Verbindung.
+            - Filter type — Zeigt, welcher Filter geändert wird.
+            - Confirm ignore / Confirm removal — Geplanten Filter oder dessen Entfernung anwenden. Aktuelle Regel zuerst erneut prüfen.
+          - **Channel text** — Ignorieren dieser Nachrichtenart umschalten. [x] bedeutet derzeit ignoriert.
+            - < Ignore — Zurückgehen, ohne anzuwenden.
+            - On network — Zeigt die betroffene Verbindung.
+            - Filter type — Zeigt, welcher Filter geändert wird.
+            - Confirm ignore / Confirm removal — Geplanten Filter oder dessen Entfernung anwenden. Aktuelle Regel zuerst erneut prüfen.
+          - **Notices** — Ignorieren dieser Nachrichtenart umschalten. [x] bedeutet derzeit ignoriert.
+            - < Ignore — Zurückgehen, ohne anzuwenden.
+            - On network — Zeigt die betroffene Verbindung.
+            - Filter type — Zeigt, welcher Filter geändert wird.
+            - Confirm ignore / Confirm removal — Geplanten Filter oder dessen Entfernung anwenden. Aktuelle Regel zuerst erneut prüfen.
+          - **CTCP** — Ignorieren dieser Nachrichtenart umschalten. [x] bedeutet derzeit ignoriert.
+            - < Ignore — Zurückgehen, ohne anzuwenden.
+            - On network — Zeigt die betroffene Verbindung.
+            - Filter type — Zeigt, welcher Filter geändert wird.
+            - Confirm ignore / Confirm removal — Geplanten Filter oder dessen Entfernung anwenden. Aktuelle Regel zuerst erneut prüfen.
+          - **Actions (/me)** — Ignorieren dieser Nachrichtenart umschalten. [x] bedeutet derzeit ignoriert.
+            - < Ignore — Zurückgehen, ohne anzuwenden.
+            - On network — Zeigt die betroffene Verbindung.
+            - Filter type — Zeigt, welcher Filter geändert wird.
+            - Confirm ignore / Confirm removal — Geplanten Filter oder dessen Entfernung anwenden. Aktuelle Regel zuerst erneut prüfen.
+          - **Ignore all...** — Alle verfügbaren Nachrichtenebenen für diesen Nick ignorieren.
+            - < Ignore — Zurückgehen, ohne anzuwenden.
+            - On network — Zeigt die betroffene Verbindung.
+            - Filter type — Zeigt, welcher Filter geändert wird.
+            - Confirm ignore / Confirm removal — Geplanten Filter oder dessen Entfernung anwenden. Aktuelle Regel zuerst erneut prüfen.
+          - **Clear filters...** — Alle Filter aus der passenden einfachen Regel entfernen, sofern vorhanden.
+            - < Ignore — Zurückgehen, ohne anzuwenden.
+            - On network — Zeigt die betroffene Verbindung.
+            - Filter type — Zeigt, welcher Filter geändert wird.
+            - Confirm ignore / Confirm removal — Geplanten Filter oder dessen Entfernung anwenden. Aktuelle Regel zuerst erneut prüfen.
+        - **Kick...** — Nick nach Bestätigung aus dem Kanal entfernen; erfordert Operatorrechte.
+          - Cancel — Nichts unternehmen.
+          - From channel — Ausgewählten Kanal bestätigen.
+          - Confirm kick — Ausgewähltes aktuelles Mitglied kicken, wenn weiterhin berechtigt.
+        - **Op... / Deop...** — Operatorstatus des ausgewählten Mitglieds vergeben oder entfernen. Die sichtbare Option hängt vom aktuellen Rang ab.
+          - < Back — Zurückkehren, ohne den Rang zu ändern.
+          - On channel — Zielkanal.
+          - Confirm Op — +o für dieses Mitglied senden, sofern weiterhin erlaubt.
+          - Confirm Deop — -o für dieses Mitglied senden, sofern weiterhin erlaubt.
+        - **Voice... / Devoice...** — Voice für das ausgewählte Mitglied vergeben oder entfernen.
+          - < Back — Zurückkehren, ohne den Rang zu ändern.
+          - On channel — Zielkanal.
+          - Confirm Voice — +v für dieses Mitglied senden, sofern weiterhin erlaubt.
+          - Confirm Devoice — -v für dieses Mitglied senden, sofern weiterhin erlaubt.
+        - Close — Nickmenü schließen. Auch [x] im Titel schließt es.
+    - **VOICED**
+      - **+nickname** — Mitglied mit Voice auswählen, um dessen Nickmenü zu öffnen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-nick-menu).)
+  - **Statistics** — Kanalaktivität der lokalen Sitzung anzeigen.
+    - **LOCAL SESSION**
+      - Since — Zeitpunkt des Beginns der lokalen Statistik.
+      - Messages — In der lokalen Sitzung gezählte Nachrichten.
+      - Joins — Lokal gezählte Joins.
+      - Departures — Lokal gezählte Abgänge.
+      - Peak users — Höchste lokale Benutzerzahl.
+    - **MOST ACTIVE**
+      - Nickname and count — Bis zu drei aktivste Sprecher nach Nachrichtenanzahl; No messages bei leerer Liste.
+- View only — Wird angezeigt, wenn du keine Berechtigung zum Bearbeiten von Topic oder Modi hast.
+
+## Nick-Kontextmenü
+
+- Query — Privatgespräch mit dem ausgewählten Nick öffnen.
+- WHOIS — Benutzerinformationen anfordern; Ausgabe folgt Menu → Nicknames → WHOIS.
+- Ping — CTCP-PING-Anfrage zur Messung der Antwortzeit senden.
+- Version — IRC-Clientversion des Benutzers anfordern.
+- **Nick colour >** — Eine Farbe nur für diesen Nick auf dieser Verbindung vergeben oder entfernen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-nick-colour).)
+- Copy nick — Kopieren des Nicks in die Terminalzwischenablage anfordern. Das Terminal kann OSC-52-Schreibvorgänge ablehnen; Auswahl mit Shift ist eine Alternative.
+- **Ignore >** — Zu ignorierende Nachrichtenarten für diesen Nick auf dieser Verbindung wählen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-ignore).)
+- **Kick...** — Nick nach Bestätigung aus dem Kanal entfernen; erfordert Operatorrechte. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-kick).)
+- **Op... / Deop...** — Operatorstatus des ausgewählten Mitglieds vergeben oder entfernen. Die sichtbare Option hängt vom aktuellen Rang ab. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-nick-op).)
+- **Voice... / Devoice...** — Voice für das ausgewählte Mitglied vergeben oder entfernen. (gleiches Untermenü; siehe [Referenz](user-guide-de.md#menu-nick-voice).)
+- Close — Nickmenü schließen. Auch [x] im Titel schließt es.
+
+## Inbox-Bereich
+
+- INBOX (count) — Zeigt ungelesene PMs und Erwähnungen, älteste dringende Einträge zuerst. [x] schließt den Bereich.
+- UNREAD (count) — Alternative Ansicht über /inbox all oder /matrix unread; schließt auch gewöhnliche ungelesene Kanäle ein.
+- Message preview — Auf einen Eintrag klicken, um das Gespräch zu öffnen und den ersten ungelesenen PM anzuzeigen, falls verfügbar. Zeigt Zeit, Netzwerk, Typ, Anzahl, Fensternummer und Nick/Kanal. Verborgene Kanäle haben maskierte Namen ohne Vorschau; stummgeschaltete Kanäle werden ausgelassen.
+- Page [>] — Nächste Seite. Mausrad oder /inbox prev und /inbox more funktionieren ebenfalls.
+- All caught up — Keine passenden ungelesenen Gespräche.
+
+## Privacy-Schaltfläche / Benachrichtigungen
+
+- Privacy OFF / Privacy ON — Untere Schaltfläche anklicken, um Chats zu maskieren oder wiederherzustellen. Während der Aktivierung sind Chatinhalte verborgen und normale Eingaben blockiert; Benachrichtigungssummen je Netzwerk bleiben sichtbar. Unlock setzt diese Zähler zurück. Protokollierung läuft weiter, falls aktiviert.
+- Notifications — Neue angenommene Privatnachrichten je Netzwerk seit Beginn von Privacy. Dieser Bereich zeigt weder Nick noch Nachrichtenvorschau.
+
+## Away-Texteditor (Away reason / NOTICE text)
+
+- Save — Bearbeiteten Text speichern (Enter).
+- Use default — Benutzerdefinierten Text löschen und eingebaute Nachricht wiederherstellen.
+- Cancel — Vorherigen Eingabeentwurf wiederherstellen, ohne die Einstellung zu ändern.
+
+## Farbwähler (gemeinsam für Farboptionen und individuelle Nickfarben)
+
+- Benannte Farben und der aktuell gewählte Wert mit [x] markiert.
+- **256 colours** → 000–015, 016–031, 032–047, 048–063, 064–079, 080–095, 096–111, 112–127, 128–143, 144–159, 160–175, 176–191, 192–207, 208–223, 224–239, 240–255.
+  - Einen Bereich und dann die genaue Farbe auswählen (#000 bis #255).
+  - Back führt zu den Bereichen zurück, dann zu den benannten Farben und anschließend zum übergeordneten Menü.
+  - Prev / Next und Mausrad wechseln die Seiten, wenn der Bereich zu niedrig ist.
+  - Änderungen werden sofort angewendet. Back macht sie nicht rückgängig.
+
+## Steuerelemente der Seitenleiste außerhalb von Menu
+
+- **[i]** — Channel Management für den ausgewählten beigetretenen Kanal.
+- **Menu** — Hauptmenü öffnen; [x] schließt es.
+- **Privacy OFF / ON** — Gesprächsansicht verbergen oder wiederherstellen.
+- **P / p** — Kanal innerhalb seines Netzwerks anheften oder lösen.
+- **M / m** — Kanalbenachrichtigungen stummschalten oder wieder aktivieren.
+- **H / h** — Kanalname und Topic maskieren oder wiederherstellen.
+- **[-] / [+]** — Netzwerk ein- oder ausklappen; blinkendes + zeigt ungelesene PMs oder Erwähnungen an.
+- **Status** — Statusfenster dieses Netzwerks öffnen.
+- **Kanal- oder PM-Zeile** — Linksklick zum Öffnen; Rechtsklick zum Schließen oder zur Kanalverwaltung gemäß Sidebar-Einstellungen.
+- **Kanal ziehen** — Kanalpositionen tauschen.
+- **Scroll-Steuerelemente der Nickliste** — Kanalmitglieder durchscrollen; doppelter Linksklick auf einen Nick öffnet einen PM, Rechtsklick öffnet Aktionen.
+- **Ungelesene Vorschau** — PM oder Erwähnung in Inbox auswählen.
+
+Im [vollständigen Benutzerhandbuch](user-guide-de.md) findest du die Funktionsweise und Einschränkungen jeder Funktion.

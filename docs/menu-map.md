@@ -2,6 +2,8 @@
 
 [User guide with options and defaults](user-guide.md) · [Project on GitHub](https://github.com/emiksel/matrix-irssi)
 
+**EN** · [PL](menu-map-pl.md) · [IT](menu-map-it.md) · [DE](menu-map-de.md)
+
 This map follows the menu order in MATRIX 5.3.2. Click **Menu** at the top of the left sidebar or type `/matrix menu`. The capitalised group names are headings. Click a row to open its submenu or change the option. **Back**, the right mouse button and the page controls help you navigate. Menu headings are not additional click steps.
 
 Some options depend on the terminal, channel privileges or saved profiles. Narrow panels can show Nick sort, Nick hues, Blink, Switch, Active for, Twinkle, Star count, Private msgs, Keep or Invites +I. The menu may shorten a label when the panel is narrow. Defaults refer to factory settings; existing configurations can differ. A shared submenu is expanded once. Conditional labels separated by / indicate alternatives. Dynamic values and titles such as saved profile names and access masks are shown generically. Some actions open Review directly. Its linked reference describes the same settings wherever they are opened.

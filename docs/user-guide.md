@@ -2,6 +2,8 @@
 
 [Quick menu map](menu-map.md) · [Project on GitHub](https://github.com/emiksel/matrix-irssi)
 
+**EN** · [PL](user-guide-pl.md) · [IT](user-guide-it.md) · [DE](user-guide-de.md)
+
 MATRIX is an interface for Irssi. It adds a left sidebar for networks and conversations, an optional right-hand nicklist, colours, mouse controls, channel management and more. This guide explains what each option does and how to find it.
 
 ## Getting started

@@ -4,7 +4,7 @@
 
 The browser demo runs locally with simulated conversations, colour palettes and channel management. All edits and profiles are confined to the tab. It does not open an IRC connection. The HTML, JavaScript, styles, fonts and graphics here are the sources for the 5.3.2 FINAL site.
 
-The user guide is available as an English and Polish static page with a searchable menu reference. Open `user-guide.html` or `user-guide-pl.html` in the staged site.
+The searchable user guide is available in English, Polish, Italian and German. Open `user-guide.html`, `user-guide-pl.html`, `user-guide-it.html` or `user-guide-de.html` in the staged site. All four guides share the same menu structure and language switcher.
 
 ## Preview the complete site
 

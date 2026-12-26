@@ -2,6 +2,8 @@
 
 [English](menu-map.md) · [Instrukcja obsługi](user-guide-pl.md)
 
+[EN](menu-map.md) · **PL** · [IT](menu-map-it.md) · [DE](menu-map-de.md)
+
 Otwórz **Menu** u góry lewego panelu albo wpisz `/matrix menu`. Nazwy opcji pozostawiono po angielsku, aby można było odnaleźć je w Irssi. Nagłówki grupują opcje. Back i prawy przycisk myszy cofają, Prev / Next przewijają strony.
 
 ## Menu główne

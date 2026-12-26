@@ -2,6 +2,8 @@
 
 [English](user-guide.md) · [Mapa menu](menu-map-pl.md) · [Strona MATRIX](https://matrix.ipv4.pl/)
 
+[EN](user-guide.md) · **PL** · [IT](user-guide-it.md) · [DE](user-guide-de.md)
+
 ## Szybki start
 
 ### Od czego zacząć

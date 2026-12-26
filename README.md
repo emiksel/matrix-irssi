@@ -8,8 +8,10 @@
   <a href="https://matrix.ipv4.pl/#video">Watch the film</a> &nbsp;·&nbsp;
   <a href="docs/commands.md">Commands</a> &nbsp;·&nbsp;
   <a href="docs/menu-map.md">Menu map</a> &nbsp;·&nbsp;
-  <a href="docs/user-guide.md">User guide</a> &nbsp;·&nbsp;
-  <a href="docs/user-guide-pl.md" lang="pl">PL</a>
+  <a href="docs/user-guide.md">Guide (EN)</a> &nbsp;·&nbsp;
+  <a href="docs/user-guide-pl.md" lang="pl">Guide (PL)</a> &nbsp;·&nbsp;
+  <a href="docs/user-guide-it.md" lang="it">Guide (IT)</a> &nbsp;·&nbsp;
+  <a href="docs/user-guide-de.md" lang="de">Guide (DE)</a>
 </p>
 
 MATRIX gives [Irssi](https://irssi.org/) a clickable sidebar and a shared inbox for all your IRC networks. Fold a busy network down to one line. If someone mentions you or sends a private message, the **+** blinks. Open `/inbox` to see who needs a reply.
@@ -81,9 +83,16 @@ Start `screen -S matrix irssi` or use your current Irssi session. Then enter the
 
 ## Documentation
 
-- [Menu map (EN)](docs/menu-map.md) · [Mapa menu (PL)](docs/menu-map-pl.md) — complete menu hierarchy and context menus.
-- [User guide (EN)](docs/user-guide.md) · [Instrukcja obsługi (PL)](docs/user-guide-pl.md) — all options, available values, defaults and practical examples.
-- [Interactive web guide (EN)](https://matrix.ipv4.pl/user-guide.html) · [Instrukcja na stronie (PL)](https://matrix.ipv4.pl/user-guide-pl.html) — searchable menu reference (available once the website patch is deployed).
+The complete, version-specific documentation is available in four languages. Menu labels, commands and setting values match MATRIX in Irssi.
+
+| Language | Menu map | User guide | Interactive web guide |
+| --- | --- | --- | --- |
+| English (EN) | [Menu map](docs/menu-map.md) | [User guide](docs/user-guide.md) | [Web guide](https://matrix.ipv4.pl/user-guide.html) |
+| Polski (PL) | [Mapa menu](docs/menu-map-pl.md) | [Instrukcja obsługi](docs/user-guide-pl.md) | [Instrukcja WWW](https://matrix.ipv4.pl/user-guide-pl.html) |
+| Italiano (IT) | [Mappa dei menu](docs/menu-map-it.md) | [Guida utente](docs/user-guide-it.md) | [Guida web](https://matrix.ipv4.pl/user-guide-it.html) |
+| Deutsch (DE) | [Menüübersicht](docs/menu-map-de.md) | [Benutzerhandbuch](docs/user-guide-de.md) | [Online-Handbuch](https://matrix.ipv4.pl/user-guide-de.html) |
+
+The Italian and German web guides are included in the website source and become available on the official site once the corresponding website patch is deployed.
 
 ## Explore
 
