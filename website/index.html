@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050807">
-  <meta name="description" content="MATRIX 5.3.0 FINAL by mxl adds channel management, live colour palettes, a recent-speaker list and a unified inbox to Irssi. Try the interactive IRC demo or download the Perl script.">
+  <meta name="description" content="MATRIX 5.3.1 FINAL by mxl improves profile recovery, nickname colours and channel management in Irssi. Try the interactive IRC demo or download the Perl script.">
   <meta name="author" content="mxl">
   <link rel="canonical" href="https://matrix.ipv4.pl/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/DMMono_400Regular.woff" as="font" type="font/woff" crossorigin>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MATRIX 5.3.0 FINAL for Irssi">
+  <meta property="og:title" content="MATRIX 5.3.1 FINAL for Irssi">
   <meta property="og:description" content="Experience IRC differently. Explore the interactive terminal, watch the release film and install MATRIX in Irssi.">
   <meta property="og:image" content="https://matrix.ipv4.pl/assets/social.jpg?v=530">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="MATRIX 5.3.0 FINAL for Irssi, a terminal interface by mxl">
   <meta property="og:url" content="https://matrix.ipv4.pl/">
   <meta name="twitter:card" content="summary_large_image">
-  <title>MATRIX 5.3.0 FINAL · A mouse-driven IRC interface for Irssi</title>
+  <title>MATRIX 5.3.1 FINAL · A mouse-driven IRC interface for Irssi</title>
   <link rel="stylesheet" href="styles.css?v=530-1">
   <link rel="stylesheet" href="demo.css?v=530-1">
   <script defer src="demo.js?v=530-1"></script>
@@ -50,7 +50,7 @@
       <a href="#demo">Live demo</a><a href="#features">Features</a><a href="#installation">Installation</a><a href="#customize">Customize</a><a href="#faq">FAQ</a>
       <a class="github-link" href="https://github.com/emiksel/matrix-irssi" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
     </nav>
-    <a href="matrix-5.3.0.pl" download class="nav-download">Get MATRIX <svg class="icon"><use href="#i-next"/></svg></a>
+    <a href="matrix-5.3.1.pl" download class="nav-download">Get MATRIX <svg class="icon"><use href="#i-next"/></svg></a>
     <button class="tool nav-menu" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
   </div>
 </header>
@@ -59,11 +59,11 @@
     <div class="rain-field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="wrap">
       <div class="intro">
-        <a href="#installation" class="release"><span>5.3.0 FINAL</span> <b></b> MATRIX FOR IRSSI</a>
+        <a href="#installation" class="release"><span>5.3.1 FINAL</span> <b></b> MATRIX FOR IRSSI</a>
         <h1>Experience IRC <em>differently.</em></h1>
         <p>Follow conversations across networks, choose your colours and manage channels from the sidebar. All inside Irssi.</p>
         <div class="actions">
-          <a class="btn primary" href="matrix-5.3.0.pl" download><svg class="icon"><use href="#i-download"/></svg>Download</a>
+          <a class="btn primary" href="matrix-5.3.1.pl" download><svg class="icon"><use href="#i-download"/></svg>Download</a>
           <a class="btn secondary" href="#video" id="watch"><svg class="icon"><use href="#i-play"/></svg>Watch Demo</a>
           <a class="btn tertiary" href="#installation"><svg class="icon"><use href="#i-book"/></svg>Installation</a>
         </div>
@@ -195,15 +195,15 @@
     </div>
     <ol class="steps reveal">
       <li><h3>Download the script</h3><p>Run this in a fresh working directory.</p>
-        <div class="snippet"><code>curl -fsSLO https://matrix.ipv4.pl/matrix-5.3.0.pl</code></div></li>
-      <li><h3>Verify the download</h3><p>Compare the output with the <a href="assets/matrix-5.3.0.pl.sha256" download>release checksum</a>. Continue only if they match.</p>
-        <div class="snippet"><code>sha256sum matrix-5.3.0.pl</code></div></li>
+        <div class="snippet"><code>curl -fsSLO https://matrix.ipv4.pl/matrix-5.3.1.pl</code></div></li>
+      <li><h3>Verify the download</h3><p>Compare the output with the <a href="assets/matrix-5.3.1.pl.sha256" download>release checksum</a>. Continue only if they match.</p>
+        <div class="snippet"><code>sha256sum matrix-5.3.1.pl</code></div></li>
       <li><h3>Install and start Irssi</h3><p>Move the file to the default scripts directory. If Irssi is already running in GNU Screen, skip the last line.</p>
         <div class="snippet"><code>mkdir -p ~/.irssi/scripts
-mv matrix-5.3.0.pl ~/.irssi/scripts/
+mv matrix-5.3.1.pl ~/.irssi/scripts/
 screen -S matrix irssi</code></div></li>
       <li><h3>Load MATRIX inside Irssi</h3><p>The interface appears automatically. Enter <code>/matrixhelp</code> for shortcuts or <code>/matrix doctor</code> to check your setup.</p>
-        <div class="snippet"><code>/script load matrix-5.3.0.pl</code></div></li>
+        <div class="snippet"><code>/script load matrix-5.3.1.pl</code></div></li>
     </ol>
   </section>
 
@@ -218,12 +218,12 @@ screen -S matrix irssi</code></div></li>
   <section id="faq" class="wrap section split">
     <div class="side reveal"><div class="kicker">FAQ</div><h2>Common questions.</h2></div>
     <div class="faq-list">
-      <details><summary>How do I upgrade to 5.3.0?</summary><p>Back up your Irssi settings and profiles. Run <code>/script list</code> and unload the old MATRIX script by its displayed name. Remove its old autorun link before installing this release. Load one version at a time.</p></details>
+      <details><summary>How do I upgrade to 5.3.1?</summary><p>Back up the entire <code>~/.irssi/matrix/</code> directory and your Irssi settings. Run <code>/script list</code> and unload the old MATRIX script by its displayed name. Remove its old autorun link before installing this release. Load one version at a time.</p></details>
       <details><summary>Where are the new controls?</summary><p>Choose <strong>Menu → Colour settings</strong> for styles and individual colours. A new style resets those colour choices. Use <strong>Nicklist → Nick order → Activity</strong> for recent speakers. Click <strong>[i]</strong> on a channel to open Channel Management. Network permissions apply.</p></details>
       <details><summary>Does the preview connect to IRC?</summary><p>All conversations, edits and moderation actions in this demo stay in this tab. Try a topic change, then use Reset to restore the initial session. The downloadable script uses your real Irssi connections.</p></details>
       <details><summary>Can I keep my existing Irssi setup?</summary><p>Yes. MATRIX runs inside Irssi. Load it in your current session to try it. To remove the interface, use <code>/script unload NAME</code> with the MATRIX name from <code>/script list</code>. Back up your settings before changing scripts.</p></details>
-      <details><summary>How do I load MATRIX on startup?</summary><p>After installing and testing <code>matrix-5.3.0.pl</code>, run this in the shell. Skip this step if you already have an autorun entry for MATRIX.</p><div class="snippet"><code>mkdir -p ~/.irssi/scripts/autorun
-ln -s ../matrix-5.3.0.pl ~/.irssi/scripts/autorun/matrix-5.3.0.pl</code></div></details>
+      <details><summary>How do I load MATRIX on startup?</summary><p>After installing and testing <code>matrix-5.3.1.pl</code>, run this in the shell. Skip this step if you already have an autorun entry for MATRIX.</p><div class="snippet"><code>mkdir -p ~/.irssi/scripts/autorun
+ln -s ../matrix-5.3.1.pl ~/.irssi/scripts/autorun/matrix-5.3.1.pl</code></div></details>
       <details><summary>Why is my nicklist missing?</summary><p>Start Irssi inside GNU Screen, join a channel and enter <code>/nicklist screen</code>. Try <code>/matrix doctor</code> if the layout needs checking. Use <code>/nicklist off</code> to hide it.</p></details>
       <details><summary>Why does right-clicking a PM only select it?</summary><p>With Confirm close enabled, right-click the same PM twice within 1.5 seconds. MATRIX uses Irssi’s <code>WC</code> alias to close a single-item window. In a custom configuration, check <code>/alias WC</code>. If it is missing, restore it with <code>/alias WC window close</code>. To close the active window directly, use <code>/window close</code>.</p></details>
       <details><summary>How do I copy text with the mouse enabled?</summary><p>Hold Left Shift while selecting or pasting in your terminal. If your terminal handles mouse events differently, toggle MATRIX mouse support with <code>/matrixmouse off</code> and restore it with <code>/matrixmouse on</code>.</p></details>
@@ -236,7 +236,7 @@ ln -s ../matrix-5.3.0.pl ~/.irssi/scripts/autorun/matrix-5.3.0.pl</code></div></
 </main>
 <footer class="wrap footer">
   <a class="brand" href="#top"><img src="assets/mark.svg" width="26" height="21" alt="">MATRIX</a>
-  <span>5.3.0 FINAL</span><span>Developed by mxl</span>
+  <span>5.3.1 FINAL</span><span>Developed by mxl</span>
   <a class="github-link" href="https://github.com/emiksel/matrix-irssi" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
   <a class="issue-link" href="https://github.com/emiksel/matrix-irssi/issues/new/choose" target="_blank" rel="noopener noreferrer">Report an issue<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
   <a href="#top" class="to-top">Back to top <svg class="icon"><use href="#i-next"/></svg></a>
