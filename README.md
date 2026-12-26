@@ -6,7 +6,10 @@
   <a href="https://github.com/emiksel/matrix-irssi/releases/download/v5.3.2/matrix-5.3.2.pl"><strong>Download the script</strong></a> &nbsp;·&nbsp;
   <a href="https://matrix.ipv4.pl/#demo">Try the interactive demo</a> &nbsp;·&nbsp;
   <a href="https://matrix.ipv4.pl/#video">Watch the film</a> &nbsp;·&nbsp;
-  <a href="docs/commands.md">Commands</a>
+  <a href="docs/commands.md">Commands</a> &nbsp;·&nbsp;
+  <a href="docs/menu-map.md">Menu map</a> &nbsp;·&nbsp;
+  <a href="docs/user-guide.md">User guide</a> &nbsp;·&nbsp;
+  <a href="docs/user-guide-pl.md" lang="pl">PL</a>
 </p>
 
 MATRIX gives [Irssi](https://irssi.org/) a clickable sidebar and a shared inbox for all your IRC networks. Fold a busy network down to one line. If someone mentions you or sends a private message, the **+** blinks. Open `/inbox` to see who needs a reply.
@@ -75,6 +78,12 @@ Start `screen -S matrix irssi` or use your current Irssi session. Then enter the
 | Run `/matrix profile save night` | Save your layout and preferences for the next session. |
 
 **Before sharing your screen** · `/matrix privacy on` masks chat and blocks submissions. Local input and network totals remain visible. Enabled logging continues. Return with `/matrix privacy off`.
+
+## Documentation
+
+- [Menu map (EN)](docs/menu-map.md) · [Mapa menu (PL)](docs/menu-map-pl.md) — complete menu hierarchy and context menus.
+- [User guide (EN)](docs/user-guide.md) · [Instrukcja obsługi (PL)](docs/user-guide-pl.md) — all options, available values, defaults and practical examples.
+- [Interactive web guide (EN)](https://matrix.ipv4.pl/user-guide.html) · [Instrukcja na stronie (PL)](https://matrix.ipv4.pl/user-guide-pl.html) — searchable menu reference (available once the website patch is deployed).
 
 ## Explore
 
