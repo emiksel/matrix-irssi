@@ -1,9 +1,9 @@
 <h1 align="center"><img src="website/assets/mark.svg" width="38" alt=""> MATRIX for Irssi</h1>
 
-<p align="center"><strong>5.3.1 FINAL</strong> &nbsp;·&nbsp; Perl &nbsp;·&nbsp; GNU GPL v2 &nbsp;·&nbsp; by <a href="https://github.com/emiksel">mxl</a></p>
+<p align="center"><strong>5.3.2 FINAL</strong> &nbsp;·&nbsp; Perl &nbsp;·&nbsp; GNU GPL v2 &nbsp;·&nbsp; by <a href="https://github.com/emiksel">mxl</a></p>
 
 <p align="center">
-  <a href="https://github.com/emiksel/matrix-irssi/releases/download/v5.3.1/matrix-5.3.1.pl"><strong>Download the script</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/emiksel/matrix-irssi/releases/download/v5.3.2/matrix-5.3.2.pl"><strong>Download the script</strong></a> &nbsp;·&nbsp;
   <a href="https://matrix.ipv4.pl/#demo">Try the interactive demo</a> &nbsp;·&nbsp;
   <a href="https://matrix.ipv4.pl/#video">Watch the film</a> &nbsp;·&nbsp;
   <a href="docs/commands.md">Commands</a>
@@ -15,7 +15,15 @@ MATRIX gives [Irssi](https://irssi.org/) a clickable sidebar and a shared inbox 
 
 **[Watch the 9:44 walkthrough](https://matrix.ipv4.pl/#video)** · [Chapter index and full-size screenshots](docs/demo.md) · [Download MP4](https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/MATRIX-5.3.0-FINAL-Official-Demo.mp4)
 
-## New in 5.3.1
+## New in 5.3.2
+
+MATRIX now lets GNU Screen manage mouse reporting. After **Ctrl+A, D**, right-click paste works again at the shell prompt. Run `screen -r` to return to Irssi. MATRIX respects your existing mouse setting.
+
+If you disabled the mouse as a workaround, run `/matrixmouse on` once in Irssi. Use `/matrixmouse status` to check the setting or `/matrixmouse off` to disable it.
+
+[Release notes](docs/release-5.3.2.md)
+
+## Changes in 5.3.1
 
 MATRIX 5.3.1 improves profile recovery, nickname colours and Channel Management.
 
@@ -40,15 +48,15 @@ You need Perl-enabled Irssi on Linux. For the right-hand nicklist, start Irssi i
 In a fresh directory, download the script and verify it before installing. If you have an older copy, [check the upgrade steps](docs/setup.md#upgrading) first.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.3.1/matrix-5.3.1.pl &&
-printf '%s\n' '528bd6aa8f298fe881be1ef900a3d54196ed1403100bba887d0a780dede7580e  matrix-5.3.1.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.3.1.pl "$HOME/.irssi/scripts/matrix-5.3.1.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.3.2/matrix-5.3.2.pl &&
+printf '%s\n' 'd6e21e43bf9d0a281f5295a0b98d505223e677068eef60372812d85e8dd924ef  matrix-5.3.2.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.3.2.pl "$HOME/.irssi/scripts/matrix-5.3.2.pl"
 ```
 
 Start `screen -S matrix irssi` or use your current Irssi session. Then enter these commands **inside Irssi**.
 
 ```text
-/script load matrix-5.3.1.pl
+/script load matrix-5.3.2.pl
 /matrix doctor
 /matrixhelp
 ```

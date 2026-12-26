@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.3.2 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.3.2) · 26 December 2026
+
+MATRIX now lets GNU Screen manage mouse reporting. After **Ctrl+A, D**, right-click paste works again at the shell prompt. Run `screen -r` to return to Irssi. MATRIX respects your existing mouse setting.
+
+If you disabled the mouse as a workaround, run `/matrixmouse on` once in Irssi. Use `/matrixmouse status` to check the setting or `/matrixmouse off` to disable it.
+
 ## [5.3.1 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.3.1) · 26 December 2026
 
 MATRIX 5.3.1 improves profile recovery, nickname colours and Channel Management.
