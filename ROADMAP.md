@@ -18,7 +18,7 @@ The phases below are ordered from smaller improvements to more involved changes.
 ## Phase 2 - Mouse controls and IRC operators
 
 - [ ] Open Channel Information with a single right-click on a channel while preserving the existing double-right-click action to leave it.
-- [ ] Show global IRC operators separately from channel operators in the People and Information sections, where the server provides reliable operator status.
+- [ ] Show global IRC operators separately from channel operators in the People and Information sections, including a list of the nicknames of IRC operators present on the channel, where the server provides reliable operator status.
 
 ## Phase 3 - Activity filtering and event colours
 
