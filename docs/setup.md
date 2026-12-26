@@ -6,21 +6,25 @@
 
 1. Install Irssi with Perl support and a terminal that supports mouse reporting. GNU Screen provides the embedded right-hand nicklist. The sidebar works independently.
 2. Follow the [verified installation steps](../README.md#install). If you already have this repository, you can instead install the root script directly using the commands below.
-3. Start Irssi in GNU Screen, run `/script load matrix-5.3.0.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
+3. Start Irssi in GNU Screen, run `/script load matrix-5.3.1.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
 4. Connect to a network using your usual Irssi setup, then join a channel. Open `/matrix menu` or select **Menu** at the top of the sidebar.
 
 From the repository root, for a new installation with Irssi's default configuration directory, run the following in a shell.
 
 ```sh
-sha256sum -c website/assets/matrix-5.3.0.pl.sha256 &&
-install -Dm644 matrix-5.3.0.pl "$HOME/.irssi/scripts/matrix-5.3.0.pl"
+sha256sum -c website/assets/matrix-5.3.1.pl.sha256 &&
+install -Dm644 matrix-5.3.1.pl "$HOME/.irssi/scripts/matrix-5.3.1.pl"
 ```
 
 If you use Irssi's `--home` option, substitute your scripts directory throughout. Keep the script on disk. Its loader reopens the same file to compile the embedded Perl code.
 
 ## Upgrading
 
-Back up your Irssi configuration and profiles. Run `/script list` and unload the previous MATRIX script by its displayed name. For a 5.2.0 script listed as `matrix_5_2_0`, use `/script unload matrix_5_2_0`. Remove any older MATRIX autorun link before adding a new one. Check for a separate nicklist script or other scripts that also control the sidebar, mouse or status bars.
+Stop other sessions that share your configuration and back up the entire `~/.irssi/matrix/` directory before upgrading. Load only one copy of MATRIX. Run `/matrix doctor` and `/matrix profile list`, then check your active profile and nickname colours.
+
+If MATRIX reports a conflict, reload the newer profile or save your changes under a new name. If a colour record is missing, stop saving and restore the matching files from the same backup. Keep `profiles.json`, `profile-colours.json` and `channel-confirm.json` together when present.
+
+ Run `/script list` and unload the previous MATRIX script by its displayed name. For a 5.2.0 script listed as `matrix_5_2_0`, use `/script unload matrix_5_2_0`. Remove any older MATRIX autorun link before adding a new one. Check for a separate nicklist script or other scripts that also control the sidebar, mouse or status bars.
 
 Install the verified file, load it once, and check `/matrix doctor`. Test resizing the terminal, switching channels and opening a private chat before enabling autorun.
 
@@ -30,7 +34,7 @@ Once the manual load works, run this once in your shell.
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.3.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.3.0.pl"
+ln -s ../matrix-5.3.1.pl "$HOME/.irssi/scripts/autorun/matrix-5.3.1.pl"
 ```
 
 To stop automatic loading, remove only that link. To unload the running copy, use `/script list` and `/script unload matrix_5_3_0`. Your saved profiles remain on disk.

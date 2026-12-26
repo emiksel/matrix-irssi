@@ -1,4 +1,4 @@
-# MATRIX 5.3.0 command reference
+# MATRIX 5.3.1 command reference
 
 [Overview](../README.md) · [Setup](setup.md) · [Walkthrough](demo.md)
 
@@ -33,6 +33,8 @@ Open a channel and select **[i]** beside **Menu**. The button is available in ch
 | Edit topic | Type the proposed topic and select Review. Check the current and new text before confirming. |
 | Modes | Stage changes such as +m. An asterisk marks a pending change. Use Reset to discard, or Review to check the target and changes. |
 | Ban list, Exceptions, Invite exceptions | Inspect +b, +e and +I lists where supported. Select the intended mask and review any removal. |
+
+Check **Confirm changes** before staging mode changes. If the saved choice cannot be verified, confirmation returns to **On**.
 
 Network permissions and supported channel modes vary. In Irssi, confirming an action can change the real channel. The [browser preview](https://matrix.ipv4.pl/#demo) is local.
 
@@ -109,7 +111,7 @@ Use 1–16 characters for a profile name. Start with a letter or digit and use l
 
 | Command | Action |
 | --- | --- |
-| `/matrix profile save night` · `/matrix profile load night` | Save or recall preferences. The last selection loads at startup. |
+| `/matrix profile save night` · `/matrix profile load night` | Save or recall preferences. Saving to an existing name can replace that profile. The last selection loads at startup. |
 | `/matrix profile list` | Show the active and saved profiles. |
 | `/matrix profile autosave on` · `/matrix profile autosave off` | Auto-save changes to the active profile. |
 | `/matrix profile rename night dusk` | Rename a profile. The default profile is protected. |
