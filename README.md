@@ -1,9 +1,9 @@
 <h1 align="center"><img src="website/assets/mark.svg" width="38" alt=""> MATRIX for Irssi</h1>
 
-<p align="center"><strong>5.3.0 FINAL</strong> &nbsp;·&nbsp; Perl &nbsp;·&nbsp; GNU GPL v2 &nbsp;·&nbsp; by <a href="https://github.com/emiksel">mxl</a></p>
+<p align="center"><strong>5.3.1 FINAL</strong> &nbsp;·&nbsp; Perl &nbsp;·&nbsp; GNU GPL v2 &nbsp;·&nbsp; by <a href="https://github.com/emiksel">mxl</a></p>
 
 <p align="center">
-  <a href="https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/matrix-5.3.0.pl"><strong>Download the script</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/emiksel/matrix-irssi/releases/download/v5.3.1/matrix-5.3.1.pl"><strong>Download the script</strong></a> &nbsp;·&nbsp;
   <a href="https://matrix.ipv4.pl/#demo">Try the interactive demo</a> &nbsp;·&nbsp;
   <a href="https://matrix.ipv4.pl/#video">Watch the film</a> &nbsp;·&nbsp;
   <a href="docs/commands.md">Commands</a>
@@ -15,7 +15,18 @@ MATRIX gives [Irssi](https://irssi.org/) a clickable sidebar and a shared inbox 
 
 **[Watch the 9:44 walkthrough](https://matrix.ipv4.pl/#video)** · [Chapter index and full-size screenshots](docs/demo.md) · [Download MP4](https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/MATRIX-5.3.0-FINAL-Official-Demo.mp4)
 
-## New in 5.3.0
+## New in 5.3.1
+
+MATRIX 5.3.1 improves profile recovery, nickname colours and Channel Management.
+
+- Choose individual nickname colours from the expanded picker and restore them with your profile.
+- Keep Part and Quit colours when migrating older profiles. MATRIX checks for missing colour records and conflicting saves before replacing profile data.
+- Review **Confirm changes** before editing channel modes. MATRIX restores confirmation when it cannot verify a saved decision to disable it.
+- Cancelling a local edit now keeps pending text out of channel chat.
+
+[Release notes and upgrade advice](docs/release-5.3.1.md)
+
+## Features introduced in 5.3.0
 
 - **Channel Management** opens from **[i]** beside Menu. Check the channel, operators and statistics. Edit the topic, stage mode changes and inspect bans, exceptions and invite exceptions. Review the target and proposed change before confirming. Server permissions still apply.
 - **Colour settings** brings together the theme, chat, panels and effects. Pink, Violet, White and Dark join the five existing styles. Select a style first, then adjust individual colours. The picker stays open for live comparisons, including indexed terminal colours.
@@ -29,15 +40,15 @@ You need Perl-enabled Irssi on Linux. For the right-hand nicklist, start Irssi i
 In a fresh directory, download the script and verify it before installing. If you have an older copy, [check the upgrade steps](docs/setup.md#upgrading) first.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/matrix-5.3.0.pl &&
-printf '%s\n' '48bb5c36ac362db6dd5c1ddebd1a6d530e98b2e6727197a88e4e66f38271198b  matrix-5.3.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.3.0.pl "$HOME/.irssi/scripts/matrix-5.3.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.3.1/matrix-5.3.1.pl &&
+printf '%s\n' '528bd6aa8f298fe881be1ef900a3d54196ed1403100bba887d0a780dede7580e  matrix-5.3.1.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.3.1.pl "$HOME/.irssi/scripts/matrix-5.3.1.pl"
 ```
 
 Start `screen -S matrix irssi` or use your current Irssi session. Then enter these commands **inside Irssi**.
 
 ```text
-/script load matrix-5.3.0.pl
+/script load matrix-5.3.1.pl
 /matrix doctor
 /matrixhelp
 ```

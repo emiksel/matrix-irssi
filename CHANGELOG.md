@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.3.1 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.3.1) · 26 December 2026
+
+MATRIX 5.3.1 improves profile recovery, nickname colours and Channel Management.
+
+- Choose individual nickname colours from the expanded picker and restore them with your profile.
+- Keep Part and Quit colours when migrating older profiles. MATRIX checks for missing colour records and conflicting saves before replacing profile data.
+- Review **Confirm changes** before editing channel modes. MATRIX restores confirmation when it cannot verify a saved decision to disable it.
+- Cancelling a local edit now keeps pending text out of channel chat.
+
+[Upgrade instructions](docs/release-5.3.1.md#upgrade)
+
 ## [5.3.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.3.0) · 25 December 2026
 
 - **Channel Management** opens from **[i]** beside Menu. Check the channel, operators and statistics. Edit the topic, stage mode changes and inspect bans, exceptions and invite exceptions. Review the target and proposed change before confirming. Server permissions still apply.
