@@ -1,4 +1,4 @@
-# MATRIX 5.3.1 command reference
+# MATRIX 5.3.2 command reference
 
 [Overview](../README.md) · [Setup](setup.md) · [Walkthrough](demo.md)
 
@@ -21,7 +21,9 @@ Run these in Irssi. Replace example numbers, network tags, channel names and nic
 | `/clientsmap` · `/clientsmap all` | Request MAP statistics for the active network or all supported connections. |
 | `/clientsreset` · `/clientsreset all` | Reset activity counters for the active network or all networks. |
 
-Click a channel to open it. Right-clicking a channel can **close the window**. To select text instead, hold Left Shift or disable mouse handling with `/matrixmouse off`. Use `/matrixmouse status` and `/matrixmouse on` to check or restore it.
+If you disabled the mouse as a workaround, run `/matrixmouse on` once in Irssi. Use `/matrixmouse status` to check the setting or `/matrixmouse off` to disable it.
+
+Click a channel to open it. Right-clicking a channel can **close the window**. To select text instead, hold Left Shift or disable mouse handling with `/matrixmouse off`.
 
 ## Channel Management
 
