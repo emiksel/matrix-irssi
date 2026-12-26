@@ -8,6 +8,7 @@
   <a href="https://matrix.ipv4.pl/#video">Watch the film</a> &nbsp;·&nbsp;
   <a href="docs/commands.md">Commands</a> &nbsp;·&nbsp;
   <a href="docs/menu-map.md">Menu map</a> &nbsp;·&nbsp;
+  <a href="ROADMAP.md">Development roadmap</a> &nbsp;·&nbsp;
   <a href="docs/user-guide.md">Guide (EN)</a> &nbsp;·&nbsp;
   <a href="docs/user-guide-pl.md" lang="pl">Guide (PL)</a> &nbsp;·&nbsp;
   <a href="docs/user-guide-it.md" lang="it">Guide (IT)</a> &nbsp;·&nbsp;
@@ -96,6 +97,7 @@ The Italian and German web guides are included in the website source and become 
 
 ## Explore
 
+- [Development roadmap](ROADMAP.md) lists planned improvements for MATRIX 5.4.0 and their validation status.
 - [Command reference](docs/commands.md) covers Channel Management, colour settings, navigation, alerts, Msg Guard, effects, profiles and logging.
 - [Official project site](https://matrix.ipv4.pl/) includes a browser simulation with fictional traffic. [Website source](website/README.md) is included here.
 - [Release notes](CHANGELOG.md) · [GitHub Releases](https://github.com/emiksel/matrix-irssi/releases) · [Report a bug](https://github.com/emiksel/matrix-irssi/issues/new/choose)
