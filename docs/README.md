@@ -1,6 +1,6 @@
-# MATRIX 5.4.1 RC1
+# MATRIX 5.4.0 FINAL
 
-[Install or upgrade](setup.md) · [Release notes](release-5.4.1-rc1.md) · [Interface examples](demo.md) · [Roadmap](../ROADMAP.md) · [GitHub](https://github.com/emiksel/matrix-irssi)
+[Install or upgrade](setup.md) · [Release notes](release-5.4.0.md) · [Interface examples](demo.md) · [Roadmap](../ROADMAP.md) · [GitHub](https://github.com/emiksel/matrix-irssi)
 
 | Language | Guide | Navigation | Commands |
 | --- | --- | --- | --- |
@@ -16,4 +16,4 @@
 
 ## Earlier releases
 
-[5.4.0 FINAL](release-5.4.0.md) · [5.3.2](release-5.3.2.md) · [5.3.1](release-5.3.1.md) · [5.3.0](release-5.3.0.md) · [5.2.0](release-5.2.0.md)
+[5.3.2](release-5.3.2.md) · [5.3.1](release-5.3.1.md) · [5.3.0](release-5.3.0.md) · [5.2.0](release-5.2.0.md)

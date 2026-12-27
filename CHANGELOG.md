@@ -1,15 +1,5 @@
 # Changelog
 
-## [5.4.1 RC1](https://github.com/emiksel/matrix-irssi/releases/tag/v5.4.1-rc1) · 27 December 2026
-
-### Fixed · Colours after GNU Screen reattachment
-
-In 5.4.0, switching from Windows Terminal to PuTTY or KiTTY could make Pink and Amber appear red and Violet and Ice appear blue. The terminal type inside Screen could still indicate 256 colours while Screen reduced colours for the attached display. The saved profile retained its original settings.
-
-**Colours → Auto** now checks the attached terminal at startup, on reattachment and after a resize. Where needed, MATRIX passes indexed colours through Screen for the verified layout. Once RC1 is loaded, switching clients requires no Irssi restart, profile rewrite or terminal configuration change. `/matrix doctor` now shows the outer terminal type and colour output path.
-
-[Download RC1](https://github.com/emiksel/matrix-irssi/releases/download/v5.4.1-rc1/matrix-5.4.1-rc1.pl) · [Test procedure and results](docs/release-5.4.1-rc1.md)
-
 ## [5.4.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.4.0) · 27 December 2026
 
 - **Channel controls.** Use `[i]` beside Menu for Hide, Park, Mute, topic, key, limit and the three access lists. Check Current, select one to three changes and review Pending before confirming. Information, People and Statistics follow the access lists.

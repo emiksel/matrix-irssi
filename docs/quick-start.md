@@ -1,4 +1,4 @@
-# MATRIX 5.4.1 RC1 for Irssi
+# MATRIX 5.4.0 FINAL for Irssi
 
 [Website](https://matrixirc.org) · [Guides](https://docs.matrixirc.org) · [GitHub](https://github.matrixirc.org) · [Downloads](https://download.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
 
@@ -22,13 +22,13 @@ Nutze ein UTF-8-Terminal und Irssi mit Perl-Unterstützung. GNU Screen ermöglic
 
 ```sh
 sha256sum -c SHA256SUMS &&
-install -Dm644 matrix-5.4.1-rc1.pl "$HOME/.irssi/scripts/matrix-5.4.1-rc1.pl"
+install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
 ```
 
 ## 2 · Irssi
 
 ```text
-/script load matrix-5.4.1-rc1.pl
+/script load matrix-5.4.0.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -37,7 +37,7 @@ install -Dm644 matrix-5.4.1-rc1.pl "$HOME/.irssi/scripts/matrix-5.4.1-rc1.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.4.1-rc1.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.1-rc1.pl"
+ln -s ../matrix-5.4.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.0.pl"
 ```
 
 MATRIX by [mxl](https://github.com/emiksel). GNU GPL v2. See LICENSE.

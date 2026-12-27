@@ -6,14 +6,14 @@
 
 1. Install Irssi with Perl support and a terminal that supports mouse reporting. GNU Screen provides the embedded right-hand nicklist. The sidebar works independently.
 2. Follow the [verified installation steps](../README.md#install). If you already have this repository, you can instead install the root script directly using the commands below.
-3. Start Irssi in GNU Screen, run `/script load matrix-5.4.1-rc1.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
+3. Start Irssi in GNU Screen, run `/script load matrix-5.4.0.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
 4. Connect to a network using your usual Irssi setup, then join a channel. Open `/matrix menu` or select **Menu** at the top of the sidebar.
 
 From the repository root, for a new installation with Irssi's default configuration directory, run the following in a shell.
 
 ```sh
-sha256sum -c website/assets/matrix-5.4.1-rc1.pl.sha256 &&
-install -Dm644 matrix-5.4.1-rc1.pl "$HOME/.irssi/scripts/matrix-5.4.1-rc1.pl"
+sha256sum -c website/assets/matrix-5.4.0.pl.sha256 &&
+install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
 ```
 
 If you use Irssi's `--home` option, substitute your scripts directory throughout. Keep the script on disk. Its loader reopens the same file to compile the embedded Perl code.
@@ -40,7 +40,7 @@ Once the manual load works, run this once in your shell.
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.4.1-rc1.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.1-rc1.pl"
+ln -s ../matrix-5.4.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.0.pl"
 ```
 
 To stop automatic loading, remove only that link. To unload the running copy, use `/script list` and `/script unload matrix_5_4_0`. Your saved profiles remain on disk.
@@ -85,7 +85,6 @@ Set **Nicklist → Nick order → Activity**, then select the number of names an
 | Selection or paste triggers a click | Hold **Left Shift** for native terminal selection. Use `/matrixmouse off` to pause mouse handling and `/matrixmouse on` to restore it. |
 | Right-click selects a PM without closing it | With **Confirm close** enabled, right-click the same PM twice within 1.5 seconds. Check `/alias WC` in custom setups. |
 | WHOIS replies appear in Status | Status is the default. Run `/matrix whois active` to route local replies to the requesting window. |
-| Pink and Amber or Violet and Ice look the same after switching clients | Use [5.4.1 RC1](release-5.4.1-rc1.md) with Colours set to Auto. Check both TERM lines in `/matrix doctor`. A full-screen session may show `256, DCS`. |
-| The terminal only supports basic colours | Try `/matrix colours 16`. Use `/matrix colours auto` to restore automatic detection. |
+| The terminal shows the wrong colours | Try `/matrix colours 16`. Use `/matrix colours auto` to return to terminal detection. |
 
 For a reproducible problem, [open an issue](https://github.com/emiksel/matrix-irssi/issues/new/choose). Include your Irssi version, terminal, Screen usage and sanitised diagnostic output. Remove real messages, credentials, hostnames and personal details before posting.
