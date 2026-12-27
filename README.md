@@ -1,6 +1,6 @@
 # MATRIX for Irssi
 
-**5.4.0 FINAL** · [Download the script](https://github.com/emiksel/matrix-irssi/releases/download/v5.4.0/matrix-5.4.0.pl) · [Release notes](https://github.com/emiksel/matrix-irssi/releases/tag/v5.4.0) · [Website](https://matrixirc.org) · [Documentation](https://docs.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
+**5.4.1 RC1** · [Download the script](https://github.com/emiksel/matrix-irssi/releases/download/v5.4.1-rc1/matrix-5.4.1-rc1.pl) · [Release notes](https://github.com/emiksel/matrix-irssi/releases/tag/v5.4.1-rc1) · [Website](https://matrixirc.org) · [Documentation](https://docs.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
 
 MATRIX brings your networks, channels, private messages and reminders into one Irssi sidebar. Click a conversation to switch windows, open `[i]` to manage the current channel or use the Inbox to find a mention across networks.
 
@@ -9,6 +9,14 @@ MATRIX brings your networks, channels, private messages and reminders into one I
 [Watch the guided tour](https://matrixirc.org/#demo) · [Try it in your browser](https://matrixirc.org/#interactive) · [See the Irssi panels](docs/demo.md)
 
 The browser examples use fictional traffic. The [website source](website/README.md) runs locally without a build step.
+
+## Colour fix for 5.4.0
+
+Returning to the same GNU Screen session from PuTTY or KiTTY could turn Pink and Amber red, and Violet and Ice blue. Screen could reduce colours even when Irssi reported a 256-colour terminal. Your saved profile kept its original colours.
+
+**5.4.1 RC1** is the main download for testing. Leave **Colours** on **Auto**. MATRIX checks the newly attached display and restores indexed colours on supported layouts. After the initial update, you can switch clients without restarting Irssi or changing `.screenrc`.
+
+[How to test the fix](docs/release-5.4.1-rc1.md) · [Download the ZIP](https://github.com/emiksel/matrix-irssi/releases/download/v5.4.1-rc1/MATRIX-5.4.1-RC1.zip) · [Previous stable release · 5.4.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.4.0)
 
 ## Install
 
@@ -19,15 +27,15 @@ Use Irssi with Perl support and a UTF-8 terminal. For the right-hand nicklist, s
 Run the first block in a fresh directory in your shell. Verify the script before loading it. If you use `irssi --home`, adjust the configuration paths. Enable autorun only after a successful manual load.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.4.0/matrix-5.4.0.pl
-printf '%s\n' '754ed257ad88fad132e0b17b1f685100147adcbbea5d2c850c9e8f292a5167f1  matrix-5.4.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.4.1-rc1/matrix-5.4.1-rc1.pl
+printf '%s\n' 'ae235347054a8f9649292a81a559637f05c2066a5aedaafd84eb294229170852  matrix-5.4.1-rc1.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.4.1-rc1.pl "$HOME/.irssi/scripts/matrix-5.4.1-rc1.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.4.0.pl
+/script load matrix-5.4.1-rc1.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -36,10 +44,10 @@ install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.4.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.0.pl"
+ln -s ../matrix-5.4.1-rc1.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.1-rc1.pl"
 ```
 
-## What's new in 5.4.0
+## Features introduced in 5.4.0
 
 - **Channel controls.** Use `[i]` beside Menu for Hide, Park, Mute, topic, key, limit and the three access lists. Check Current, select one to three changes and review Pending before confirming. Information, People and Statistics follow the access lists.
 - **Networks and people.** People separates channel privileges from IRC operators identified by the network. One left click selects a channel. Repeated left clicks add no Hide or Mute action. Check Confirm close before right-clicking.
