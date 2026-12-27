@@ -14,13 +14,17 @@ Describe the result you expected and what you saw instead.
 2. Run …
 3. Observe …
 
+## Where did it happen?
+
+Give the menu path, command or mouse sequence. For sidebar problems include the order of channel switches, parts and resizes. For a reminder include the time zone, whether Privacy was active and what happened after acknowledging it. Use dummy data.
+
 ## Environment
 
-- MATRIX and Irssi versions:
+- MATRIX version (e.g. 5.4.0 FINAL), previous working version and Irssi version:
 - OS and terminal emulator:
 - GNU Screen version, if used:
 - Terminal size and colour mode:
 - Other interface scripts:
 - Relevant output from `/matrix doctor`:
 
-Remove private messages, addresses, account names, server passwords and tokens. Never attach a full Irssi configuration or unedited log.
+Remove private messages, addresses, account names, server passwords and tokens. Never attach private notes, profile files, a full Irssi configuration or an unedited log.

@@ -1,38 +1,336 @@
-# MATRIX 5.3.2 FINAL — Instrukcja obsługi
-
-[English](user-guide.md) · [Mapa menu](menu-map-pl.md) · [Strona MATRIX](https://matrix.ipv4.pl/)
+# MATRIX 5.4.0 FINAL · Instrukcja obsługi
 
 [EN](user-guide.md) · **PL** · [IT](user-guide-it.md) · [DE](user-guide-de.md)
 
-## Szybki start
+[Mapa Menu](menu-map-pl.md) · [Polecenia](commands-pl.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
 
-### Od czego zacząć
 
-Otwórz **Menu** u góry lewego panelu lub wpisz `/matrix menu`. Kliknij wybraną opcję. Back albo prawy przycisk myszy wraca do poprzedniej strony. Nagłówki tylko grupują opcje. Prev / Next i kółko myszy pozwalają przewijać strony.
 
-### Dostosuj kolory
+Spis treści
 
-Najpierw wybierz Style, następnie ustaw kolory poszczególnych elementów. Zmiana lub ponowne wybranie stylu resetuje ręczne kolory i wstrzymuje indywidualne wyjątki. Kliknij nick prawym przyciskiem → Nick colour, aby ustawić jego kolor. Auto usuwa wyjątek. Paleta 256 colours zawiera 16 grup po 16 odcieni.
+1. [Wprowadzenie](#ch-01)
+2. [Wymagania](#ch-02)
+3. [Instalacja](#ch-03)
+4. [Aktualizacja MATRIX](#ch-04)
+5. [Pierwsze uruchomienie](#ch-05)
+6. [Interfejs](#ch-06)
+7. [Obsługa myszy](#ch-07)
+8. [Skróty klawiaturowe](#ch-08)
+9. [Sieci i kanały](#ch-09)
+10. [Panel kanału [i]](#ch-10)
+11. [Tryby i ustawienia kanału](#ch-11)
+12. [Listy dostępu](#ch-12)
+13. [People i Statistics](#ch-13)
+14. [Nicklista](#ch-14)
+15. [Wiadomości prywatne](#ch-15)
+16. [Skrzynka i powiadomienia](#ch-16)
+17. [Hide, Park, Mute](#ch-17)
+18. [Ustawienia kolorów](#ch-18)
+19. [Zdarzenia rozmowy](#ch-19)
+20. [Widoczność zdarzeń](#ch-20)
+21. [Style i efekty](#ch-21)
+22. [Notatki i przypomnienia](#ch-22)
+23. [Prywatność](#ch-23)
+24. [Automatyzacja](#ch-24)
+25. [Ochrona wiadomości](#ch-25)
+26. [Dzienniki](#ch-26)
+27. [Profile i ustawienia](#ch-27)
+28. [GNU Screen](#ch-28)
+29. [Lista poleceń](#ch-29)
+30. [Rozwiązywanie problemów](#ch-30)
+31. [Najczęstsze pytania](#ch-31)
+32. [Historia zmian](#ch-32)
 
-### Wypróbuj Nicklist Activity
+[Indeks opcji](#menu-home)
 
-Menu → Nicklist → Nick order → Activity. Ustaw Activity limit na 20, a Activity timeout na 5 min. Ostatnio piszące osoby pojawią się nad pełną listą. Każda znika z grupy po własnym czasie bez aktywności. Na niskim ekranie może być ich mniej. Zintegrowana prawa lista wymaga GNU Screen.
+<a name="ch-01"></a>
 
-### Zarządzaj kanałem
+## 1. Wprowadzenie
 
-Kliknij [i] obok Menu. Sprawdź Information, Modes, bany, wyjątki, operatorów i lokalne Statistics. Gdy Confirm changes jest On, najpierw przygotowujesz zmiany trybów. Użyj Review, sprawdź kanał i zatwierdź Confirm. Obowiązują uprawnienia i obsługiwane tryby serwera.
+MATRIX grupuje sieci Irssi po lewej. Na środku czytasz rozmowę, a po prawej możesz mieć listę osób. Aby odpowiedzieć na wzmiankę, otwórz Inbox, wybierz wpis i sprawdź adresata przy polu wpisywania.
 
-### Mysz i panel boczny
+<a name="ch-02"></a>
 
-Kliknięcie lewym otwiera rozmowę. Przeciągnij dwa kanały na tej samej sieci i w tej samej grupie przypięcia, aby zamienić ich kolejność. Sidebar → Controls → Full pokazuje P (przypnij), M (wycisz), H (ukryj nazwę i temat). Dwuklik nicku otwiera PM, prawy przycisk otwiera menu. [+] i [-] rozwijają lub zwijają sieć.
+## 2. Wymagania
 
-### Zapis i ochrona
+Potrzebujesz Irssi z Perlem i terminala UTF-8 z obsługą myszy. GNU Screen umożliwia używanie prawej nicklisty. Lewy panel działa niezależnie. Środowisko testowe obejmowało Debiana 13, Irssi 1.4.5 i Perla 5.40.
 
-Save Matrix lub Save As zapisuje ustawienia. Auto Save zapisuje zmiany aktywnego profilu. Privacy zasłania rozmowy i blokuje zwykłe wysyłanie, ale nie zatrzymuje rejestrowania. Msg Guard chroni przed zalewem wiadomości. Uważaj przy usuwaniu profili i skracaniu czasu przechowywania dzienników.
+<a name="ch-03"></a>
 
-### Ustawienia domyślne
+## 3. Instalacja
 
-Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne wartości. Nazwy pozycji pozostają angielskie jak w Irssi. Wąski panel może je skracać. Instrukcja dotyczy MATRIX 5.3.2 FINAL i powstała na podstawie kodu, bez testów na żywo w IRC.
+Uruchom poniższe polecenia powłoki w pustym katalogu. Sprawdź sumę przed instalacją. W Irssi załaduj skrypt i sprawdź wynik diagnostyki. Automatyczny start włącz po udanej próbie ręcznej.
+
+```sh
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.4.0/matrix-5.4.0.pl
+printf '%s\n' '754ed257ad88fad132e0b17b1f685100147adcbbea5d2c850c9e8f292a5167f1  matrix-5.4.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
+```
+
+**Irssi**
+
+```text
+/script load matrix-5.4.0.pl
+/matrix doctor
+/matrixhelp
+```
+
+**Autorun**
+
+```sh
+mkdir -p "$HOME/.irssi/scripts/autorun"
+ln -s ../matrix-5.4.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.0.pl"
+```
+
+<a name="ch-04"></a>
+
+## 4. Aktualizacja MATRIX
+
+Zrób prywatną kopię konfiguracji Irssi, skryptów i `~/.irssi/matrix/`. Odczytaj nazwę starej wersji przez `/script list`. Wyładuj ją przez `/script unload NAZWA` i usuń jej stary link z autorun. Zostaw jedną aktywną kopię. Wykonaj kroki instalacji, wczytaj profil, sprawdź strzałkę i przetestuj alert. Po powrocie do starszej wersji nie nadpisuj nowego profilu.
+
+<a name="ch-05"></a>
+
+## 5. Pierwsze uruchomienie
+
+Połącz się jak zwykle, wejdź na kanał testowy i kliknij Menu lub wpisz `/matrix menu`. Wybierz Appearance → Style, potem zapisz profil przez Save As. Zamknij Menu przez [x] lub `/matrix menu off`.
+
+<a name="ch-06"></a>
+
+## 6. Interfejs
+
+Strzałka wskazuje aktywne okno. Przycisk [i] dotyczy kanału, Menu zawiera ustawienia ogólne. Na dole panelu po lewej pojawia się REMINDER, a po prawej znajduje się Privacy. W małym oknie korzystaj z Prev i Next. Jeśli panel zniknie, poszerz terminal.
+
+<a name="ch-07"></a>
+
+## 7. Obsługa myszy
+
+Lewy klik wybiera kanał. Dwa i trzy kliknięcia nazwy nie mają dodatkowej akcji. Prawy może zamknąć kanał lub PM. Sprawdź Sidebar → Confirm close. Dawny profil Manage wyświetla podpowiedź dla kanału. Przeciągaj kanały w obrębie sieci i tej samej grupy przypięcia. Przy zaznaczaniu tekstu przytrzymaj Shift albo użyj `/matrixmouse off`.
+
+<a name="ch-08"></a>
+
+## 8. Skróty klawiaturowe
+
+Alt+↑ i Alt+↓ przełączają kanały, Alt+← i Alt+→ rozmowy prywatne. Jeśli terminal przechwytuje te skróty, użyj czterech komend matrixnav. Ctrl+G anuluje wpis w Notes i przywraca szkic rozmowy.
+
+<a name="ch-09"></a>
+
+## 9. Sieci i kanały
+
+Zwiń sieć przez [−]. [+] sygnalizuje oczekujące wzmianki lub PM. Rozwinięcie zachowuje stan nieprzeczytany. Przy tych samych nazwach kanałów podaj sieć w `/matrixfind IRCnet/#linux`.
+
+<a name="ch-10"></a>
+
+## 10. Panel kanału [i]
+
+Wybierz otwarty kanał i [i] u góry po lewej. Znajdziesz przełączniki, tryby, ustawienia, listy dostępu, przegląd i filtry zdarzeń. Przewiń do dalszych sekcji. Przed zatwierdzeniem sprawdź sieć i kanał.
+
+Zacznij na kanale testowym. W nagłówku sprawdź sieć i kanał. Przewiń panel do Channel Overview i Event Visibility. Aby wrócić, kliknij Back. Do innej rozmowy przejdziesz po kliknięciu nazwy kanału. Identyczna nazwa na drugiej sieci może oznaczać inny pokój.
+
+[Mapa Menu](menu-map-pl.md)
+
+<a name="ch-11"></a>
+
+## 11. Tryby i ustawienia kanału
+
+Sprawdź Current, zaznacz od jednej do trzech zmian i odczytaj Pending. Serwer może dopuścić mniej. Przejście między +p i +s może zużyć dwa miejsca. Kliknij ponownie, by cofnąć wybór, albo użyj Reset. Confirm od razu wysyła MODE ze zmianami widocznymi w Pending. Edit topic, Channel key i User limit mają oddzielny podgląd. Szare opcje oznaczają ograniczenia uprawnień lub limitu.
+
+Ćwiczenie bez wysyłania komendy. Przy `+nt` zaznacz `+i` i `+m`. W Pending powinny być dwie zmiany. Kliknij ponownie `+m`, żeby zostawić tylko `+i`, a następnie użyj Reset. Przy rzeczywistej zmianie kliknij Confirm i sprawdź w Current, jakie tryby potwierdził serwer.
+
+<a name="ch-12"></a>
+
+## 12. Listy dostępu
+
+Bans +b pokazuje bany, Exceptions +e wyjątki od banów, a Invites +I wyjątki od wymogu zaproszenia. Kliknij wpis, by sprawdzić maskę przed usunięciem. Sprawdź maskę też przed dodaniem. Jeśli brakuje końca odpowiedzi, po 12 sekundach użyj Refresh. Brak obsługi oznaczono n/a.
+
+<a name="ch-13"></a>
+
+## 13. People i Statistics
+
+W Channel Overview → Information znajdziesz temat i liczniki. People rozdziela operatorów kanału, osoby z voice i potwierdzonych operatorów IRC. Role mogą się pokrywać. Brak danych IRC@ może wynikać z zasad WHO w sieci. Statistics pokazuje zaobserwowaną aktywność.
+
+<a name="ch-14"></a>
+
+## 14. Nicklista
+
+Nicklist → Nick order → Activity pokazuje ostatnich rozmówców. Ustaw Activity limit i Activity timeout. Powtarzaj `/findnick ali`, by przechodzić po wynikach. Dwuklik autora lub nicka w Screen otwiera PM, prawy klik wyświetla akcje.
+
+<a name="ch-15"></a>
+
+## 15. Wiadomości prywatne
+
+Otwórz PM z listy. Close read PMs zostawia nieprzeczytane. Close all PMs obejmuje też nieprzeczytane ze wszystkich sieci. Przed potwierdzeniem sprawdź wybór.
+
+<a name="ch-16"></a>
+
+## 16. Skrzynka i powiadomienia
+
+Wybierz Menu → Messages → Inbox albo `/inbox`. Kliknij podgląd, aby przejść do rozmowy. `/matrix next` przeskakuje do następnego alertu. `/matrix unread` uwzględnia zwykłe nieprzeczytane kanały.
+
+<a name="ch-17"></a>
+
+## 17. Hide, Park, Mute
+
+W [i] użyj Hide do zamaskowania nazwy i tematu, Park do przypięcia i Mute do wyciszenia alertów. Wiadomości nadal dochodzą. Przywróć np. okno 24 przez `/unhide 24`. `/mute 24 30m` wycisza je na pół godziny.
+
+<a name="ch-18"></a>
+
+## 18. Ustawienia kolorów
+
+Najpierw wybierz Style, potem dopasuj szczegóły. Colour settings → Sidebar → Active arrow zmienia samą strzałkę. Active channel to osobny kolor. Default usuwa ręczny wybór. Zapisz wynik przez Save As.
+
+<a name="ch-19"></a>
+
+## 19. Zdarzenia rozmowy
+
+W Colour settings → Events opcje Join, Part i Quit odpowiadają za główne kolory. W Event details ustaw Nickname, Ident@Host, Brackets oraz Reason. Wybierz na przykład Ice dla Ident@Host i Amber dla PART Ident@Host. JOIN i QUIT zachowają Ice, jeśli nie mają własnego koloru. Default dla konkretnego zdarzenia przywraca wspólny wybór.
+
+<a name="ch-20"></a>
+
+## 20. Widoczność zdarzeń
+
+Menu → Messages → Event Visibility steruje JOIN, PART, QUIT i Netsplit na wszystkich sieciach. Zmiana przełącznika globalnego zastępuje lokalne wybory dla tego zdarzenia. W [i] → Event Visibility zmieniasz tylko bieżący kanał. Show all events włącza na nim wszystkie cztery zdarzenia. Reset to global w Menu po potwierdzeniu usuwa wyjątki ze wszystkich kanałów, zachowując ustawienia globalne.
+
+Żeby ukryć JOIN wszędzie z wyjątkiem jednego pokoju, najpierw wyłącz globalnie Show JOIN. Na wybranym kanale wejdź w `[i]` i włącz Show JOIN. Jeśli później wybierzesz w Menu Reset to global, usuniesz ten wyjątek razem ze wszystkimi pozostałymi lokalnymi wyjątkami. Globalne JOIN pozostanie wyłączone.
+
+<a name="ch-21"></a>
+
+## 21. Style i efekty
+
+Dostępne style to Classic, Neon, Ice, Amber, Pink, Violet, White, Dark i Minimal. Ponowny wybór stylu resetuje własne kolory palety. Effects → Channel FX pozwala wybrać Rain, Stars lub Off. Minimal wstrzymuje animacje. `/matrix motion off` wyłącza ruch, zachowując interfejs.
+
+<a name="ch-22"></a>
+
+## 22. Notatki i przypomnienia
+
+Menu → Messages → Notes → + Add note. Pisz na dole przy Note >. Pozostaw Reminder OFF dla zwykłej notatki albo wybierz ON, sprawdź Zone, ustaw Date (DD/MM/RRRR) i Time (GG:MM). Kliknij Save note. Kliknięcie zapisanego wiersza odsłania Edit i Delete. Delete note potwierdza usunięcie. Alert colour zmienia kolor przypomnienia na dole po lewej. Kliknij REMINDER i OK, by zachować wpis i zakończyć alert. Notatki są lokalne i wspólne dla sieci w tym katalogu Irssi. Zaległy termin pojawi się po załadowaniu skryptu.
+
+Wpisz jeden wiersz tekstu do 510 bajtów UTF-8. Ctrl+G anuluje edycję. Błędne pole daty lub czasu wyczyścisz przez Ctrl+U. Podaj termin w przyszłości. Przy zmianie czasu program odrzuca godzinę, która występuje dwa razy albo nie występuje wcale. Wybierz inną godzinę lub UTC.
+
+Zone przełącza Europe/London, Local i UTC. Local oznacza czas maszyny z uruchomionym Irssi. Zmiana strefy zmienia wyświetlaną godzinę, a zapisany termin pozostaje ten sam. Na próbę dodaj „Restart serwera testowego” z terminem za dwie minuty. Poczekaj na REMINDER, kliknij OK i sprawdź, czy wpis pozostał w Notes.
+
+`Menu → Messages → Notes → + Add note → Note > → Reminder ON → Date → Time → Save note`
+
+<a name="ch-23"></a>
+
+## 23. Prywatność
+
+Kliknij Privacy OFF, aby zasłonić ekran. Kliknij Privacy ON, by wrócić. Wysyłanie jest zablokowane. Wpisywany tekst, zegar i zbiorcze statystyki mogą pozostać widoczne. Włączone logowanie trwa nadal. Alerty czekają na odsłonięcie. Odchodząc od komputera, zablokuj także sesję.
+
+<a name="ch-24"></a>
+
+## 24. Automatyzacja
+
+Menu → Automation → Privacy oferuje 5, 10, 15, 30 lub 60 minut. Privacy Timer działa raz i wymaga ponownego ustawienia. Auto Privacy reaguje na brak lokalnej aktywności klawiatury i myszy, pamięta ustawienie po restarcie i uzbraja się ponownie po odblokowaniu. Sam ruch IRC nie resetuje licznika. Away steruje wiadomościami o nieobecności, a Auto cycle powrotem na kanał. Sprawdź sieć przed włączeniem wiadomości automatycznych.
+
+Na jednorazową przerwę wpisz `/matrix privacy timer 10`. Odliczanie anulujesz przez `/matrix privacy timer off`. Automatyczne zasłanianie ustaw przez `/matrix privacy auto 15`. Wyłącz je przez `/matrix privacy auto off`. Przetestuj oba warianty osobno, żeby rozpoznać, która reguła zadziałała.
+
+<a name="ch-25"></a>
+
+## 25. Ochrona wiadomości
+
+Przed zmianami zajrzyj do Messages → Msg Guard → Status. Unlock usuwa blokady tymczasowe. Tryby CTCP to Off, Limit, Strict i Block. Purge PMs zamyka rozmowy prywatne na wszystkich sieciach, także nieprzeczytane.
+
+<a name="ch-26"></a>
+
+## 26. Dzienniki
+
+Menu → System → Logs → Log details wskazuje miejsce zapisu. Domyślnie logowanie jest wyłączone. Przed włączeniem sprawdź oddzielnie PM i ukryte kanały. Dobierz Rotation i Retention. Skrócenie retencji może usuwać stare dzienniki.
+
+<a name="ch-27"></a>
+
+## 27. Profile i ustawienia
+
+Save As tworzy nazwany zestaw, Save Matrix zapisuje aktywny profil. Przed zastąpieniem sprawdź Load Matrix. Auto Save dotyczy aktywnego profilu. Notes i Auto Privacy korzystają z odrębnych plików matrix/notes.json oraz matrix/privacy.json. Jednorazowy zegar nie wraca po restarcie.
+
+<a name="ch-28"></a>
+
+## 28. GNU Screen
+
+Uruchom Irssi w GNU Screen i wydaj `/nicklist screen`. Po zmianie rozmiaru użyj `/nicklist screensize`. Opcje Screen pojawiają się warunkowo. Z osobnym czytnikiem użyj `/nicklist fifo`. Wyłącz prawą listę przez `/nicklist off`.
+
+<a name="ch-29"></a>
+
+## 29. Lista poleceń
+
+Polecenia wydawaj w Irssi. Zastąp przykładowe cele własnymi. `/matrixhelp`, `/matrix help` i Menu → System → Help wypisują sześć linków projektu. Sprawdź Status, jeżeli nie widzisz ich w aktywnym oknie.
+
+| Polecenie | Działanie |
+| --- | --- |
+| `/matrixhelp` · `/matrix help` | Same linki projektu |
+| `/matrix` · `/matrix doctor` | Stan i diagnostyka |
+| `/matrix menu` · `/matrix menu off` | Otwórz lub zamknij Menu |
+| `/matrixfind IRCnet/#linux` · `/matrixfind 24` · `/matrixfind ali` | Wyszukaj według sieci, numeru lub fragmentu |
+| `/matrixnetnext` · `/matrixnavup` · `/matrixnavdown` | Następna sieć i nawigacja kanałami |
+| `/matrixnavleft` · `/matrixnavright` | Przełączaj okna prywatne |
+| `/collapse IRCnet` · `/expand IRCnet` | Zwiń lub rozwiń sieć |
+| `/matrix controls full` · `/matrix controls off` | Pokaż lub ukryj P/M/H |
+| `/pin 24` · `/unpin 24` | Przypnij lub odepnij kanał |
+| `/mute 24 30m` · `/mute #linux` · `/unmute 24` | Wycisz alerty. Jednostki s, m, h i d |
+| `/hide 24 26` · `/unhide 24` · `/unhide all` | Ukryj lub odsłoń nazwy i tematy |
+| `/matrixundo` | Cofnij zamianę kanałów |
+| `/netbars refresh` · `/netbars rebuild` | Odśwież lub odbuduj panel |
+| `/clientsmap` · `/clientsmap all` | Pobierz statystyki sieci |
+| `/clientsreset` · `/clientsreset all` | Wyzeruj liczniki tej sieci lub wszystkich |
+| `/inbox` · `/inbox more` · `/inbox prev` · `/inbox off` | Skrzynka i zmiana stron |
+| `/inbox 24` · `/matrix next` · `/matrix unread` | Otwórz wpis, kolejny alert lub listę nieprzeczytanych |
+| `/pmunread` · `/pmclear alice` · `/pmclear all` | Pokaż lub usuń oznaczenia PM bez zamykania rozmów |
+| `/pmtest alice` | Wygeneruj testowe powiadomienie |
+| `/prvguard status` · `/prvguard on` · `/prvguard off` · `/prvguard unlock` | Ochrona PM i blokady tymczasowe |
+| `/prvguard ctcp limit` · `/prvguard ctcp strict` · `/prvguard ctcp block` · `/prvguard ctcp off` | Wybierz zasady CTCP |
+| `/prvguard purge` | Zamyka wszystkie PM, także nieprzeczytane |
+| `/nickmenu alice` · `/matrix whois active` · `/matrix whois status` | Menu nicka i miejsce odpowiedzi WHOIS |
+| `/nicklist` · `/nicklist help` · `/nicklist screen` · `/nicklist fifo` · `/nicklist off` | Polecenia nicklisty, tryb i pomoc |
+| `/nicklist sort rank` · `/nicklist sort activity` · `/findnick ali` · `/findnick` | Sortuj, znajdź kolejny wynik, wyczyść |
+| `/nicklist scroll 10` · `/nicklist screensize` · `/nicklist update` | Przewiń, przelicz rozmiar, odśwież |
+| `/nickalign left` · `/nickalign right` · `/matrix nickcolors mixed` · `/matrix nickcolors style` | Wyrównanie nicków i paleta |
+| `/matrixmouse status` · `/matrixmouse on` · `/matrixmouse off` · `/matrixmouse precise` · `/matrixmouse offset 0` | Obsługa i kalibracja myszy |
+| `/matrixmousexterm` · `/matrixmousesgr` | Wewnętrzna obsługa myszy. Nie przypisuj ręcznie |
+| `/matrixformats` | Zastosuj ponownie zegar, prompt i formaty zdarzeń |
+| `/matrix style dark` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Styl i paleta terminala |
+| `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Przejścia i czas w ms (180–900) |
+| `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Efekty i pisanie w Screen |
+| `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Animacje i błysk podczas pisania w ms (20–120) |
+| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect off` · `/matrix effect on` | Tło kanału |
+| `/rain status` · `/rain on` · `/rain off` · `/rain speed slow` · `/rain light` · `/rain colour ice` | Ustawienia Rain |
+| `/matrix stars status` · `/matrix stars speed slow` · `/matrix stars brightness bright` · `/matrix stars frequency rare` · `/matrix stars density light` · `/matrix stars colour pink` | Ustawienia Stars |
+| `/gaway Back in 10 minutes` · `/gaway off` | Ustaw lub wyłącz Away we wszystkich sieciach |
+| `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Próg bezczynności, powód i powiadomienie |
+| `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Zasłoń, odblokuj lub wybierz efekt |
+| `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | Zegar jednorazowy i bezczynności w minutach |
+| `/matrix logs status` · `/matrix logs on` | Sprawdź lub włącz logi. Wyłącz przez Menu → System → Logs → Logging |
+| `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Lista, zapis i odczyt profili |
+| `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Zmień nazwę i ustaw Auto Save |
+| `/matrix profile import` · `/matrix profile reset` | Podgląd importu lub reset profilu domyślnego. Najpierw zapisz kopię |
+
+<a name="ch-30"></a>
+
+## 30. Rozwiązywanie problemów
+
+Zniknął panel? Poszerz okno i wpisz `/matrix doctor`, następnie `/netbars refresh`. Wyklucz drugą kopię skryptu przed `/netbars rebuild`. Przy przesuniętym kliknięciu sprawdź `/matrixmouse status`. W zgłoszeniu podaj wersje, wymiary i kroki. Usuń wiadomości, adresy i klucze.
+
+Jeżeli rozmowa zastąpi panel boczny, zanotuj sieć, kanał, numery okien i wymiary terminala przed zmianą i po niej. Zapisz kolejność WHOIS, PART, rozłączenia lub zmiany rozmiaru. Na zrzutach zasłoń dane prywatne. Nie zamykaj okien bez sprawdzenia ich zawartości.
+
+<a name="ch-31"></a>
+
+## 31. Najczęstsze pytania
+
+**Czy Hide zatrzymuje rozmowę?** Wiadomości nadal dochodzą.
+
+**Czy notatka wymaga terminu?** Pozostaw Reminder OFF.
+
+**Dlaczego tryby są szare?** Sprawdź uprawnienia, możliwości serwera i licznik zmian.
+
+**Jak kopiować?** Zaznacz z Shift lub tymczasowo wyłącz obsługę myszy.
+
+<a name="ch-32"></a>
+
+## 32. Historia zmian
+
+5.4.0 wprowadza kolor strzałki, sterowanie w [i], listy operatorów IRC, filtry i kolory zdarzeń, globalne Notes z terminami i automatyczną prywatność. Poprawia powrót panelu po wyjściu z kanału i obsługę list przy nieaktualnych alertach. Zachowano komendy i pola profili.
+
+[CHANGELOG](../CHANGELOG.md) · [5.4.0 FINAL](../docs/release-5.4.0.md)
+
+## Indeks opcji
 
 <a name="menu-home"></a>
 
@@ -56,6 +354,8 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 | Opcja | Wartości i ustawienie domyślne | Działanie |
 | --- | --- | --- |
 | Inbox | Akcja | Otwórz listę nieprzeczytanych wiadomości prywatnych i wzmianek o Tobie. |
+| [Notes](#ch-22) | Instrukcja obsługi | Menu → Messages → Notes → + Add note |
+| [Event Visibility](#ch-20) | Instrukcja obsługi | Menu → Messages → Event Visibility steruje JOIN, PART, QUIT i Netsplit na wszystkich sieciach |
 | [Close read PMs](#menu-close-read) | Otwiera podmenu | Zamknij przeczytane rozmowy prywatne we wszystkich sieciach. |
 | [Close all PMs](#menu-close-all) | Otwiera podmenu | Zamknij wszystkie rozmowy prywatne, również nieprzeczytane. |
 | [Msg Guard](#menu-guard) | Otwiera podmenu | Zarządzaj ochroną przed zalewem wiadomości prywatnych i zapytań CTCP. |
@@ -64,6 +364,7 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
 | --- | --- | --- |
+| [Privacy](#ch-24) | Instrukcja obsługi | Menu → Automation → Privacy oferuje 5, 10, 15, 30 lub 60 minut |
 | [Away](#menu-away-options) | Otwiera podmenu | Automatycznie ustawiaj status nieobecności i zarządzaj odpowiedziami. |
 | [Auto cycle](#menu-cycle-options) | Otwiera podmenu | Automatycznie wracaj na kanał lub wychodź i wchodź ponownie w określonych sytuacjach. |
 
@@ -73,7 +374,7 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 | --- | --- | --- |
 | [Logs](#menu-logs) | Otwiera podmenu | Zapisuj rozmowy i zarządzaj plikami dzienników. |
 | [GNU Screen](#menu-screen-settings) | Otwiera podmenu | Ustaw funkcje dostępne w GNU Screen. Opcja pojawia się podczas korzystania z Screen. |
-| Help | Akcja | Wyświetl polecenia MATRIX i wskazówki w Irssi. |
+| Help | Działanie | Sześć linków projektu |
 
 ### PROFILE
 
@@ -187,6 +488,12 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 | Kick / Ban | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · Domyślnie: Default | Komunikaty związane z wyrzuceniami i banami. |
 | New messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · Domyślnie: Default | Linia oddzielająca nieprzeczytane wiadomości. |
 
+### EVENT DETAILS
+
+W Colour settings → Events opcje Join, Part i Quit odpowiadają za główne kolory. W Event details ustaw Nickname, Ident@Host, Brackets oraz Reason. Wybierz na przykład Ice dla Ident@Host i Amber dla PART Ident@Host. JOIN i QUIT zachowają Ice, jeśli nie mają własnego koloru. Default dla konkretnego zdarzenia przywraca wspólny wybór.
+
+`Nickname` · `Ident@Host` · `JOIN Ident@Host` · `PART Ident@Host` · `QUIT Ident@Host` · `Brackets` · `Reason`
+
 <a name="menu-side-colours"></a>
 
 ## Colours
@@ -206,6 +513,7 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 | Opcja | Wartości i ustawienie domyślne | Działanie |
 | --- | --- | --- |
 | Active channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · Domyślnie: Default | Aktualnie wybrany kanał. |
+| [Active arrow](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · Domyślnie: Default | Tylko strzałka |
 | Channel names | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · Domyślnie: Default | Nazwy pozostałych kanałów. |
 | Channel numbers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · Domyślnie: Default | Numery okien przy kanałach. |
 
@@ -305,7 +613,6 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 | Controls | Full / Off · Domyślnie: Off | Full pokazuje przyciski P, M i H przy kanałach. Off ukrywa przyciski, ale nadal możesz otwierać kanały. |
 | Accents | On / Off · Domyślnie: On | Włącz ozdobne akcenty panelu. |
 | Blink numbers | On / Off · Domyślnie: On | Włącz miganie numerów w powiadomieniach o nieprzeczytanej aktywności. Wyłączenie migania pozostawia wskaźniki rozmów. |
-| Right click | Close / Manage · Domyślnie: Close | Prawym przyciskiem myszy zamknij kanał lub otwórz zarządzanie kanałem. Kliknięcie prawym na PM nadal zamyka rozmowę prywatną. |
 | Confirm close | On / Off · Domyślnie: On | Aby zamknąć rozmowę, wymagane jest ponowne kliknięcie prawym przyciskiem w ciągu 1,5 sekundy. |
 
 <a name="menu-nicknames"></a>
@@ -339,7 +646,7 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 | Opcja | Wartości i ustawienie domyślne | Działanie |
 | --- | --- | --- |
 | Auto width | On / Off · Domyślnie: Off | Automatycznie dopasuj szerokość prawego panelu w granicach ustawionego minimum i maksimum. |
-| Minimum / Fixed width | 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32 · Domyślnie: 16 kolumn | Stała szerokość przy wyłączonym Auto width; minimalna szerokość przy włączonym. Podniesienie minimum powyżej maksimum zwiększa również maksimum. |
+| Minimum / Fixed width | 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32 · Domyślnie: 16 kolumn | Stała szerokość przy wyłączonym Auto width. minimalna szerokość przy włączonym. Podniesienie minimum powyżej maksimum zwiększa również maksimum. |
 | Maximum | 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80 · Domyślnie: 24 kolumny | Górna granica automatycznej szerokości. Zmniejszenie jej poniżej minimum obniża także minimum. |
 
 <a name="menu-effects"></a>
@@ -805,7 +1112,7 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
 | --- | --- | --- |
-| Type profile name | 1–16 znaków: a–z, 0–9, _ lub -; pierwszy znak litera lub cyfra | Wpisz unikatową nazwę. Litery zostaną zamienione na małe. |
+| Type profile name | 1–16 znaków: a–z, 0–9, _ lub -. pierwszy znak litera lub cyfra | Wpisz unikatową nazwę. Litery zostaną zamienione na małe. |
 | Save | Akcja | Zapisz bieżące ustawienia pod tą nazwą. |
 | Cancel | Akcja | Opuść edytor bez zapisywania. |
 
@@ -849,7 +1156,7 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-profile-rename-edit"></a>
 
-## Rename profile — editor
+## Rename profile · editor
 
 - **Ścieżka** Menu → Manage profiles → Rename profile → Saved profile name
 
@@ -896,7 +1203,7 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-profile-legacy-apply"></a>
 
-## Import colours — confirmation
+## Import colours · confirmation
 
 - **Ścieżka** Menu → Manage profiles → Import colours → Saved theme name
 
@@ -916,414 +1223,12 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 | Cancel | Akcja | Pozostaw bieżące ustawienia bez zmian. |
 | Reset default | Akcja | Przywróć ustawienia fabryczne default i wyłącz Auto Save. Inne zapisane profile pozostają. |
 
-<a name="menu-channel-manage"></a>
-
-## Zarządzanie kanałem ([i])
-
-- **Ścieżka** Channel Management ([i])
-
-### KANAŁ
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [Information](#menu-cm-info) | Otwiera podmenu | Pokaż szczegóły i temat kanału. |
-| [Modes](#menu-cm-modes) | Otwiera podmenu | Wyświetl lub zmień obsługiwane tryby kanału. |
-| [Edit topic](#menu-cm-topic) | Otwiera podmenu | Edytuj temat kanału, jeśli masz uprawnienia. W przeciwnym razie opcja pokazuje Locked. |
-
-### DOSTĘP
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [Ban list](#menu-cm-b) | Otwiera podmenu | Wyświetl lub zarządzaj maskami +b. |
-| [Exceptions +e](#menu-cm-e) | Otwiera podmenu | Wyświetl lub zarządzaj wyjątkami od banów, jeśli serwer je obsługuje. |
-| [Invite except. +I](#menu-cm-i) | Otwiera podmenu | Wyświetl lub zarządzaj wyjątkami od zaproszeń, jeśli serwer je obsługuje. |
-
-### UŻYTKOWNICY
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [Operators](#menu-cm-ops) | Otwiera podmenu | Zobacz operatorów i osoby z voice. Kliknij nick, aby otworzyć jego menu. |
-| [Statistics](#menu-cm-stats) | Otwiera podmenu | Sprawdź aktywność kanału w bieżącej lokalnej sesji. |
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| View only | Tylko odczyt | Pokazywane przy braku uprawnień do zmiany tematu lub trybów. |
-
-<a name="menu-cm-info"></a>
-
-## Channel information
-
-- **Ścieżka** Channel Management ([i]) → Information
-
-### KANAŁ
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Network / channel | Tylko odczyt | Tożsamość wybranego kanału. |
-| Access | Tylko odczyt | Twoja rola: Operator lub Member (zwykły użytkownik). |
-| Users | Tylko odczyt | Liczba użytkowników. |
-| Operators | Tylko odczyt | Liczba operatorów. |
-| Voiced | Tylko odczyt | Liczba użytkowników z voice. |
-| Modes | Tylko odczyt | Aktualne tryby kanału. |
-| Key | Tylko odczyt | Klucz jest zasłonięty gwiazdkami, gdy został ustawiony. W innym przypadku Off. |
-| Limit | Tylko odczyt | Aktualny limit użytkowników lub Off. |
-
-### TEMAT
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Topic text | Tylko odczyt | Aktualny temat lub (empty), gdy go nie ma. |
-| Set by | Tylko odczyt | Autor tematu, jeśli znany. |
-| [Edit topic](#menu-cm-topic) | Otwiera podmenu | Otwórz edytor tematu, jeśli masz uprawnienia do zmiany. |
-
-<a name="menu-cm-topic"></a>
-
-## Edit topic
-
-- **Ścieżka** Channel Management ([i]) → Information → Edit topic
-- **Ścieżka** Channel Management ([i]) → Edit topic
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| TYPE HERE | Zwykły tekst · Domyślnie: Aktualny temat | Edytuj obecny temat. Użyj Clear, aby celowo go usunąć. Przy zmianie usuwane jest dotychczasowe formatowanie IRC. Obowiązuje limit TOPICLEN i długości linii. |
-| [\[ Review \]](#menu-cm-review) | Otwiera podmenu | Sprawdź poprawność edycji i pokaż dokładny kanał oraz proponowane działanie. Enter również otwiera Review. |
-| [ Clear ] | Akcja | Wyczyść edytor (Ctrl+U). |
-| [ Cancel ] | Akcja | Anuluj edycję (Ctrl+G). |
-
-<a name="menu-cm-review"></a>
-
-## Review channel changes
-
-- **Ścieżka** Channel Management ([i]) → Information → Edit topic → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Modes → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Modes → Set key → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Modes → Remove key → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Modes → Set limit → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Modes → Remove limit → Review (opens directly)
-- **Ścieżka** Channel Management ([i]) → Edit topic → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Ban list → Add ban → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Ban list → Mask → Remove ban → Review
-- **Ścieżka** Channel Management ([i]) → Exceptions +e → Add exception → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Exceptions +e → Mask → Remove exception → Review
-- **Ścieżka** Channel Management ([i]) → Invite except. +I → Add exception → [ Review ]
-- **Ścieżka** Channel Management ([i]) → Invite except. +I → Mask → Remove exception → Review
-
-### CEL
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Network / channel | Tylko odczyt | Upewnij się, że planowana operacja dotyczy właściwego kanału. |
-
-### OBECNY TEMAT (tylko przy edycji tematu)
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Current topic | Tylko odczyt | Dotychczasowy temat oraz ostrzeżenie o formatowaniu, jeśli dotyczy. |
-
-### PROPONOWANA ZMIANA
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Action and detail | Tylko odczyt | Pokazuje planowany temat, tryby, maskę, limit lub zasłonięty klucz. |
-| [ Cancel ] | Akcja | Wróć bez wysyłania zmiany. |
-| [ Confirm ] | Akcja | Wyślij zmianę dopiero po obejrzeniu ostatniej i poprzednich stron Review. Przycisk nie jest dostępny przy błędzie sprawdzenia. Zaczekaj na odpowiedź serwera IRC. |
-
-<a name="menu-cm-modes"></a>
-
-## Channel modes
-
-- **Ścieżka** Channel Management ([i]) → Modes
-
-### TRYBY KANAŁU
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Confirm changes | On / Off · Domyślnie: On | On przygotowuje zmiany zwykłych trybów do sprawdzenia w Review, oznaczając je *. Off wysyła obsługiwane przełączenia trybów od razu po kliknięciu. Opcja jest niedostępna podczas oczekującej edycji. Klucze, limity, temat i listy dostępu nadal wymagają sprawdzenia. |
-| +i Invite only | On / Off | Wymagaj zaproszenia lub pasującego wyjątku od zaproszeń do wejścia na kanał. |
-| +m Moderated | On / Off | Rozmawiać mogą tylko osoby z odpowiednimi uprawnieniami, zwykle operatorzy i osoby z voice. |
-| +n No external | On / Off | Nie pozwalaj osobom spoza kanału wysyłać na niego wiadomości. |
-| +p Private | On / Off | Ogranicz publiczną widoczność kanału zgodnie z zasadami serwera. MATRIX traktuje +p i +s jako wzajemnie wykluczające się. |
-| +s Secret | On / Off | Ukryj kanał w zwykłych publicznych listach zgodnie z zasadami serwera. MATRIX w razie potrzeby usuwa +p. |
-| +t Topic lock | On / Off | Ogranicz edycję tematu do operatorów kanału. |
-
-### OCZEKUJĄCE (gdy są przygotowane zmiany)
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Pending mode string | Tylko odczyt | Pokazuje, co ma zostać wysłane, np. +im lub -p+s. |
-| [\[ Review \]](#menu-cm-review) | Otwiera podmenu | Sprawdź proponowane tryby oraz kanał przed zastosowaniem. |
-| [ Reset ] | Akcja | Odrzuć oczekujące zmiany i odśwież bieżący stan trybów. |
-
-### DOSTĘP (gdy nie ma przygotowanych zmian)
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Channel key | Tylko odczyt | Pokazuje zasłonięty klucz lub Off. |
-| [Set key](#menu-cm-key) | Otwiera podmenu | Ustaw nowy klucz kanału, gdy nie ma +k. |
-| [Remove key](#menu-cm-remove-key) | Otwiera podmenu | Usuń istniejący klucz. Jeśli jest znany, od razu otwiera Review. W przeciwnym razie pojawia się edytor Current key. |
-| User limit | Tylko odczyt | Pokazuje limit lub Off. |
-| [Set limit](#menu-cm-limit) | Otwiera podmenu | Ustaw dodatni limit użytkowników kanału. |
-| [Remove limit](#menu-cm-unlimit) | Otwiera podmenu | Usuń +l, jeśli jest ustawiony. Od razu otwiera Review. |
-
-<a name="menu-cm-key"></a>
-
-## New key
-
-- **Ścieżka** Channel Management ([i]) → Modes → Set key
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| TYPE HERE | Zwykły tekst · Domyślnie: Puste | Wpisz klucz. Spacje, przecinki, dwukropki i samotna gwiazdka są niedozwolone. Obowiązuje limit KEYLEN i długości linii IRC. Klucz pozostaje zasłonięty. |
-| [\[ Review \]](#menu-cm-review) | Otwiera podmenu | Sprawdź poprawność edycji i pokaż dokładny kanał oraz proponowane działanie. Enter również otwiera Review. |
-| [ Clear ] | Akcja | Wyczyść edytor (Ctrl+U). |
-| [ Cancel ] | Akcja | Anuluj edycję (Ctrl+G). |
-
-<a name="menu-cm-remove-key"></a>
-
-## Current key / Review
-
-- **Ścieżka** Channel Management ([i]) → Modes → Remove key
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| TYPE HERE | Zwykły tekst · Domyślnie: Aktualny klucz, jeśli znany | Usuń aktualny klucz. Jeśli jest znany, MATRIX może od razu pokazać Review z jego wartością. Klucz pozostaje zasłonięty. |
-| [\[ Review \]](#menu-cm-review) | Otwiera podmenu | Sprawdź poprawność edycji i pokaż dokładny kanał oraz proponowane działanie. Enter również otwiera Review. |
-| [ Clear ] | Akcja | Wyczyść edytor (Ctrl+U). |
-| [ Cancel ] | Akcja | Anuluj edycję (Ctrl+G). |
-
-<a name="menu-cm-limit"></a>
-
-## User limit
-
-- **Ścieżka** Channel Management ([i]) → Modes → Set limit
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| TYPE HERE | Liczba całkowita 1–2147483647 · Domyślnie: Aktualny limit lub puste | Wpisz maksymalną liczbę użytkowników. Serwer może narzucać niższy limit. |
-| [\[ Review \]](#menu-cm-review) | Otwiera podmenu | Sprawdź poprawność edycji i pokaż dokładny kanał oraz proponowane działanie. Enter również otwiera Review. |
-| [ Clear ] | Akcja | Wyczyść edytor (Ctrl+U). |
-| [ Cancel ] | Akcja | Anuluj edycję (Ctrl+G). |
-
-<a name="menu-cm-unlimit"></a>
-
-## Remove limit — Review
-
-- **Ścieżka** Channel Management ([i]) → Modes → Remove limit
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [Review (opens directly)](#menu-cm-review) | Otwiera podmenu | Sprawdź usunięcie istniejącego limitu użytkowników (-l). |
-
-<a name="menu-cm-b"></a>
-
-## Ban list
-
-- **Ścieżka** Channel Management ([i]) → Ban list
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Loading... | Tylko odczyt | Pojawia się podczas pobierania listy z serwera. |
-| Refresh | Akcja | Pobierz aktualną listę z serwera. |
-| [Add ban](#menu-cm-add-b) | Otwiera podmenu | Otwórz edytor maski. Wymaga operatora i gotowej listy. |
-
-### MASKI +b
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| No entries | Tylko odczyt | Pojawia się, gdy aktualna lista jest pusta. |
-| [Mask](#menu-cm-entry-b) | Otwiera podmenu | Kliknij istniejącą maskę, aby zobaczyć jej autora i czas ustawienia. |
-
-<a name="menu-cm-add-b"></a>
-
-## Add ban
-
-- **Ścieżka** Channel Management ([i]) → Ban list → Add ban
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host · Domyślnie: Puste | Wpisz maskę w formacie nick!user@host, np. SomeNick!*@*. Lista musi być aktualna, a powtórzone maski są odrzucane. Uważaj przy szerokich maskach z gwiazdkami. |
-| [\[ Review \]](#menu-cm-review) | Otwiera podmenu | Sprawdź poprawność edycji i pokaż dokładny kanał oraz proponowane działanie. Enter również otwiera Review. |
-| [ Clear ] | Akcja | Wyczyść edytor (Ctrl+U). |
-| [ Cancel ] | Akcja | Anuluj edycję (Ctrl+G). |
-
-<a name="menu-cm-entry-b"></a>
-
-## Selected ban
-
-- **Ścieżka** Channel Management ([i]) → Ban list → Mask
-
-### MASKA +b
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Mask | Tylko odczyt | Wybrana maska serwera. |
-
-### USTAWIONE PRZEZ
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Setter | Tylko odczyt | Osoba, która dodała maskę, jeśli jest znana. |
-| Date and time | Tylko odczyt | Czas dodania, jeśli serwer go udostępnia. |
-| [Remove ban](#menu-cm-remove-b) | Otwiera podmenu | Otwórz od razu Review, aby usunąć maskę. Dostępne dla operatorów, gdy wpis jest nadal aktualny. |
-
-<a name="menu-cm-remove-b"></a>
-
-## Remove ban — Review
-
-- **Ścieżka** Channel Management ([i]) → Ban list → Mask → Remove ban
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Otwiera podmenu | Sprawdź usunięcie dokładnie tej maski, którą wybrano. |
-
-<a name="menu-cm-e"></a>
-
-## Exceptions
-
-- **Ścieżka** Channel Management ([i]) → Exceptions +e
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Loading... | Tylko odczyt | Pojawia się podczas pobierania listy z serwera. |
-| Refresh | Akcja | Pobierz aktualną listę z serwera. |
-| [Add exception](#menu-cm-add-e) | Otwiera podmenu | Otwórz edytor maski. Wymaga operatora i gotowej listy. |
-
-### MASKI +e
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| No entries | Tylko odczyt | Pojawia się, gdy aktualna lista jest pusta. |
-| [Mask](#menu-cm-entry-e) | Otwiera podmenu | Kliknij istniejącą maskę, aby zobaczyć jej autora i czas ustawienia. |
-
-<a name="menu-cm-add-e"></a>
-
-## Add ban exception
-
-- **Ścieżka** Channel Management ([i]) → Exceptions +e → Add exception
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host · Domyślnie: Puste | Wpisz maskę w formacie nick!user@host, np. SomeNick!*@*. Lista musi być aktualna, a powtórzone maski są odrzucane. Uważaj przy szerokich maskach z gwiazdkami. |
-| [\[ Review \]](#menu-cm-review) | Otwiera podmenu | Sprawdź poprawność edycji i pokaż dokładny kanał oraz proponowane działanie. Enter również otwiera Review. |
-| [ Clear ] | Akcja | Wyczyść edytor (Ctrl+U). |
-| [ Cancel ] | Akcja | Anuluj edycję (Ctrl+G). |
-
-<a name="menu-cm-entry-e"></a>
-
-## Selected ban exception
-
-- **Ścieżka** Channel Management ([i]) → Exceptions +e → Mask
-
-### MASKA +e
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Mask | Tylko odczyt | Wybrana maska serwera. |
-
-### USTAWIONE PRZEZ
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Setter | Tylko odczyt | Osoba, która dodała maskę, jeśli jest znana. |
-| Date and time | Tylko odczyt | Czas dodania, jeśli serwer go udostępnia. |
-| [Remove exception](#menu-cm-remove-e) | Otwiera podmenu | Otwórz od razu Review, aby usunąć maskę. Dostępne dla operatorów, gdy wpis jest nadal aktualny. |
-
-<a name="menu-cm-remove-e"></a>
-
-## Remove ban exception — Review
-
-- **Ścieżka** Channel Management ([i]) → Exceptions +e → Mask → Remove exception
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Otwiera podmenu | Sprawdź usunięcie dokładnie tej maski, którą wybrano. |
-
-<a name="menu-cm-i"></a>
-
-## Invite exceptions
-
-- **Ścieżka** Channel Management ([i]) → Invite except. +I
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Loading... | Tylko odczyt | Pojawia się podczas pobierania listy z serwera. |
-| Refresh | Akcja | Pobierz aktualną listę z serwera. |
-| [Add exception](#menu-cm-add-i) | Otwiera podmenu | Otwórz edytor maski. Wymaga operatora i gotowej listy. |
-
-### MASKI +I
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| No entries | Tylko odczyt | Pojawia się, gdy aktualna lista jest pusta. |
-| [Mask](#menu-cm-entry-i) | Otwiera podmenu | Kliknij istniejącą maskę, aby zobaczyć jej autora i czas ustawienia. |
-
-<a name="menu-cm-add-i"></a>
-
-## Add invite exception
-
-- **Ścieżka** Channel Management ([i]) → Invite except. +I → Add exception
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host · Domyślnie: Puste | Wpisz maskę w formacie nick!user@host, np. SomeNick!*@*. Lista musi być aktualna, a powtórzone maski są odrzucane. Uważaj przy szerokich maskach z gwiazdkami. |
-| [\[ Review \]](#menu-cm-review) | Otwiera podmenu | Sprawdź poprawność edycji i pokaż dokładny kanał oraz proponowane działanie. Enter również otwiera Review. |
-| [ Clear ] | Akcja | Wyczyść edytor (Ctrl+U). |
-| [ Cancel ] | Akcja | Anuluj edycję (Ctrl+G). |
-
-<a name="menu-cm-entry-i"></a>
-
-## Selected invite exception
-
-- **Ścieżka** Channel Management ([i]) → Invite except. +I → Mask
-
-### MASKA +I
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Mask | Tylko odczyt | Wybrana maska serwera. |
-
-### USTAWIONE PRZEZ
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| Setter | Tylko odczyt | Osoba, która dodała maskę, jeśli jest znana. |
-| Date and time | Tylko odczyt | Czas dodania, jeśli serwer go udostępnia. |
-| [Remove exception](#menu-cm-remove-i) | Otwiera podmenu | Otwórz od razu Review, aby usunąć maskę. Dostępne dla operatorów, gdy wpis jest nadal aktualny. |
-
-<a name="menu-cm-remove-i"></a>
-
-## Remove invite exception — Review
-
-- **Ścieżka** Channel Management ([i]) → Invite except. +I → Mask → Remove exception
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Otwiera podmenu | Sprawdź usunięcie dokładnie tej maski, którą wybrano. |
-
-<a name="menu-cm-ops"></a>
-
-## Operators and voiced users
-
-- **Ścieżka** Channel Management ([i]) → Operators
-
-### OPERATORZY
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [@nickname](#menu-nick-menu) | Otwiera podmenu | Wybierz aktualnego operatora, aby otworzyć jego menu nicku. |
-
-### VOICE
-
-| Opcja | Wartości i ustawienie domyślne | Działanie |
-| --- | --- | --- |
-| [+nickname](#menu-nick-menu) | Otwiera podmenu | Wybierz użytkownika z voice, aby otworzyć jego menu nicku. |
-
 <a name="menu-nick-menu"></a>
 
 ## Menu kontekstowe nicku
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname
+- **Ścieżka** [i] → Channel Overview → People → @nickname
+- **Ścieżka** [i] → Channel Overview → People → +nickname
 - **Ścieżka** Nickname context menu
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1344,8 +1249,8 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 ## Individual nick colour
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Nick colour >
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Nick colour >
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Nick colour >
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Nick colour >
 - **Ścieżka** Nickname context menu → Nick colour >
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1356,8 +1261,8 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 ## Ignore >
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Ignore >
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Ignore >
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Ignore >
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Ignore >
 - **Ścieżka** Nickname context menu → Ignore >
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1374,10 +1279,10 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-ig-msgs"></a>
 
-## Ignore — Private messages
+## Ignore · Private messages
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Ignore > → Private messages
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Ignore > → Private messages
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Ignore > → Private messages
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Ignore > → Private messages
 - **Ścieżka** Nickname context menu → Ignore > → Private messages
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1389,10 +1294,10 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-ig-public"></a>
 
-## Ignore — Channel text
+## Ignore · Channel text
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Ignore > → Channel text
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Ignore > → Channel text
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Ignore > → Channel text
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Ignore > → Channel text
 - **Ścieżka** Nickname context menu → Ignore > → Channel text
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1404,10 +1309,10 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-ig-notices"></a>
 
-## Ignore — Notices
+## Ignore · Notices
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Ignore > → Notices
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Ignore > → Notices
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Ignore > → Notices
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Ignore > → Notices
 - **Ścieżka** Nickname context menu → Ignore > → Notices
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1419,10 +1324,10 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-ig-ctcps"></a>
 
-## Ignore — CTCP
+## Ignore · CTCP
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Ignore > → CTCP
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Ignore > → CTCP
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Ignore > → CTCP
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Ignore > → CTCP
 - **Ścieżka** Nickname context menu → Ignore > → CTCP
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1434,10 +1339,10 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-ig-actions"></a>
 
-## Ignore — Actions
+## Ignore · Actions
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Ignore > → Actions (/me)
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Ignore > → Actions (/me)
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Ignore > → Actions (/me)
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Ignore > → Actions (/me)
 - **Ścieżka** Nickname context menu → Ignore > → Actions (/me)
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1449,10 +1354,10 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-ig-all"></a>
 
-## Ignore — Ignore all
+## Ignore · Ignore all
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Ignore > → Ignore all...
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Ignore > → Ignore all...
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Ignore > → Ignore all...
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Ignore > → Ignore all...
 - **Ścieżka** Nickname context menu → Ignore > → Ignore all...
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1464,10 +1369,10 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 <a name="menu-ig-clear"></a>
 
-## Ignore — Clear filters
+## Ignore · Clear filters
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Ignore > → Clear filters...
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Ignore > → Clear filters...
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Ignore > → Clear filters...
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Ignore > → Clear filters...
 - **Ścieżka** Nickname context menu → Ignore > → Clear filters...
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1481,8 +1386,8 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 ## Kick...
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Kick...
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Kick...
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Kick...
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Kick...
 - **Ścieżka** Nickname context menu → Kick...
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1495,8 +1400,8 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 ## Op / Deop confirmation
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Op... / Deop...
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Op... / Deop...
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Op... / Deop...
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Op... / Deop...
 - **Ścieżka** Nickname context menu → Op... / Deop...
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1510,8 +1415,8 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 ## Voice / Devoice confirmation
 
-- **Ścieżka** Channel Management ([i]) → Operators → @nickname → Voice... / Devoice...
-- **Ścieżka** Channel Management ([i]) → Operators → +nickname → Voice... / Devoice...
+- **Ścieżka** [i] → Channel Overview → People → @nickname → Voice... / Devoice...
+- **Ścieżka** [i] → Channel Overview → People → +nickname → Voice... / Devoice...
 - **Ścieżka** Nickname context menu → Voice... / Devoice...
 
 | Opcja | Wartości i ustawienie domyślne | Działanie |
@@ -1525,7 +1430,7 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 
 ## Statistics
 
-- **Ścieżka** Channel Management ([i]) → Statistics
+- **Ścieżka** [i] → Channel Overview → Statistics
 
 ### LOKALNA SESJA
 
@@ -1579,7 +1484,3 @@ Przy opcjach podano wartości fabryczne. Zapisany profil może mieć inne warto�
 | Save | Akcja | Zapisz edytowany tekst (Enter). |
 | Use default | Akcja | Wyczyść własny tekst i przywróć wbudowaną wiadomość. |
 | Cancel | Akcja | Przywróć poprzedni szkic wpisywania bez zmiany ustawienia. |
-
-## Weryfikacja
-
-Instrukcja powstała na podstawie załączonego kodu MATRIX 5.3.2 FINAL. Nie modyfikowano skryptu ani nie wykonywano testów w działającym Irssi. Część opcji zależy od serwera, uprawnień, terminala i aktywnego profilu.

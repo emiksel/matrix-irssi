@@ -1,62 +1,44 @@
-# MATRIX Development Roadmap
+# MATRIX development roadmap
 
-This roadmap outlines the planned development of MATRIX for Irssi. It is a living document, not a release announcement.
+[5.4.0 FINAL](docs/release-5.4.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 27 December 2026
 
-- **Current stable release:** [MATRIX 5.3.2 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.3.2)
-- **Next development target:** MATRIX 5.4.0
-- **Status:** Planned
-- **Last updated:** 26 December 2026
+## Released in 5.4.0
 
-The phases below are ordered from smaller improvements to more involved changes. Their scope and order may change as development and testing progress. No release date or fixed number of release candidates is being promised.
+The five phases below describe the shipped interface. During testing, reminders moved into Notes and Privacy settings moved under Automation.
 
-## Phase 1 - Interface and quick controls
+### 1. Channel controls
 
-- [ ] Add a configurable colour for the active-channel arrow, using the existing MATRIX colour picker.
-- [ ] Bring channel mode controls directly into the Channel Information panel for faster access.
-- [ ] Add Hide, Parking and Mute toggles to the Channel Information panel.
+- [x] Add an independent colour for the active-channel arrow.
+- [x] Put Hide, Park, Mute, modes, topic, key, limit and access lists under `[i]`.
+- [x] Review one to three pending modes. Include Information, People and Statistics in Channel Overview.
 
-## Phase 2 - Mouse controls and IRC operators
+### 2. Mouse and operator status
 
-- [ ] Open Channel Information with a single right-click on a channel while preserving the existing double-right-click action to leave it.
-- [ ] Show global IRC operators separately from channel operators in the People and Information sections, including a list of the nicknames of IRC operators present on the channel, where the server provides reliable operator status.
+- [x] Use `[i]` as the dedicated channel entry point. Keep left-click selection and close confirmation separate. Repeated left clicks have no extra channel action.
+- [x] Show IRC operators separately where the server supplies the status. Distinguish IRC@ from channel privileges.
 
-## Phase 3 - Activity filtering and event colours
+### 3. Events
 
-- [ ] Introduce per-channel and global controls to hide JOIN, PART, QUIT and netsplit notifications from the chat display, keeping conversations visible.
-- [ ] Expand event colour customization with shared defaults and individual overrides for nicknames, ident prefixes, idents, separators, hosts and PART/QUIT reasons, while retaining the existing formatting and colour palette.
+- [x] Add global and per-channel visibility for JOIN, PART, QUIT and netsplits.
+- [x] Add shared event details and individual JOIN, PART and QUIT Ident@Host colours.
 
-## Phase 4 - Persistent user notes
+### 4. Notes and reminders
 
-- [ ] Add a User Notes entry to the existing user action menu, accessible from public chat and the nicklist.
-- [ ] Support multiple notes per user, including viewing, adding and deleting individual notes.
-- [ ] Associate notes with ident@host rather than the nickname, so a nickname change does not lose the association.
-- [ ] Store notes locally in a separate MATRIX data file, with automatic saving and restoration after reloads and restarts.
+- [x] Store notes locally across networks, independent of nicknames and hosts.
+- [x] Create, edit and delete notes with optional local reminders. Support time zones, alert colour, acknowledgement and overdue reminders.
 
-## Phase 5 - Privacy improvements and automation
+### 5. Privacy and stability
 
-- [ ] Improve exit responsiveness so mouse interaction and navigation are restored immediately after closing Privacy mode.
-- [ ] Add a dedicated settings control beside the Privacy toggle.
-- [ ] Introduce a one-shot Privacy Timer with configurable delays from 5 to 60 minutes, requiring manual rearming after exit.
-- [ ] Introduce optional Auto Privacy after a configurable period of keyboard and mouse inactivity.
+- [x] Add a one-shot Privacy Timer and optional Auto Privacy on local inactivity.
+- [x] Handle reminders during Privacy and restore interaction after exit.
+- [x] Check small views, scrolling panels, sidebar recovery, network changes and saved profiles.
 
-## Phase 6 - Built-in reminders
+## Under consideration
 
-- [ ] Add quick access to a list of scheduled reminders from the main interface.
-- [ ] Support creating, editing and deleting multiple reminders with a date, time and message.
-- [ ] Display a dedicated reminder overlay with a clock and message when a reminder becomes due.
-- [ ] Allow reminders to be acknowledged with a mouse click without repeated notifications.
-- [ ] Persist reminders and their acknowledgement state locally in a separate MATRIX data file and restore them after reloads and restarts.
+### Mobile SSH terminals
 
-## Release readiness
+- [ ] Reproduce reports on iOS and Android using narrow terminals, orientation changes and on-screen keyboards.
+- [ ] Test touch, scrolling, selection and paste when mouse reporting differs across terminals.
+- [ ] Evaluate an opt-in compact layout and keyboard alternatives. Keep desktop behaviour and existing profiles intact.
 
-- [ ] Validate each development phase independently before proceeding.
-- [ ] Run regression tests covering existing functionality, mouse controls, profiles, colour settings, Privacy and display behaviour.
-- [ ] Check resource usage and compatibility with existing user settings.
-- [ ] Validate persistent data and interactions between timers, reminders and Privacy mode.
-- [ ] Publish the final release only after successful validation.
-
-## Progress and feedback
-
-Unchecked items are planned, not yet implemented or verified. Completed items will be marked as such after validation. Released changes will be recorded in the [changelog](CHANGELOG.md).
-
-Feature suggestions and bug reports are welcome through [GitHub Issues](https://github.com/emiksel/matrix-irssi/issues).
+This is an investigation. Scope, version and release date remain open. [Share a reproducible example](https://issues.matrixirc.org) with the terminal name, operating system, dimensions and steps. Remove private data first.

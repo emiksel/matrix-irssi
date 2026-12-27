@@ -1,29 +1,336 @@
-# MATRIX 5.3.2 FINAL — User guide
-
-[Quick menu map](menu-map.md) · [Project on GitHub](https://github.com/emiksel/matrix-irssi)
+# MATRIX 5.4.0 FINAL · User guide
 
 **EN** · [PL](user-guide-pl.md) · [IT](user-guide-it.md) · [DE](user-guide-de.md)
 
-MATRIX is an interface for Irssi. It adds a left sidebar for networks and conversations, an optional right-hand nicklist, colours, mouse controls, channel management and more. This guide explains what each option does and how to find it.
+[Menu map](menu-map.md) · [Commands](commands.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
 
-## Getting started
 
-1. Load MATRIX in Irssi. If you use GNU Screen, the right-hand nicklist can be enabled with `/nicklist screen`.
-2. Click **Menu** at the top of the left sidebar (or type `/matrix menu`).
-3. Click the option you want. Use **Back** or right-click to return. Use **Prev / Next** or the wheel to see further pages.
-4. Choose a main Style before tuning individual colours. Then save the result using **Save Matrix** or **Save As**.
 
-Narrow panels can shorten labels: Nick sort = Nick order; Nick hues = Nick colours; Blink = Blink numbers; Switch = Transitions; Active for = Activity timeout; Twinkle = Twinkle speed; Star count = Star density; Keep = Retention.
+Contents
 
-The settings shown in this guide are factory defaults, not an assertion about your current configuration. Some features are available only in GNU Screen or when a server supports them. You do not need to type IRC commands to use ordinary menu settings.
+1. [Introduction](#ch-01)
+2. [Requirements](#ch-02)
+3. [Installation](#ch-03)
+4. [Updating MATRIX](#ch-04)
+5. [First session](#ch-05)
+6. [Interface](#ch-06)
+7. [Mouse controls](#ch-07)
+8. [Keyboard shortcuts](#ch-08)
+9. [Networks and channels](#ch-09)
+10. [Channel Information [i]](#ch-10)
+11. [Channel modes and settings](#ch-11)
+12. [Access lists](#ch-12)
+13. [People and Statistics](#ch-13)
+14. [Nicklist](#ch-14)
+15. [Private messages](#ch-15)
+16. [Inbox and notifications](#ch-16)
+17. [Hide, Park, Mute](#ch-17)
+18. [Colour settings](#ch-18)
+19. [Chat events](#ch-19)
+20. [Event Visibility](#ch-20)
+21. [Styles and effects](#ch-21)
+22. [Notes and reminders](#ch-22)
+23. [Privacy](#ch-23)
+24. [Automation](#ch-24)
+25. [Message Guard](#ch-25)
+26. [Logging](#ch-26)
+27. [Profiles and settings](#ch-27)
+28. [GNU Screen](#ch-28)
+29. [Command reference](#ch-29)
+30. [Troubleshooting](#ch-30)
+31. [FAQ](#ch-31)
+32. [Changelog](#ch-32)
 
-**Important.** Most menu settings apply immediately. Colour pickers stay open so you can preview changes. Back simply navigates. Destructive actions and channel changes have their own confirmation steps. Use a named profile to keep a known-good setup.
+[Option index](#menu-home)
 
-## Main menu reference
+<a name="ch-01"></a>
 
-Jump to [Main menu](#menu-home), [Channel Management](#menu-channel-manage), [Nickname context menu](#menu-nick-menu), [Inbox](#menu-inbox-panel), [Privacy](#menu-privacy-panel) or [Away text editor](#menu-away-edit).
+## 1. Introduction
 
-The first-level table lists the main menu in the same order as the live interface. Section headings do not need to be clicked. Each submenu is linked to its own reference. Shared settings are described in both their accessible locations and their common submenu.
+MATRIX puts all your Irssi networks on the left. Read the selected chat in the centre and keep the optional nicklist on the right. To answer a mention, open Inbox, choose a row and check the target by the prompt.
+
+<a name="ch-02"></a>
+
+## 2. Requirements
+
+Use Irssi with Perl support and a UTF-8 terminal that reports mouse events. GNU Screen provides the embedded right nicklist. The left panel works independently. Test environment: Debian 13, Irssi 1.4.5, Perl 5.40.
+
+<a name="ch-03"></a>
+
+## 3. Installation
+
+Run the shell commands below in a fresh directory. Compare the checksum before installing. In Irssi load the script and check the diagnostic output. Enable autoload only after a successful manual start.
+
+```sh
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.4.0/matrix-5.4.0.pl
+printf '%s\n' '754ed257ad88fad132e0b17b1f685100147adcbbea5d2c850c9e8f292a5167f1  matrix-5.4.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
+```
+
+**Irssi**
+
+```text
+/script load matrix-5.4.0.pl
+/matrix doctor
+/matrixhelp
+```
+
+**Autorun**
+
+```sh
+mkdir -p "$HOME/.irssi/scripts/autorun"
+ln -s ../matrix-5.4.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.0.pl"
+```
+
+<a name="ch-04"></a>
+
+## 4. Updating MATRIX
+
+Back up your Irssi configuration, scripts and `~/.irssi/matrix/` privately. Use `/script list` to identify the old script. Unload only that script with `/script unload NAME` and remove its old autorun link. Keep a single active copy. Follow the installation steps, load your profile, check the arrow and test an alert. When rolling back, avoid overwriting the new profile with an older release.
+
+<a name="ch-05"></a>
+
+## 5. First session
+
+Connect as usual, join a test channel, then select Menu or type `/matrix menu`. Choose Appearance → Style and save a named profile with Save As. Close the menu with [x] or `/matrix menu off`.
+
+<a name="ch-06"></a>
+
+## 6. Interface
+
+The arrow marks the active window. Open [i] on a channel. Menu holds global preferences. REMINDER appears at bottom left and Privacy at bottom right of the sidebar. On small terminals follow Prev and Next. Widen the terminal if a panel disappears.
+
+<a name="ch-07"></a>
+
+## 7. Mouse controls
+
+One left click selects a channel. Double and triple clicks have no extra channel action. Right click can close a channel or query. Check Sidebar → Confirm close. With an old Manage profile the channel right click gives a hint. Drag channels within one network and pin group. Hold Shift to select text or run `/matrixmouse off`.
+
+<a name="ch-08"></a>
+
+## 8. Keyboard shortcuts
+
+Alt+↑ and Alt+↓ navigate channels, Alt+← and Alt+→ cycle through queries. If the terminal captures those keys, use the four matrixnav commands. Ctrl+G cancels the local Notes editor and restores the chat draft.
+
+<a name="ch-09"></a>
+
+## 9. Networks and channels
+
+Use [−] to fold a network. [+] signals pending mentions or PMs. Expanding alone leaves them unread. Use `/matrixfind IRCnet/#linux` to distinguish channels with identical names.
+
+<a name="ch-10"></a>
+
+## 10. Channel Information [i]
+
+Select a joined channel, then [i] at top left. The first page contains the local switches, modes, settings, access lists, overview and event filters. Scroll for lower sections. Check the network and channel before confirming.
+
+Start on a test channel. Read the network and channel in the header. Scroll the panel to reach Channel Overview and Event Visibility. Use Back to return and click the channel name to switch conversations. On another network the same channel name can represent a different room.
+
+[Menu map](menu-map.md)
+
+<a name="ch-11"></a>
+
+## 11. Channel modes and settings
+
+Read Current, select one to three changes and check Pending. The server may allow fewer. Switching between +p and +s can consume two slots. Click a selection again to undo it or Reset to clear. Confirm sends MODE immediately for the changes shown in Pending. Edit topic, Channel key and User limit have separate reviews. Disabled controls reflect permissions or limits.
+
+Try this without sending a command. Starting from `+nt`, select `+i`, then `+m`. Check that Pending shows both changes. Select `+m` again to leave only `+i`, then click Reset. For a real change, click Confirm and verify the modes reported by the server under Current.
+
+<a name="ch-12"></a>
+
+## 12. Access lists
+
+Bans +b lists bans, Exceptions +e lists ban exceptions, Invites +I lists invite exceptions. Open a row to inspect the mask before removal. Review the exact mask before adding. If the server does not finish responding, wait 12 seconds and use Refresh. Unsupported lists show n/a.
+
+<a name="ch-13"></a>
+
+## 13. People and Statistics
+
+Open Channel Overview → Information for the topic and counts. People separates channel operators, voiced users and server-confirmed IRC operators. Roles can overlap. A missing IRC@ result may reflect the network’s WHO policy. Statistics covers observed activity.
+
+<a name="ch-14"></a>
+
+## 14. Nicklist
+
+Use Nicklist → Nick order → Activity to rank recent speakers. Adjust Activity limit and Activity timeout. Repeat `/findnick ali` to cycle through matches. On a chat author or a Screen nickname, double click for a PM or right click for actions.
+
+<a name="ch-15"></a>
+
+## 15. Private messages
+
+Open a PM from its row. Close read PMs keeps unread conversations. Close all PMs includes unread ones across networks. Check the selection before confirming.
+
+<a name="ch-16"></a>
+
+## 16. Inbox and notifications
+
+Select Menu → Messages → Inbox or `/inbox`. Click a preview to go to the right conversation. `/matrix next` goes to the next alert. `/matrix unread` includes ordinary unread channels.
+
+<a name="ch-17"></a>
+
+## 17. Hide, Park, Mute
+
+Open [i] on the channel. Hide masks the channel name and topic, Park pins its position, Mute suppresses alerts. Messages still arrive. Restore a hidden row with `/unhide 24`, using its number. `/mute 24 30m` sets a temporary mute.
+
+<a name="ch-18"></a>
+
+## 18. Colour settings
+
+Pick the Style first, then customise it. Colour settings → Sidebar → Active arrow changes only the arrow. Active channel controls a separate colour. Use Default to clear a manual choice. Save As keeps the result in a named profile.
+
+<a name="ch-19"></a>
+
+## 19. Chat events
+
+In Colour settings → Events, Join, Part and Quit control the main event colours. Under Event details set Nickname, Ident@Host, Brackets and Reason. For example, choose Ice for Ident@Host and Amber for PART Ident@Host. JOIN and QUIT keep Ice unless overridden. Default on a specific event returns to the shared choice.
+
+<a name="ch-20"></a>
+
+## 20. Event Visibility
+
+Menu → Messages → Event Visibility controls JOIN, PART, QUIT and Netsplit across networks. Changing a global switch also replaces local choices for that event. [i] → Event Visibility affects this channel only. Show all events enables all four here. Reset to global in Menu asks before clearing all channel exceptions and keeps global switches.
+
+To hide JOIN everywhere except in one room, first turn Show JOIN off globally. In the chosen channel, open `[i]` and turn Show JOIN on. To clear that exception as well as all other local exceptions, select Reset to global in Menu. Global JOIN remains off.
+
+<a name="ch-21"></a>
+
+## 21. Styles and effects
+
+Classic, Neon, Ice, Amber, Pink, Violet, White, Dark and Minimal are available. Choosing a Style again resets individual palette choices. Effects → Channel FX selects Rain, Stars or Off. Minimal pauses animation. `/matrix motion off` stops motion while keeping the interface.
+
+<a name="ch-22"></a>
+
+## 22. Notes and reminders
+
+Open Menu → Messages → Notes → + Add note. Type at Note > on the bottom line. Leave Reminder OFF for plain text or turn it ON, check Zone and fill Date (DD/MM/YYYY) and Time (HH:MM). Choose Save note. Select a saved row to reveal Edit and Delete. Delete note confirms removal. Alert colour changes the bottom-left reminder. Click REMINDER and OK to keep the note and stop the alert. Notes are local and shared across networks in this Irssi directory. A deadline missed while offline appears on the next load.
+
+Use one line of plain text, up to 510 UTF-8 bytes. Ctrl+G cancels the editor. If a date or time field is invalid, clear it with Ctrl+U. Enter a future time. A local time that occurs twice or is skipped when clocks change is rejected. Choose a different time or use UTC.
+
+Zone cycles through Europe/London, Local and UTC. Local follows the host running Irssi. Changing the zone changes how saved reminders are displayed. Their deadlines stay fixed. For a test, add “Reboot test server” two minutes ahead, wait for REMINDER, choose OK and confirm the note stays in Notes.
+
+`Menu → Messages → Notes → + Add note → Note > → Reminder ON → Date → Time → Save note`
+
+<a name="ch-23"></a>
+
+## 23. Privacy
+
+Click Privacy OFF to mask the view. Click Privacy ON to restore it. While masked, submissions are blocked. Input, the clock and network totals can remain visible. Enabled logging continues. Reminders wait until unlock. Use a session lock as well when leaving a device unattended.
+
+<a name="ch-24"></a>
+
+## 24. Automation
+
+Menu → Automation → Privacy offers 5, 10, 15, 30 or 60 minutes. Privacy Timer runs once and must be armed again. Auto Privacy reacts to local keyboard and mouse inactivity, survives restart and rearms after unlock. Traffic alone does not reset it. Away controls absence notices. Auto cycle controls rejoining. Check the target network before enabling automatic messages.
+
+For a single break use `/matrix privacy timer 10`. Cancel the countdown with `/matrix privacy timer off`. For recurring protection use `/matrix privacy auto 15`. Disable it with `/matrix privacy auto off`. Test these separately so you can see which rule fired.
+
+<a name="ch-25"></a>
+
+## 25. Message Guard
+
+Open Messages → Msg Guard → Status before changing protection. Unlock clears temporary blocks. CTCP policies are Off, Limit, Strict and Block. Purge PMs closes private conversations on all networks, including unread ones.
+
+<a name="ch-26"></a>
+
+## 26. Logging
+
+Menu → System → Logs → Log details shows the destination. Logging starts disabled. Check private messages and hidden channels separately before enabling it. Choose Rotation and Retention deliberately. Shortening retention can remove old logs.
+
+<a name="ch-27"></a>
+
+## 27. Profiles and settings
+
+Save As creates a named setup. Save Matrix saves to the active profile. Compare with Load Matrix before replacing it. Auto Save applies to the active profile. Notes and Auto Privacy have independent storage in matrix/notes.json and matrix/privacy.json. A one-shot timer does not survive restart.
+
+<a name="ch-28"></a>
+
+## 28. GNU Screen
+
+Start Irssi inside GNU Screen, then run `/nicklist screen`. Try `/nicklist screensize` after resizing. Screen settings are conditional. With a separate FIFO reader select `/nicklist fifo`. Stop the right nicklist with `/nicklist off`.
+
+<a name="ch-29"></a>
+
+## 29. Command reference
+
+Run commands in Irssi. Replace example targets. `/matrixhelp`, `/matrix help` and Menu → System → Help print six project links in the client. Check Status if the links are not in the active window.
+
+| Command | Action |
+| --- | --- |
+| `/matrixhelp` · `/matrix help` | Project links only |
+| `/matrix` · `/matrix doctor` | Status and diagnostics |
+| `/matrix menu` · `/matrix menu off` | Open or close Menu |
+| `/matrixfind IRCnet/#linux` · `/matrixfind 24` · `/matrixfind ali` | Find by network, number or fragment |
+| `/matrixnetnext` · `/matrixnavup` · `/matrixnavdown` | Next network and channel navigation |
+| `/matrixnavleft` · `/matrixnavright` | Cycle through private windows |
+| `/collapse IRCnet` · `/expand IRCnet` | Fold or expand a network |
+| `/matrix controls full` · `/matrix controls off` | Show or hide P/M/H |
+| `/pin 24` · `/unpin 24` | Park or unpin a channel |
+| `/mute 24 30m` · `/mute #linux` · `/unmute 24` | Silence alerts. Units s, m, h and d |
+| `/hide 24 26` · `/unhide 24` · `/unhide all` | Mask or restore names and topics |
+| `/matrixundo` | Undo the last channel swap |
+| `/netbars refresh` · `/netbars rebuild` | Refresh or rebuild the sidebar |
+| `/clientsmap` · `/clientsmap all` | Request network statistics |
+| `/clientsreset` · `/clientsreset all` | Reset activity counters here or everywhere |
+| `/inbox` · `/inbox more` · `/inbox prev` · `/inbox off` | Inbox and paging |
+| `/inbox 24` · `/matrix next` · `/matrix unread` | Open entry, next alert, unread list |
+| `/pmunread` · `/pmclear alice` · `/pmclear all` | List or clear PM markers without closing chats |
+| `/pmtest alice` | Generate a test notification |
+| `/prvguard status` · `/prvguard on` · `/prvguard off` · `/prvguard unlock` | Private message protection and temporary blocks |
+| `/prvguard ctcp limit` · `/prvguard ctcp strict` · `/prvguard ctcp block` · `/prvguard ctcp off` | Select CTCP policy |
+| `/prvguard purge` | Closes all PMs, including unread |
+| `/nickmenu alice` · `/matrix whois active` · `/matrix whois status` | Nick menu and WHOIS destination |
+| `/nicklist` · `/nicklist help` · `/nicklist screen` · `/nicklist fifo` · `/nicklist off` | Nicklist commands, output mode and help |
+| `/nicklist sort rank` · `/nicklist sort activity` · `/findnick ali` · `/findnick` | Sort, find next, clear search |
+| `/nicklist scroll 10` · `/nicklist screensize` · `/nicklist update` | Scroll, measure, refresh |
+| `/nickalign left` · `/nickalign right` · `/matrix nickcolors mixed` · `/matrix nickcolors style` | Nickname alignment and palette |
+| `/matrixmouse status` · `/matrixmouse on` · `/matrixmouse off` · `/matrixmouse precise` · `/matrixmouse offset 0` | Mouse reporting and alignment |
+| `/matrixmousexterm` · `/matrixmousesgr` | Internal mouse handlers. Do not bind manually |
+| `/matrixformats` | Reapply the clock, prompt and event formats |
+| `/matrix style dark` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Style and terminal palette |
+| `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Transitions and duration in ms (180–900) |
+| `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Screen effects and typing |
+| `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Global motion and typing flash in ms (20–120) |
+| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect off` · `/matrix effect on` | Channel background |
+| `/rain status` · `/rain on` · `/rain off` · `/rain speed slow` · `/rain light` · `/rain colour ice` | Rain settings |
+| `/matrix stars status` · `/matrix stars speed slow` · `/matrix stars brightness bright` · `/matrix stars frequency rare` · `/matrix stars density light` · `/matrix stars colour pink` | Stars settings |
+| `/gaway Back in 10 minutes` · `/gaway off` | Set or clear Away on all networks |
+| `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Idle threshold, reason and notice |
+| `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Mask, unlock or select effect |
+| `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | One-shot and inactivity timers in minutes |
+| `/matrix logs status` · `/matrix logs on` | Check or enable logs. Disable via Menu → System → Logs → Logging |
+| `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | List, save and load profiles |
+| `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rename and control Auto Save |
+| `/matrix profile import` · `/matrix profile reset` | Preview import or reset the default profile. Save a copy first |
+
+<a name="ch-30"></a>
+
+## 30. Troubleshooting
+
+Missing panel? Widen the terminal and run `/matrix doctor`, then `/netbars refresh`. Check for duplicate scripts before `/netbars rebuild`. If a click misses, test `/matrixmouse status`. For a report include versions, dimensions and steps. Remove messages, addresses and keys.
+
+If the sidebar is replaced by another conversation, record the affected network, channel, window numbers and terminal size before and after the change. Note any WHOIS, PART, disconnect or resize. Capture only synthetic or redacted data. Avoid closing unidentified windows.
+
+<a name="ch-31"></a>
+
+## 31. FAQ
+
+**Does Hide stop chat?** Messages still arrive.
+
+**Can I save without a reminder?** Leave Reminder OFF.
+
+**Why are modes grey?** Check operator status, server support and the change counter.
+
+**Can I copy text?** Hold Shift while selecting, or temporarily disable mouse reporting.
+
+<a name="ch-32"></a>
+
+## 32. Changelog
+
+5.4.0 adds the active arrow, [i] controls, IRC operator lists, event filters and colours, global Notes with reminders and automatic Privacy. It fixes sidebar recovery after leaving a channel and list timeouts with stale alerts. Existing commands and profile keys are retained.
+
+[CHANGELOG](../CHANGELOG.md) · [5.4.0 FINAL](../docs/release-5.4.0.md)
+
+## Option index
 
 <a name="menu-home"></a>
 
@@ -47,6 +354,8 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | Inbox | Action | Open a list of unread private messages and mentions. |
+| [Notes](#ch-22) | User guide | Open Menu → Messages → Notes → + Add note |
+| [Event Visibility](#ch-20) | User guide | Menu → Messages → Event Visibility controls JOIN, PART, QUIT and Netsplit across networks |
 | [Close read PMs](#menu-close-read) | Opens submenu | Close read private conversations on every network. |
 | [Close all PMs](#menu-close-all) | Opens submenu | Close every private conversation, including unread ones. |
 | [Msg Guard](#menu-guard) | Opens submenu | Control protection against private-message and CTCP floods. |
@@ -55,6 +364,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
+| [Privacy](#ch-24) | User guide | Menu → Automation → Privacy offers 5, 10, 15, 30 or 60 minutes |
 | [Away](#menu-away-options) | Opens submenu | Automatically mark yourself away and manage away replies. |
 | [Auto cycle](#menu-cycle-options) | Opens submenu | Automatically rejoin or cycle channels in certain situations. |
 
@@ -64,16 +374,16 @@ The first-level table lists the main menu in the same order as the live interfac
 | --- | --- | --- |
 | [Logs](#menu-logs) | Opens submenu | Record chats and manage log storage. |
 | [GNU Screen](#menu-screen-settings) | Opens submenu | Configure Screen-specific features (only shown inside GNU Screen). |
-| Help | Action | Print MATRIX commands and tips in Irssi. |
+| Help | Action | Six project links |
 
 #### PROFILES
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Save Matrix | Action | Save current settings to the active profile. First save creates default; detached settings can require Save As. |
+| Save Matrix | Action | Save current settings to the active profile. First save creates default. detached settings can require Save As. |
 | [Save As](#menu-profile-new) | Opens submenu | Create a named profile from the current settings. |
 | [Load Matrix](#menu-profile-load) | Opens submenu | Select a saved profile to restore. |
-| Auto Save | On / Off; **Off** | Automatically save changes to the active profile. Turning it on on a fresh setup creates default. |
+| Auto Save | On / Off · **Off** | Automatically save changes to the active profile. Turning it on on a fresh setup creates default. |
 | [Manage profiles](#menu-profiles) | Opens submenu | Rename, delete, import old colours or reset the default profile. |
 
 <a name="menu-appearance"></a>
@@ -84,27 +394,27 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal; **Classic** | Choose the main visual style. Selecting or reselecting a style resets manual colour roles and pauses individual nickname overrides. Minimal pauses motion. |
-| Colours | Auto / 16 / 256; **Auto** | Auto detects terminal colour support from TERM. Use 16 for basic terminals or 256 for a capable terminal and Screen. |
+| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal · **Classic** | Choose the main visual style. Selecting or reselecting a style resets manual colour roles and pauses individual nickname overrides. Minimal pauses motion. |
+| Colours | Auto / 16 / 256 · **Auto** | Auto detects terminal colour support from TERM. Use 16 for basic terminals or 256 for a capable terminal and Screen. |
 
 #### CLOCK
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Format | HH:MM:SS / HH:MM; **HH:MM:SS** | Show the clock with or without seconds. |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Set the colour of the clock and chat timestamps. Style follows the chosen theme. |
+| Format | HH:MM:SS / HH:MM · **HH:MM:SS** | Show the clock with or without seconds. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Set the colour of the clock and chat timestamps. Style follows the chosen theme. |
 
 #### INFO BAR
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Follow clock** | Set the overall information bar colour. Follow clock uses the clock colour. |
+| Colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow clock** | Set the overall information bar colour. Follow clock uses the clock colour. |
 
 #### CURSOR
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Shape | Block / Underscore; **Underscore** | Choose a solid block or an underscore for the input cursor. Actual appearance depends on terminal support. |
+| Shape | Block / Underscore · **Underscore** | Choose a solid block or an underscore for the input cursor. Actual appearance depends on terminal support. |
 
 <a name="menu-colour-settings"></a>
 
@@ -116,8 +426,8 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal; **Classic** | Choose the main visual style. Selecting or reselecting a style resets manual colour roles and pauses individual nickname overrides. Minimal pauses motion. |
-| Colour mode | Auto / 16 / 256; **Auto** | Auto detects terminal colour support from TERM. Use 16 for basic terminals or 256 for a capable terminal and Screen. |
+| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal · **Classic** | Choose the main visual style. Selecting or reselecting a style resets manual colour roles and pauses individual nickname overrides. Minimal pauses motion. |
+| Colour mode | Auto / 16 / 256 · **Auto** | Auto detects terminal colour support from TERM. Use 16 for basic terminals or 256 for a capable terminal and Screen. |
 
 #### CHAT
 
@@ -125,8 +435,8 @@ The first-level table lists the main menu in the same order as the live interfac
 | --- | --- | --- |
 | [Messages](#menu-chat-colours) | Opens submenu | Choose colours for types of chat text. |
 | [Events](#menu-chat-events) | Opens submenu | Choose colours for chat events. |
-| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours; **Off** | Choose the palette used for chat nicknames. Mixed assigns different colours; Style follows the theme; a named or numbered colour unifies nick colours; Off removes the general palette. Explicit individual colours can be set even in Off. Selecting Off clears its active individual exceptions. Native mention highlighting still applies. |
-| Clock | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Set the colour of the clock and chat timestamps. Style follows the chosen theme. |
+| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **Off** | Choose the palette used for chat nicknames. Mixed assigns different colours. Style follows the theme. a named or numbered colour unifies nick colours. Off removes the general palette. Explicit individual colours can be set even in Off. Selecting Off clears its active individual exceptions. Native mention highlighting still applies. |
+| Clock | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Set the colour of the clock and chat timestamps. Style follows the chosen theme. |
 
 #### PANELS
 
@@ -141,10 +451,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Rain | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Choose rain animation colour. Shared between Channel FX and Privacy FX. |
-| Stars | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Choose star animation colour. Shared between Channel FX and Privacy FX. |
-| Windows | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colour of window-transition animation. |
-| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colour of the typing flash. |
+| Rain | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Choose rain animation colour. Shared between Channel FX and Privacy FX. |
+| Stars | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Choose star animation colour. Shared between Channel FX and Privacy FX. |
+| Windows | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colour of window-transition animation. |
+| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colour of the typing flash. |
 
 <a name="menu-chat-colours"></a>
 
@@ -154,12 +464,12 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Your own nickname in chat. |
-| My messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Text of your own channel messages. |
-| Messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Text of ordinary incoming channel messages. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Text of highlighted channel messages. |
-| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Private conversation message text. |
-| Actions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Action lines such as /me waves. |
+| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Your own nickname in chat. |
+| My messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Text of your own channel messages. |
+| Messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Text of ordinary incoming channel messages. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Text of highlighted channel messages. |
+| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Private conversation message text. |
+| Actions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Action lines such as /me waves. |
 
 <a name="menu-chat-events"></a>
 
@@ -169,14 +479,20 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Join | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | When someone enters a channel. |
-| Part | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | When someone leaves a channel. |
-| Quit | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | When someone disconnects from IRC. |
-| Nick changes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | When someone changes nickname. |
-| Topic | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Topic information and changes. |
-| Modes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Channel mode changes. |
-| Kick / Ban | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Kick and ban-related event text. |
-| New messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | The visual divider marking unread messages. |
+| Join | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | When someone enters a channel. |
+| Part | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | When someone leaves a channel. |
+| Quit | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | When someone disconnects from IRC. |
+| Nick changes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | When someone changes nickname. |
+| Topic | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Topic information and changes. |
+| Modes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Channel mode changes. |
+| Kick / Ban | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Kick and ban-related event text. |
+| New messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | The visual divider marking unread messages. |
+
+### EVENT DETAILS
+
+In Colour settings → Events, Join, Part and Quit control the main event colours. Under Event details set Nickname, Ident@Host, Brackets and Reason. For example, choose Ice for Ident@Host and Amber for PART Ident@Host. JOIN and QUIT keep Ice unless overridden. Default on a specific event returns to the shared choice.
+
+`Nickname` · `Ident@Host` · `JOIN Ident@Host` · `PART Ident@Host` · `QUIT Ident@Host` · `Brackets` · `Reason`
 
 <a name="menu-side-colours"></a>
 
@@ -189,34 +505,35 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Network headings. |
-| Status | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Status window labels. |
+| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Network headings. |
+| Status | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Status window labels. |
 
 #### CHANNELS
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Active channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Currently selected channel. |
-| Channel names | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Other channel names. |
-| Channel numbers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Window numbers next to channels. |
+| Active channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Currently selected channel. |
+| [Active arrow](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Arrow only |
+| Channel names | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Other channel names. |
+| Channel numbers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Window numbers next to channels. |
 
 #### ACTIVITY
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Unread | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Ordinary unread activity indicators. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Indicators for messages mentioning you. |
-| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Private-message indicators. |
-| Blink colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colour used during notification blinking. |
+| Unread | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ordinary unread activity indicators. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Indicators for messages mentioning you. |
+| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Private-message indicators. |
+| Blink colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colour used during notification blinking. |
 
 #### PANEL
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Controls | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Sidebar control symbols. |
-| Dividers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Panel separator lines. |
-| Menu | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Menu launcher. |
-| Privacy | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Privacy button. |
+| Controls | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Sidebar control symbols. |
+| Dividers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Panel separator lines. |
+| Menu | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Menu launcher. |
+| Privacy | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Privacy button. |
 
 <a name="menu-list-tints"></a>
 
@@ -226,13 +543,13 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Follow chat** | Choose how the right-hand nicklist is coloured. Follow chat follows chat nick colours (uses the theme if chat nick colours are off with no exceptions); Default uses built-in rank shades; Mixed assigns nick colours; By rank uses Rank colours; a named or numbered palette gives everyone the selected tone. |
+| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Choose how the right-hand nicklist is coloured. Follow chat follows chat nick colours (uses the theme if chat nick colours are off with no exceptions). Default uses built-in rank shades. Mixed assigns nick colours. By rank uses Rank colours. a named or numbered palette gives everyone the selected tone. |
 | [Rank colours](#menu-list-ranks) | Opens submenu | Choose a different colour per user rank. Selecting any rank colour switches the list to By rank. |
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colour of nicknames in the recent-speaker group. The full list keeps its normal colours; your own nick uses My nick if configured. |
-| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colour used for your own nick in the list. |
+| Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colour of nicknames in the recent-speaker group. The full list keeps its normal colours. your own nick uses My nick if configured. |
+| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colour used for your own nick in the list. |
 
 <a name="menu-list-ranks"></a>
 
@@ -243,10 +560,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| @ Operator | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours; **Red** | Colour for channel operators. |
-| Halfop | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours; **Yellow** | Colour for half-operators where supported. |
-| + Voice | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours; **Green** | Colour for voiced members. |
-| Normal | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours; **Grey** | Colour for members without these ranks. |
+| @ Operator | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Red** | Colour for channel operators. |
+| Halfop | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Yellow** | Colour for half-operators where supported. |
+| + Voice | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Green** | Colour for voiced members. |
+| Normal | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Grey** | Colour for members without these ranks. |
 
 <a name="menu-info-colours"></a>
 
@@ -256,17 +573,17 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Bar colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Follow clock** | Set the overall information bar colour. Follow clock uses the clock colour. |
+| Bar colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow clock** | Set the overall information bar colour. Follow clock uses the clock colour. |
 
 #### DETAILS
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Network field in the information bar. |
-| Channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Channel field in the information bar. |
-| PM | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Private-message field. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Mention field. |
-| Last | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Last-activity field. |
+| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Network field in the information bar. |
+| Channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Channel field in the information bar. |
+| PM | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Private-message field. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Mention field. |
+| Last | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Last-activity field. |
 
 <a name="menu-entry-colours"></a>
 
@@ -276,13 +593,13 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Cursor | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Set cursor colour where the terminal supports it. |
-| Prompt | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colour of the input prompt. |
-| Input text | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colour of what you type. |
+| Cursor | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Set cursor colour where the terminal supports it. |
+| Prompt | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colour of the input prompt. |
+| Input text | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colour of what you type. |
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colour of the typing flash. |
+| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colour of the typing flash. |
 
 <a name="menu-sidebar"></a>
 
@@ -293,11 +610,10 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | [Colours](#menu-side-colours) | Opens submenu | Open individual sidebar colours. |
-| Controls | Full / Off; **Off** | Full shows P, M and H controls on channel rows. Off hides these controls while keeping channels accessible. |
-| Accents | On / Off; **On** | Enable decorative panel accents. |
-| Blink numbers | On / Off; **On** | Allow notification numbers to blink for unread attention. Disabling blinking leaves conversation indicators available. |
-| Right click | Close / Manage; **Close** | Right-click a channel to close it or open Channel Management. PM right-click still closes the PM. |
-| Confirm close | On / Off; **On** | Require a second right-click within 1.5 seconds to close a selected conversation. |
+| Controls | Full / Off · **Off** | Full shows P, M and H controls on channel rows. Off hides these controls while keeping channels accessible. |
+| Accents | On / Off · **On** | Enable decorative panel accents. |
+| Blink numbers | On / Off · **On** | Allow notification numbers to blink for unread attention. Disabling blinking leaves conversation indicators available. |
+| Confirm close | On / Off · **On** | Require a second right-click within 1.5 seconds to close a selected conversation. |
 
 <a name="menu-nicknames"></a>
 
@@ -307,9 +623,9 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours; **Off** | Choose the palette used for chat nicknames. Mixed assigns different colours; Style follows the theme; a named or numbered colour unifies nick colours; Off removes the general palette. Explicit individual colours can be set even in Off. Selecting Off clears its active individual exceptions. Native mention highlighting still applies. |
-| Nick align | Left / Right; **Right** | Align nickname columns in chat to the left or right. |
-| WHOIS | Status / Active window; **Status** | Send WHOIS output to Status or to the window where you requested it. Applies to nick menus and supported WHOIS commands. |
+| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **Off** | Choose the palette used for chat nicknames. Mixed assigns different colours. Style follows the theme. a named or numbered colour unifies nick colours. Off removes the general palette. Explicit individual colours can be set even in Off. Selecting Off clears its active individual exceptions. Native mention highlighting still applies. |
+| Nick align | Left / Right · **Right** | Align nickname columns in chat to the left or right. |
+| WHOIS | Status / Active window · **Status** | Send WHOIS output to Status or to the window where you requested it. Applies to nick menus and supported WHOIS commands. |
 
 <a name="menu-list-options"></a>
 
@@ -319,19 +635,19 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Follow chat** | Choose how the right-hand nicklist is coloured. Follow chat follows chat nick colours (uses the theme if chat nick colours are off with no exceptions); Default uses built-in rank shades; Mixed assigns nick colours; By rank uses Rank colours; a named or numbered palette gives everyone the selected tone. |
+| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Choose how the right-hand nicklist is coloured. Follow chat follows chat nick colours (uses the theme if chat nick colours are off with no exceptions). Default uses built-in rank shades. Mixed assigns nick colours. By rank uses Rank colours. a named or numbered palette gives everyone the selected tone. |
 | [Rank colours](#menu-list-ranks) | Opens submenu | Choose a different colour per user rank. Selecting any rank colour switches the list to By rank. |
-| Nick order | Rank / Activity; **Rank** | Rank orders by rank, then nickname. Activity puts a separate group of recent speakers above the complete rank-ordered list. |
-| Activity limit | 5 / 10 / 15 / 20; **5** | Maximum recent speakers in the Activity group, ordered by recent activity. Short panels show fewer so the complete list remains accessible. |
-| Activity timeout | 5 / 10 / 15 / 30 / 60 min; **15 min** | Each recent speaker expires independently after this long without another message. The user remains in the full list. |
+| Nick order | Rank / Activity · **Rank** | Rank orders by rank, then nickname. Activity puts a separate group of recent speakers above the complete rank-ordered list. |
+| Activity limit | 5 / 10 / 15 / 20 · **5** | Maximum recent speakers in the Activity group, ordered by recent activity. Short panels show fewer so the complete list remains accessible. |
+| Activity timeout | 5 / 10 / 15 / 30 / 60 min · **15 min** | Each recent speaker expires independently after this long without another message. The user remains in the full list. |
 
 #### WIDTH
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Auto width | On / Off; **Off** | Automatically adjust the right panel width within the configured minimum and maximum. |
-| Minimum / Fixed width | 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32; **16 columns** | Fixed width when Auto width is off; minimum width when on. Raising it above Maximum raises Maximum too. |
-| Maximum | 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80; **24 columns** | Upper width limit in automatic mode. Lowering it below Minimum lowers Minimum too. |
+| Auto width | On / Off · **Off** | Automatically adjust the right panel width within the configured minimum and maximum. |
+| Minimum / Fixed width | 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32 · **16 columns** | Fixed width when Auto width is off. minimum width when on. Raising it above Maximum raises Maximum too. |
+| Maximum | 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80 · **24 columns** | Upper width limit in automatic mode. Lowering it below Minimum lowers Minimum too. |
 
 <a name="menu-effects"></a>
 
@@ -343,25 +659,25 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Motion | On / Off; **On** | Master switch for MATRIX motion. Off pauses animations; Minimal also pauses normal motion. |
+| Motion | On / Off · **On** | Master switch for MATRIX motion. Off pauses animations. Minimal also pauses normal motion. |
 | [Channel FX](#menu-channel-fx) | Opens submenu | Choose and tune the live-channel effect. |
-| Privacy FX | Rain / Stars / Off; **Rain** | Choose the Privacy overlay. Off still masks chat and retains clock/date. |
+| Privacy FX | Rain / Stars / Off · **Rain** | Choose the Privacy overlay. Off still masks chat and retains clock/date. |
 
 #### WINDOWS
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Transitions | Window / Join / Off; **Window** | Window animates mouse-driven channel changes; Join animates joining a channel; Off disables transitions. |
-| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colour of window-transition animation. |
-| Duration | 180 / 250 / 360 / 500 / 700 / 900 ms; **360 ms** | How long a window transition lasts. A valid existing custom duration inside the range may also appear. |
+| Transitions | Window / Join / Off · **Window** | Window animates mouse-driven channel changes. Join animates joining a channel. Off disables transitions. |
+| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colour of window-transition animation. |
+| Duration | 180 / 250 / 360 / 500 / 700 / 900 ms · **360 ms** | How long a window transition lasts. A valid existing custom duration inside the range may also appear. |
 
 #### KEYBOARD
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Typing FX | On / Off; **On** | Enable visual typing flashes. |
-| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colour of the typing flash. |
-| Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms; **35 ms** | How long a typing flash lasts. A valid existing custom duration in range may also appear. |
+| Typing FX | On / Off · **On** | Enable visual typing flashes. |
+| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colour of the typing flash. |
+| Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms · **35 ms** | How long a typing flash lasts. A valid existing custom duration in range may also appear. |
 
 <a name="menu-channel-fx"></a>
 
@@ -371,7 +687,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Mode | Rain / Stars / Off; **Rain** | Select the decorative channel effect. It applies to live channel views; changing Rain or Stars settings alone does not change the selected effect. |
+| Mode | Rain / Stars / Off · **Rain** | Select the decorative channel effect. It applies to live channel views. changing Rain or Stars settings alone does not change the selected effect. |
 | [Rain](#menu-rain-options) | Opens submenu | Tune rain colour, speed and density. |
 | [Stars](#menu-star-options) | Opens submenu | Tune star appearance and animation. |
 
@@ -383,9 +699,9 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Choose rain animation colour. Shared between Channel FX and Privacy FX. |
-| Speed | Slow / Normal / Fast; **Normal** | How quickly the rain streams move. |
-| Density | Light / Normal / Heavy; **Normal** | How many rain streams appear. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Choose rain animation colour. Shared between Channel FX and Privacy FX. |
+| Speed | Slow / Normal / Fast · **Normal** | How quickly the rain streams move. |
+| Density | Light / Normal / Heavy · **Normal** | How many rain streams appear. |
 
 <a name="menu-star-options"></a>
 
@@ -395,11 +711,11 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Choose star animation colour. Shared between Channel FX and Privacy FX. |
-| Brightness | Normal / Soft / Bright; **Normal** | How strongly stars glow at their peak. |
-| Frequency | Normal / Rare / Often; **Normal** | How frequently new glints appear. |
-| Twinkle speed | Normal / Slow / Fast; **Normal** | How quickly stars brighten and fade. |
-| Star density | Normal / Light / Heavy; **Normal** | How many stars are shown. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Choose star animation colour. Shared between Channel FX and Privacy FX. |
+| Brightness | Normal / Soft / Bright · **Normal** | How strongly stars glow at their peak. |
+| Frequency | Normal / Rare / Often · **Normal** | How frequently new glints appear. |
+| Twinkle speed | Normal / Slow / Fast · **Normal** | How quickly stars brighten and fade. |
+| Star density | Normal / Light / Heavy · **Normal** | How many stars are shown. |
 
 <a name="menu-close-read"></a>
 
@@ -457,7 +773,7 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | On | Action | Enable protection (factory default). |
-| [Off](#menu-guard-off) | Opens submenu | Disable protection only after confirmation; clears current blocks and counters. |
+| [Off](#menu-guard-off) | Opens submenu | Disable protection only after confirmation. clears current blocks and counters. |
 
 <a name="menu-guard-off"></a>
 
@@ -543,27 +859,27 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Protection | Read only; **On** | Current protection state. |
+| Protection | Read only · **On** | Current protection state. |
 
 #### PM / NOTICE
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| New senders | Read only; **4/1s** | Mass threshold for new senders. |
-| Per sender | Read only; **8/3s** | Per-sender message threshold. |
-| Mass block | Read only; **60s** | Length of mass block. |
-| Max PMs | Read only; **40** | Maximum query count threshold. |
-| Flood cleanup | Read only; **On** | Automatically close flood-created queries. |
+| New senders | Read only · **4/1s** | Mass threshold for new senders. |
+| Per sender | Read only · **8/3s** | Per-sender message threshold. |
+| Mass block | Read only · **60s** | Length of mass block. |
+| Max PMs | Read only · **40** | Maximum query count threshold. |
+| Flood cleanup | Read only · **On** | Automatically close flood-created queries. |
 
 #### CTCP
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Mode / Paused | Read only; **Strict** | Current CTCP mode. |
-| Senders | Read only; **4/1s** | CTCP new sender threshold. |
-| Per sender | Read only; **3/10s** | CTCP per-sender threshold. |
-| Mass block | Read only; **60s** | CTCP mass block duration. |
-| PING/VER | Read only; **On** | Allow safe diagnostic requests within guard limits. |
+| Mode / Paused | Read only · **Strict** | Current CTCP mode. |
+| Senders | Read only · **4/1s** | CTCP new sender threshold. |
+| Per sender | Read only · **3/10s** | CTCP per-sender threshold. |
+| Mass block | Read only · **60s** | CTCP mass block duration. |
+| PING/VER | Read only · **On** | Allow safe diagnostic requests within guard limits. |
 
 #### NETWORK LOCKS
 
@@ -609,25 +925,25 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Auto Away | On / Off; **Off** | Mark you away after the idle time. Sending a channel message or /me ends automatic Away. |
-| Idle time | 5 / 10 / 15 / 30 / 60 / 120 / 240 / 480 min; **60 min** | Time without activity before Auto Away. A positive existing custom value may also be offered. |
-| Away reason | Text editor (see Away text editor); **Away (empty custom text)** | Set the away reason sent to IRC. The [Away text editor](#menu-away-edit) provides Save, Use default and Cancel. Use plain, single-line text, maximum 220 UTF-8 bytes. |
+| Auto Away | On / Off · **Off** | Mark you away after the idle time. Sending a channel message or /me ends automatic Away. |
+| Idle time | 5 / 10 / 15 / 30 / 60 / 120 / 240 / 480 min · **60 min** | Time without activity before Auto Away. A positive existing custom value may also be offered. |
+| Away reason | Text editor (see Away text editor) · **Away (empty custom text)** | Set the away reason sent to IRC. The [Away text editor](#menu-away-edit) provides Save, Use default and Cancel. Use plain, single-line text, maximum 220 UTF-8 bytes. |
 
 #### NOTIFICATIONS
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Auto NOTICE | On / Off; **On** | Send a private automatic NOTICE to people mentioning you while away. Rate limits reduce spam. |
-| Reply to PM | On / Off; **Off** | Also reply automatically to private messages while away, subject to Auto NOTICE and flood protection. |
-| NOTICE text | Text editor (see Away text editor); **I'm currently away. (empty custom text)** | Choose the text of the automatic away reply. Use the [Away text editor](#menu-away-edit). Same one-line, 220-byte limit. |
-| Include reason | On / Off; **Off** | Append the away reason to automatic notices when appropriate. This may disclose your reason to other people. |
+| Auto NOTICE | On / Off · **On** | Send a private automatic NOTICE to people mentioning you while away. Rate limits reduce spam. |
+| Reply to PM | On / Off · **Off** | Also reply automatically to private messages while away, subject to Auto NOTICE and flood protection. |
+| NOTICE text | Text editor (see Away text editor) · **I'm currently away. (empty custom text)** | Choose the text of the automatic away reply. Use the [Away text editor](#menu-away-edit). Same one-line, 220-byte limit. |
+| Include reason | On / Off · **Off** | Append the away reason to automatic notices when appropriate. This may disclose your reason to other people. |
 
 #### REPORT
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Unread PMs | On / Off; **On** | Include unread private messages in the report when you come back. |
-| Message text | On / Off; **On** | Keep message text for the away report rather than just summary details. |
+| Unread PMs | On / Off · **On** | Include unread private messages in the report when you come back. |
+| Message text | On / Off · **On** | Keep message text for the away report rather than just summary details. |
 
 <a name="menu-cycle-options"></a>
 
@@ -637,9 +953,9 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Rejoin on kick | On / Off; **Off** | Try to rejoin a channel after a kick, with safeguards against repeated retries. IRC bans and permissions can prevent rejoining. |
-| Alone, no op | On / Off; **Off** | Try leaving and rejoining a channel when you are its only member and lack operator status. Skips protected invite-only/keyed channels. Getting op is not guaranteed. |
-| Delay | 2 / 3 / 5 / 10 / 15 / 30 / 60 s; **5 s** | Waiting time for automatic cycling/rejoining. Additional safety checks can delay or cancel the operation. |
+| Rejoin on kick | On / Off · **Off** | Try to rejoin a channel after a kick, with safeguards against repeated retries. IRC bans and permissions can prevent rejoining. |
+| Alone, no op | On / Off · **Off** | Try leaving and rejoining a channel when you are its only member and lack operator status. Skips protected invite-only/keyed channels. Getting op is not guaranteed. |
+| Delay | 2 / 3 / 5 / 10 / 15 / 30 / 60 s · **5 s** | Waiting time for automatic cycling/rejoining. Additional safety checks can delay or cancel the operation. |
 
 <a name="menu-logs"></a>
 
@@ -649,22 +965,22 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Logging | On / Off; **Off** | Enable MATRIX’s own local text logs. If logging reports Error, check storage and permissions. |
+| Logging | On / Off · **Off** | Enable MATRIX’s own local text logs. If logging reports Error, check storage and permissions. |
 
 #### RECORD
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Channels | On / Off; **On** | Record channel conversations. |
-| Private messages | On / Off; **On** | Record ordinary private conversations. MATRIX skips known IRC service targets and recognised authentication command prefixes. Avoid sharing sensitive text because filtering cannot guarantee secrecy. |
-| Channel events | On / Off; **On** | Record channel events. |
-| Network status | On / Off; **On** | Record status messages. |
+| Channels | On / Off · **On** | Record channel conversations. |
+| Private messages | On / Off · **On** | Record ordinary private conversations. MATRIX skips known IRC service targets and recognised authentication command prefixes. Avoid sharing sensitive text because filtering cannot guarantee secrecy. |
+| Channel events | On / Off · **On** | Record channel events. |
+| Network status | On / Off · **On** | Record status messages. |
 
 #### PRIVACY
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Hidden channels | On / Off; **Off** | Include channels masked using Hide. Privacy Mode itself does not pause logging. |
+| Hidden channels | On / Off · **Off** | Include channels masked using Hide. Privacy Mode itself does not pause logging. |
 
 #### STORAGE
 
@@ -682,7 +998,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Daily | Select; **Default** | Separate files by day. |
+| Daily | Select · **Default** | Separate files by day. |
 | Monthly | Action | Separate files by month. |
 | Single | Action | Use a single continuing log per destination. |
 
@@ -694,12 +1010,12 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Forever | Select; **Default** | Do not automatically delete old log entries. |
-| [7 days](#menu-keep-7) | Opens submenu | Keep logs for this many days; shorter retention can remove older MATRIX log entries after approval. |
-| [30 days](#menu-keep-30) | Opens submenu | Keep logs for this many days; shorter retention can remove older MATRIX log entries after approval. |
-| [90 days](#menu-keep-90) | Opens submenu | Keep logs for this many days; shorter retention can remove older MATRIX log entries after approval. |
-| [180 days](#menu-keep-180) | Opens submenu | Keep logs for this many days; shorter retention can remove older MATRIX log entries after approval. |
-| [365 days](#menu-keep-365) | Opens submenu | Keep logs for this many days; shorter retention can remove older MATRIX log entries after approval. |
+| Forever | Select · **Default** | Do not automatically delete old log entries. |
+| [7 days](#menu-keep-7) | Opens submenu | Keep logs for this many days. shorter retention can remove older MATRIX log entries after approval. |
+| [30 days](#menu-keep-30) | Opens submenu | Keep logs for this many days. shorter retention can remove older MATRIX log entries after approval. |
+| [90 days](#menu-keep-90) | Opens submenu | Keep logs for this many days. shorter retention can remove older MATRIX log entries after approval. |
+| [180 days](#menu-keep-180) | Opens submenu | Keep logs for this many days. shorter retention can remove older MATRIX log entries after approval. |
+| [365 days](#menu-keep-365) | Opens submenu | Keep logs for this many days. shorter retention can remove older MATRIX log entries after approval. |
 
 <a name="menu-keep-7"></a>
 
@@ -710,7 +1026,7 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | Cancel | Action | Keep existing retention. |
-| Apply | Action | Apply retention of 7 days; older MATRIX log entries may be deleted. |
+| Apply | Action | Apply retention of 7 days. older MATRIX log entries may be deleted. |
 
 <a name="menu-keep-30"></a>
 
@@ -721,7 +1037,7 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | Cancel | Action | Keep existing retention. |
-| Apply | Action | Apply retention of 30 days; older MATRIX log entries may be deleted. |
+| Apply | Action | Apply retention of 30 days. older MATRIX log entries may be deleted. |
 
 <a name="menu-keep-90"></a>
 
@@ -732,7 +1048,7 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | Cancel | Action | Keep existing retention. |
-| Apply | Action | Apply retention of 90 days; older MATRIX log entries may be deleted. |
+| Apply | Action | Apply retention of 90 days. older MATRIX log entries may be deleted. |
 
 <a name="menu-keep-180"></a>
 
@@ -743,7 +1059,7 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | Cancel | Action | Keep existing retention. |
-| Apply | Action | Apply retention of 180 days; older MATRIX log entries may be deleted. |
+| Apply | Action | Apply retention of 180 days. older MATRIX log entries may be deleted. |
 
 <a name="menu-keep-365"></a>
 
@@ -754,7 +1070,7 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | Cancel | Action | Keep existing retention. |
-| Apply | Action | Apply retention of 365 days; older MATRIX log entries may be deleted. |
+| Apply | Action | Apply retention of 365 days. older MATRIX log entries may be deleted. |
 
 <a name="menu-details"></a>
 
@@ -784,9 +1100,9 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Nicklist | Screen / Off; **Screen** | Show or hide the GNU Screen right-hand nicklist. This row is omitted if the separate FIFO nicklist is active. |
-| Transitions | On / Off; **On** | Allow window transitions when inside GNU Screen, provided the general transition settings allow them. |
-| Typing FX | On / Off; **On** | Allow typing effects inside GNU Screen, provided global typing effects and motion are enabled. |
+| Nicklist | Screen / Off · **Screen** | Show or hide the GNU Screen right-hand nicklist. This row is omitted if the separate FIFO nicklist is active. |
+| Transitions | On / Off · **On** | Allow window transitions when inside GNU Screen, provided the general transition settings allow them. |
+| Typing FX | On / Off · **On** | Allow typing effects inside GNU Screen, provided global typing effects and motion are enabled. |
 
 <a name="menu-profile-new"></a>
 
@@ -796,7 +1112,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Type profile name | 1–16 characters: a–z, 0–9, _ or -; first character alphanumeric | Enter a unique name. Input is lowercased. |
+| Type profile name | 1–16 characters: a–z, 0–9, _ or -. first character alphanumeric | Enter a unique name. Input is lowercased. |
 | Save | Action | Save the current settings under this name. |
 | Cancel | Action | Leave editor without saving. |
 
@@ -840,7 +1156,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-profile-rename-edit"></a>
 
-### Rename profile — editor
+### Rename profile · editor
 
 - **Path:** Menu → Manage profiles → Rename profile → Saved profile name
 
@@ -870,7 +1186,7 @@ The first-level table lists the main menu in the same order as the live interfac
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | Cancel | Action | Keep profile. |
-| Yes, delete | Action | Permanently delete selected profile. If it is active, load or create default; if it was selected for startup, start with default next time. |
+| Yes, delete | Action | Permanently delete selected profile. If it is active, load or create default. if it was selected for startup, start with default next time. |
 
 <a name="menu-profile-legacy"></a>
 
@@ -887,7 +1203,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-profile-legacy-apply"></a>
 
-### Import colours — confirmation
+### Import colours · confirmation
 
 - **Path:** Menu → Manage profiles → Import colours → Saved theme name
 
@@ -907,426 +1223,24 @@ The first-level table lists the main menu in the same order as the live interfac
 | Cancel | Action | Leave current preferences unchanged. |
 | Reset default | Action | Reset default to factory preferences and switch Auto Save off. Other saved profiles are retained. |
 
-<a name="menu-channel-manage"></a>
-
-### Channel Management ([i])
-
-- **Path:** Channel Management ([i])
-
-#### CHANNEL
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [Information](#menu-cm-info) | Opens submenu | Show channel details and topic. |
-| [Modes](#menu-cm-modes) | Opens submenu | View or change supported channel modes. |
-| [Edit topic](#menu-cm-topic) | Opens submenu | Edit the channel topic if permitted. Otherwise shown as Locked. |
-
-#### ACCESS
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [Ban list](#menu-cm-b) | Opens submenu | View or manage +b masks. |
-| [Exceptions +e](#menu-cm-e) | Opens submenu | View or manage ban exceptions if supported. |
-| [Invite except. +I](#menu-cm-i) | Opens submenu | View or manage invite exceptions if supported. |
-
-#### PEOPLE
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [Operators](#menu-cm-ops) | Opens submenu | See operators and voiced users; click a nick for its actions. |
-| [Statistics](#menu-cm-stats) | Opens submenu | See local-session channel activity. |
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| View only | Read only | Shown when you have no permission to edit topic or modes. |
-
-<a name="menu-cm-info"></a>
-
-### Channel information
-
-- **Path:** Channel Management ([i]) → Information
-
-#### CHANNEL
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Network / channel | Read only | Identity of selected channel. |
-| Access | Read only | Your role, Operator or Member. |
-| Users | Read only | Number of users. |
-| Operators | Read only | Number of operators. |
-| Voiced | Read only | Number of voiced users. |
-| Modes | Read only | Current channel modes. |
-| Key | Read only | Masked as ****** when set, Off otherwise. |
-| Limit | Read only | Current user limit or Off. |
-
-#### TOPIC
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Topic text | Read only | Current topic or (empty). |
-| Set by | Read only | Topic setter, if known. |
-| [Edit topic](#menu-cm-topic) | Opens submenu | Open the topic editor if you are allowed to change it. |
-
-<a name="menu-cm-topic"></a>
-
-### Edit topic
-
-- **Path:** Channel Management ([i]) → Information → Edit topic
-- **Path:** Channel Management ([i]) → Edit topic
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| TYPE HERE | Plain text; **Current topic** | Edit the current topic. Use Clear to intentionally remove it. Existing IRC formatting is removed if the topic changes. Server TOPICLEN and line-length limits apply. |
-| [\[ Review \]](#menu-cm-review) | Opens submenu | Validate the edit and show the exact channel and proposed action. Enter also opens Review. |
-| [ Clear ] | Action | Clear the editor (Ctrl+U). |
-| [ Cancel ] | Action | Cancel editing (Ctrl+G). |
-
-<a name="menu-cm-review"></a>
-
-### Review channel changes
-
-- **Path:** Channel Management ([i]) → Information → Edit topic → [ Review ]
-- **Path:** Channel Management ([i]) → Modes → [ Review ]
-- **Path:** Channel Management ([i]) → Modes → Set key → [ Review ]
-- **Path:** Channel Management ([i]) → Modes → Remove key → [ Review ]
-- **Path:** Channel Management ([i]) → Modes → Set limit → [ Review ]
-- **Path:** Channel Management ([i]) → Modes → Remove limit → Review (opens directly)
-- **Path:** Channel Management ([i]) → Edit topic → [ Review ]
-- **Path:** Channel Management ([i]) → Ban list → Add ban → [ Review ]
-- **Path:** Channel Management ([i]) → Ban list → Mask → Remove ban → Review
-- **Path:** Channel Management ([i]) → Exceptions +e → Add exception → [ Review ]
-- **Path:** Channel Management ([i]) → Exceptions +e → Mask → Remove exception → Review
-- **Path:** Channel Management ([i]) → Invite except. +I → Add exception → [ Review ]
-- **Path:** Channel Management ([i]) → Invite except. +I → Mask → Remove exception → Review
-
-#### TARGET
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Network / channel | Read only | Check that the proposed operation is for the intended channel. |
-
-#### CURRENT (topic edits only)
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Current topic | Read only | Existing topic and formatting warning when applicable. |
-
-#### PROPOSED CHANGE
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Action and detail | Read only | Displays intended topic, mode string, mask, limit or hidden key. |
-| [ Cancel ] | Action | Return without sending the change. |
-| [ Confirm ] | Action | Send only after the last review page and preceding pages have been viewed. Unavailable if validation fails. Wait for the IRC server response. |
-
-<a name="menu-cm-modes"></a>
-
-### Channel modes
-
-- **Path:** Channel Management ([i]) → Modes
-
-#### CHANNEL MODES
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Confirm changes | On / Off; **On** | On stages ordinary flag changes, marked with *, for Review. Off sends supported flag toggles directly on click. Disabled while a staged edit exists. Key, limit, topic and access list edits still require review. |
-| +i Invite only | On / Off | Require an invitation or qualifying invite exception to join. |
-| +m Moderated | On / Off | Only users allowed to speak (usually ops and voiced users) can talk. |
-| +n No external | On / Off | Prevent people outside the channel from sending messages to it. |
-| +p Private | On / Off | Limit public visibility of the channel, depending on server rules. MATRIX treats +p and +s as mutually exclusive. |
-| +s Secret | On / Off | Hide the channel from ordinary public listings, according to server rules. MATRIX removes +p if necessary. |
-| +t Topic lock | On / Off | Restrict topic editing to channel operators. |
-
-#### PENDING (when staged changes exist)
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Pending mode string | Read only | Displays what will be sent, for example +im or -p+s. |
-| [\[ Review \]](#menu-cm-review) | Opens submenu | Check the proposed mode string and target before applying. |
-| [ Reset ] | Action | Discard pending changes and refresh the original mode state. |
-
-#### ACCESS (when no staged changes exist)
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Channel key | Read only | Shows masked key or Off. |
-| [Set key](#menu-cm-key) | Opens submenu | Set a new channel key when +k is absent. |
-| [Remove key](#menu-cm-remove-key) | Opens submenu | Remove existing channel key; opens Review directly if the key is known, otherwise the Current key editor. |
-| User limit | Read only | Shows limit or Off. |
-| [Set limit](#menu-cm-limit) | Opens submenu | Set a positive channel user limit. |
-| [Remove limit](#menu-cm-unlimit) | Opens submenu | Remove +l when it is set; opens Review directly. |
-
-<a name="menu-cm-key"></a>
-
-### New key
-
-- **Path:** Channel Management ([i]) → Modes → Set key
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| TYPE HERE | Plain text; **Empty** | Type a key. Spaces, commas, colons and a lone * are invalid. Server KEYLEN and IRC length limits apply. It is masked on screen. |
-| [\[ Review \]](#menu-cm-review) | Opens submenu | Validate the edit and show the exact channel and proposed action. Enter also opens Review. |
-| [ Clear ] | Action | Clear the editor (Ctrl+U). |
-| [ Cancel ] | Action | Cancel editing (Ctrl+G). |
-
-<a name="menu-cm-remove-key"></a>
-
-### Current key / Review
-
-- **Path:** Channel Management ([i]) → Modes → Remove key
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| TYPE HERE | Plain text; **Current key if known** | Remove the current key; if known, MATRIX may go directly to review with it already supplied. The key stays masked. |
-| [\[ Review \]](#menu-cm-review) | Opens submenu | Validate the edit and show the exact channel and proposed action. Enter also opens Review. |
-| [ Clear ] | Action | Clear the editor (Ctrl+U). |
-| [ Cancel ] | Action | Cancel editing (Ctrl+G). |
-
-<a name="menu-cm-limit"></a>
-
-### User limit
-
-- **Path:** Channel Management ([i]) → Modes → Set limit
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| TYPE HERE | Integer 1–2147483647; **Current limit or empty** | Type the maximum number of members allowed. Server may enforce a smaller limit. |
-| [\[ Review \]](#menu-cm-review) | Opens submenu | Validate the edit and show the exact channel and proposed action. Enter also opens Review. |
-| [ Clear ] | Action | Clear the editor (Ctrl+U). |
-| [ Cancel ] | Action | Cancel editing (Ctrl+G). |
-
-<a name="menu-cm-unlimit"></a>
-
-### Remove limit — Review
-
-- **Path:** Channel Management ([i]) → Modes → Remove limit
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [Review (opens directly)](#menu-cm-review) | Opens submenu | Review removing the existing user limit (-l). |
-
-<a name="menu-cm-b"></a>
-
-### Ban list
-
-- **Path:** Channel Management ([i]) → Ban list
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Loading... | Read only | Shown while fetching the server list. |
-| Refresh | Action | Fetch current list from the server. |
-| [Add ban](#menu-cm-add-b) | Opens submenu | Open the mask editor (operator only, list must be ready). |
-
-#### MASKS +b
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| No entries | Read only | Shown when the current list is empty. |
-| [Mask](#menu-cm-entry-b) | Opens submenu | Click an existing mask to show setter and time. |
-
-<a name="menu-cm-add-b"></a>
-
-### Add ban
-
-- **Path:** Channel Management ([i]) → Ban list → Add ban
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host; **Empty** | Enter a mask matching nick!user@host, for example SomeNick!*@*. The list must be current and duplicate masks are rejected. For broad wildcard masks take care who will be affected. |
-| [\[ Review \]](#menu-cm-review) | Opens submenu | Validate the edit and show the exact channel and proposed action. Enter also opens Review. |
-| [ Clear ] | Action | Clear the editor (Ctrl+U). |
-| [ Cancel ] | Action | Cancel editing (Ctrl+G). |
-
-<a name="menu-cm-entry-b"></a>
-
-### Selected ban
-
-- **Path:** Channel Management ([i]) → Ban list → Mask
-
-#### MASK +b
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Mask | Read only | Selected server mask. |
-
-#### SET BY
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Setter | Read only | Who added the mask, if known. |
-| Date and time | Read only | When added, if provided by the server. |
-| [Remove ban](#menu-cm-remove-b) | Opens submenu | Open Review directly to remove this mask; available to operators when entry is still current. |
-
-<a name="menu-cm-remove-b"></a>
-
-### Remove ban — Review
-
-- **Path:** Channel Management ([i]) → Ban list → Mask → Remove ban
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Opens submenu | Review removal of the exact selected mask. |
-
-<a name="menu-cm-e"></a>
-
-### Exceptions
-
-- **Path:** Channel Management ([i]) → Exceptions +e
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Loading... | Read only | Shown while fetching the server list. |
-| Refresh | Action | Fetch current list from the server. |
-| [Add exception](#menu-cm-add-e) | Opens submenu | Open the mask editor (operator only, list must be ready). |
-
-#### MASKS +e
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| No entries | Read only | Shown when the current list is empty. |
-| [Mask](#menu-cm-entry-e) | Opens submenu | Click an existing mask to show setter and time. |
-
-<a name="menu-cm-add-e"></a>
-
-### Add ban exception
-
-- **Path:** Channel Management ([i]) → Exceptions +e → Add exception
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host; **Empty** | Enter a mask matching nick!user@host, for example SomeNick!*@*. The list must be current and duplicate masks are rejected. For broad wildcard masks take care who will be affected. |
-| [\[ Review \]](#menu-cm-review) | Opens submenu | Validate the edit and show the exact channel and proposed action. Enter also opens Review. |
-| [ Clear ] | Action | Clear the editor (Ctrl+U). |
-| [ Cancel ] | Action | Cancel editing (Ctrl+G). |
-
-<a name="menu-cm-entry-e"></a>
-
-### Selected ban exception
-
-- **Path:** Channel Management ([i]) → Exceptions +e → Mask
-
-#### MASK +e
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Mask | Read only | Selected server mask. |
-
-#### SET BY
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Setter | Read only | Who added the mask, if known. |
-| Date and time | Read only | When added, if provided by the server. |
-| [Remove exception](#menu-cm-remove-e) | Opens submenu | Open Review directly to remove this mask; available to operators when entry is still current. |
-
-<a name="menu-cm-remove-e"></a>
-
-### Remove ban exception — Review
-
-- **Path:** Channel Management ([i]) → Exceptions +e → Mask → Remove exception
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Opens submenu | Review removal of the exact selected mask. |
-
-<a name="menu-cm-i"></a>
-
-### Invite exceptions
-
-- **Path:** Channel Management ([i]) → Invite except. +I
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Loading... | Read only | Shown while fetching the server list. |
-| Refresh | Action | Fetch current list from the server. |
-| [Add exception](#menu-cm-add-i) | Opens submenu | Open the mask editor (operator only, list must be ready). |
-
-#### MASKS +I
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| No entries | Read only | Shown when the current list is empty. |
-| [Mask](#menu-cm-entry-i) | Opens submenu | Click an existing mask to show setter and time. |
-
-<a name="menu-cm-add-i"></a>
-
-### Add invite exception
-
-- **Path:** Channel Management ([i]) → Invite except. +I → Add exception
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host; **Empty** | Enter a mask matching nick!user@host, for example SomeNick!*@*. The list must be current and duplicate masks are rejected. For broad wildcard masks take care who will be affected. |
-| [\[ Review \]](#menu-cm-review) | Opens submenu | Validate the edit and show the exact channel and proposed action. Enter also opens Review. |
-| [ Clear ] | Action | Clear the editor (Ctrl+U). |
-| [ Cancel ] | Action | Cancel editing (Ctrl+G). |
-
-<a name="menu-cm-entry-i"></a>
-
-### Selected invite exception
-
-- **Path:** Channel Management ([i]) → Invite except. +I → Mask
-
-#### MASK +I
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Mask | Read only | Selected server mask. |
-
-#### SET BY
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| Setter | Read only | Who added the mask, if known. |
-| Date and time | Read only | When added, if provided by the server. |
-| [Remove exception](#menu-cm-remove-i) | Opens submenu | Open Review directly to remove this mask; available to operators when entry is still current. |
-
-<a name="menu-cm-remove-i"></a>
-
-### Remove invite exception — Review
-
-- **Path:** Channel Management ([i]) → Invite except. +I → Mask → Remove exception
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Opens submenu | Review removal of the exact selected mask. |
-
-<a name="menu-cm-ops"></a>
-
-### Operators and voiced users
-
-- **Path:** Channel Management ([i]) → Operators
-
-#### OPERATORS
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [@nickname](#menu-nick-menu) | Opens submenu | Select a current operator to open their nick menu. |
-
-#### VOICED
-
-| Option | Choices / default | What it does |
-| --- | --- | --- |
-| [+nickname](#menu-nick-menu) | Opens submenu | Select a voiced member to open their nick menu. |
-
 <a name="menu-nick-menu"></a>
 
 ### Nickname context menu
 
-- **Path:** Channel Management ([i]) → Operators → @nickname
-- **Path:** Channel Management ([i]) → Operators → +nickname
+- **Path:** [i] → Channel Overview → People → @nickname
+- **Path:** [i] → Channel Overview → People → +nickname
 - **Path:** Nickname context menu
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
 | Query | Action | Open a private chat with the selected nickname. |
-| WHOIS | Action | Request user information; output follows Menu → Nicknames → WHOIS. |
+| WHOIS | Action | Request user information. output follows Menu → Nicknames → WHOIS. |
 | Ping | Action | Send a CTCP PING request to measure response time. |
 | Version | Action | Request the user’s IRC client version. |
 | [Nick colour >](#menu-nick-colour) | Opens submenu | Assign or remove a colour just for this nickname on this connection. |
-| Copy nick | Action | Request copying the nickname to the terminal clipboard. The terminal may decline OSC 52 clipboard writes; Shift-select is an alternative. |
+| Copy nick | Action | Request copying the nickname to the terminal clipboard. The terminal may decline OSC 52 clipboard writes. Shift-select is an alternative. |
 | [Ignore >](#menu-ignore) | Opens submenu | Choose message types to ignore for this nickname on this connection. |
-| [Kick...](#menu-kick) | Opens submenu | Remove the nick from the channel after confirmation; requires operator privileges. |
+| [Kick...](#menu-kick) | Opens submenu | Remove the nick from the channel after confirmation. requires operator privileges. |
 | [Op... / Deop...](#menu-nick-op) | Opens submenu | Grant or remove operator status for the selected member. Which choice is visible depends on their current rank. |
 | [Voice... / Devoice...](#menu-nick-voice) | Opens submenu | Grant or remove voice for the selected member. |
 | Close | Action | Close the nick menu. The [x] in the title also closes it. |
@@ -1335,20 +1249,20 @@ The first-level table lists the main menu in the same order as the live interfac
 
 ### Individual nick colour
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Nick colour >
-- **Path:** Channel Management ([i]) → Operators → +nickname → Nick colour >
+- **Path:** [i] → Channel Overview → People → @nickname → Nick colour >
+- **Path:** [i] → Channel Overview → People → +nickname → Nick colour >
 - **Path:** Nickname context menu → Nick colour >
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Nick colour | Auto, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours, Green; **Auto** | Auto removes the override. Style follows the theme; a named or numbered colour sets this nick individually. The menu stays open while previewing. A [List] title indicates list-only colour. Selecting a colour reactivates that nick after a style change. |
+| Nick colour | Auto, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours, Green · **Auto** | Auto removes the override. Style follows the theme. a named or numbered colour sets this nick individually. The menu stays open while previewing. A [List] title indicates list-only colour. Selecting a colour reactivates that nick after a style change. |
 
 <a name="menu-ignore"></a>
 
 ### Ignore >
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Ignore >
-- **Path:** Channel Management ([i]) → Operators → +nickname → Ignore >
+- **Path:** [i] → Channel Overview → People → @nickname → Ignore >
+- **Path:** [i] → Channel Overview → People → +nickname → Ignore >
 - **Path:** Nickname context menu → Ignore >
 
 | Option | Choices / default | What it does |
@@ -1365,10 +1279,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-ig-msgs"></a>
 
-### Ignore — Private messages
+### Ignore · Private messages
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Ignore > → Private messages
-- **Path:** Channel Management ([i]) → Operators → +nickname → Ignore > → Private messages
+- **Path:** [i] → Channel Overview → People → @nickname → Ignore > → Private messages
+- **Path:** [i] → Channel Overview → People → +nickname → Ignore > → Private messages
 - **Path:** Nickname context menu → Ignore > → Private messages
 
 | Option | Choices / default | What it does |
@@ -1380,10 +1294,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-ig-public"></a>
 
-### Ignore — Channel text
+### Ignore · Channel text
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Ignore > → Channel text
-- **Path:** Channel Management ([i]) → Operators → +nickname → Ignore > → Channel text
+- **Path:** [i] → Channel Overview → People → @nickname → Ignore > → Channel text
+- **Path:** [i] → Channel Overview → People → +nickname → Ignore > → Channel text
 - **Path:** Nickname context menu → Ignore > → Channel text
 
 | Option | Choices / default | What it does |
@@ -1395,10 +1309,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-ig-notices"></a>
 
-### Ignore — Notices
+### Ignore · Notices
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Ignore > → Notices
-- **Path:** Channel Management ([i]) → Operators → +nickname → Ignore > → Notices
+- **Path:** [i] → Channel Overview → People → @nickname → Ignore > → Notices
+- **Path:** [i] → Channel Overview → People → +nickname → Ignore > → Notices
 - **Path:** Nickname context menu → Ignore > → Notices
 
 | Option | Choices / default | What it does |
@@ -1410,10 +1324,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-ig-ctcps"></a>
 
-### Ignore — CTCP
+### Ignore · CTCP
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Ignore > → CTCP
-- **Path:** Channel Management ([i]) → Operators → +nickname → Ignore > → CTCP
+- **Path:** [i] → Channel Overview → People → @nickname → Ignore > → CTCP
+- **Path:** [i] → Channel Overview → People → +nickname → Ignore > → CTCP
 - **Path:** Nickname context menu → Ignore > → CTCP
 
 | Option | Choices / default | What it does |
@@ -1425,10 +1339,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-ig-actions"></a>
 
-### Ignore — Actions
+### Ignore · Actions
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Ignore > → Actions (/me)
-- **Path:** Channel Management ([i]) → Operators → +nickname → Ignore > → Actions (/me)
+- **Path:** [i] → Channel Overview → People → @nickname → Ignore > → Actions (/me)
+- **Path:** [i] → Channel Overview → People → +nickname → Ignore > → Actions (/me)
 - **Path:** Nickname context menu → Ignore > → Actions (/me)
 
 | Option | Choices / default | What it does |
@@ -1440,10 +1354,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-ig-all"></a>
 
-### Ignore — Ignore all
+### Ignore · Ignore all
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Ignore > → Ignore all...
-- **Path:** Channel Management ([i]) → Operators → +nickname → Ignore > → Ignore all...
+- **Path:** [i] → Channel Overview → People → @nickname → Ignore > → Ignore all...
+- **Path:** [i] → Channel Overview → People → +nickname → Ignore > → Ignore all...
 - **Path:** Nickname context menu → Ignore > → Ignore all...
 
 | Option | Choices / default | What it does |
@@ -1455,10 +1369,10 @@ The first-level table lists the main menu in the same order as the live interfac
 
 <a name="menu-ig-clear"></a>
 
-### Ignore — Clear filters
+### Ignore · Clear filters
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Ignore > → Clear filters...
-- **Path:** Channel Management ([i]) → Operators → +nickname → Ignore > → Clear filters...
+- **Path:** [i] → Channel Overview → People → @nickname → Ignore > → Clear filters...
+- **Path:** [i] → Channel Overview → People → +nickname → Ignore > → Clear filters...
 - **Path:** Nickname context menu → Ignore > → Clear filters...
 
 | Option | Choices / default | What it does |
@@ -1472,8 +1386,8 @@ The first-level table lists the main menu in the same order as the live interfac
 
 ### Kick...
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Kick...
-- **Path:** Channel Management ([i]) → Operators → +nickname → Kick...
+- **Path:** [i] → Channel Overview → People → @nickname → Kick...
+- **Path:** [i] → Channel Overview → People → +nickname → Kick...
 - **Path:** Nickname context menu → Kick...
 
 | Option | Choices / default | What it does |
@@ -1486,8 +1400,8 @@ The first-level table lists the main menu in the same order as the live interfac
 
 ### Op / Deop confirmation
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Op... / Deop...
-- **Path:** Channel Management ([i]) → Operators → +nickname → Op... / Deop...
+- **Path:** [i] → Channel Overview → People → @nickname → Op... / Deop...
+- **Path:** [i] → Channel Overview → People → +nickname → Op... / Deop...
 - **Path:** Nickname context menu → Op... / Deop...
 
 | Option | Choices / default | What it does |
@@ -1501,8 +1415,8 @@ The first-level table lists the main menu in the same order as the live interfac
 
 ### Voice / Devoice confirmation
 
-- **Path:** Channel Management ([i]) → Operators → @nickname → Voice... / Devoice...
-- **Path:** Channel Management ([i]) → Operators → +nickname → Voice... / Devoice...
+- **Path:** [i] → Channel Overview → People → @nickname → Voice... / Devoice...
+- **Path:** [i] → Channel Overview → People → +nickname → Voice... / Devoice...
 - **Path:** Nickname context menu → Voice... / Devoice...
 
 | Option | Choices / default | What it does |
@@ -1516,7 +1430,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 ### Statistics
 
-- **Path:** Channel Management ([i]) → Statistics
+- **Path:** [i] → Channel Overview → Statistics
 
 #### LOCAL SESSION
 
@@ -1532,7 +1446,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Nickname and count | Read only | Up to three most active speakers by message count; No messages if empty. |
+| Nickname and count | Read only | Up to three most active speakers by message count. No messages if empty. |
 
 <a name="menu-inbox-panel"></a>
 
@@ -1542,9 +1456,9 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| INBOX (count) | Read only | Shows unread PMs and mentions; oldest urgent items first. [x] closes panel. |
-| UNREAD (count) | Read only | Alternative view from /inbox all or /matrix unread; also includes unread ordinary channels. |
-| Message preview | Action | Click an entry to open the conversation and reveal the first unread PM where available. Shows time, network, type, count, window number and nickname/channel. Hidden channels have masked name and no preview; muted channels are omitted. |
+| INBOX (count) | Read only | Shows unread PMs and mentions. oldest urgent items first. [x] closes panel. |
+| UNREAD (count) | Read only | Alternative view from /inbox all or /matrix unread. also includes unread ordinary channels. |
+| Message preview | Action | Click an entry to open the conversation and reveal the first unread PM where available. Shows time, network, type, count, window number and nickname/channel. Hidden channels have masked name and no preview. muted channels are omitted. |
 | Page [>] | Action | Next page. Scroll wheel or /inbox prev and /inbox more also work. |
 | All caught up | Read only | No matching unread conversations. |
 
@@ -1556,7 +1470,7 @@ The first-level table lists the main menu in the same order as the live interfac
 
 | Option | Choices / default | What it does |
 | --- | --- | --- |
-| Privacy OFF / Privacy ON | Action | Click the bottom button to mask or restore chats. While on, chat content is hidden and normal submissions are blocked; notification totals per network remain visible. Unlock resets these counters. Logging continues if enabled. |
+| Privacy OFF / Privacy ON | Action | Click the bottom button to mask or restore chats. While on, chat content is hidden and normal submissions are blocked. notification totals per network remain visible. Unlock resets these counters. Logging continues if enabled. |
 | Notifications | Read only | New accepted private messages per network since Privacy began. No nickname or message preview is shown in this panel. |
 
 <a name="menu-away-edit"></a>
@@ -1570,67 +1484,3 @@ The first-level table lists the main menu in the same order as the live interfac
 | Save | Action | Save the edited text (Enter). |
 | Use default | Action | Clear the custom text and restore the built-in message. |
 | Cancel | Action | Restore the previous input draft without changing the setting. |
-
-## How to use the colour settings
-
-- **Default** preserves the built-in colour for that specific role. **Style** uses the current theme accent. A named colour is independent of the current theme.
-- **256 colours** opens 16 ranges of 16 indexed colours each. Select a range and an individual swatch. In 16-colour mode MATRIX uses approximations, and the terminal palette can change the actual appearance.
-- Changing or reselecting Style resets the major custom colour settings to follow the style or built-in defaults, changes Nick colours to Style and Nicklist colours to Follow chat, and pauses existing individual nick overrides. Rank colour values are retained but rank mode is no longer selected. To preserve a customised look, save a profile before changing Style.
-- Right-click a nick in the conversation author column or Screen nicklist, choose **Nick colour**, then pick a colour. **Auto** removes the override for this nick. A manual edit after changing Style re-enables that nick's override. With Nick colours Off, an explicitly chosen individual colour can still apply. Mixed and Follow chat support nick-specific colours; fixed list palettes and By rank use their own list colours instead.
-- The **Colour settings** directory offers shortcuts to the same preferences under Appearance, Nicknames, Sidebar, Nicklist and Effects. Changing a shortcut changes the original setting as well. Rain and star colours affect both regular channel effects and Privacy effects.
-
-**Example.** Select Violet under Appearance → Style. Under Colour settings → Events, make Join green and Quit red. Under Colour settings → Sidebar, change Blink colour to gold. Right-click a friend and set their individual nickname colour to cyan. Save Matrix when satisfied.
-
-## Using the nicklist and sidebar
-
-The right-hand nicklist requires GNU Screen for the integrated Screen view. Under GNU Screen → Nicklist choose Screen or Off. A separate FIFO mode can be configured by command; the Screen/Off row is hidden when FIFO is running. A terminal that is too narrow can temporarily prevent the list from appearing.
-
-**Example.** Open Menu → Nicklist. Set Nick order to Activity, Activity limit to 20, and Activity timeout to 5 minutes. Up to 20 recent eligible speakers appear above the full membership list (fewer if the terminal is short). A member's own timer resets when they speak; after five minutes of silence they leave the activity group, while remaining available in the ordinary list.
-
-| Control | What it does |
-| --- | --- |
-| Channel or PM row, left-click | Open that conversation. |
-| Channel row, right-click | Close/part the channel or open Channel Management, depending on Sidebar → Right click. |
-| PM row, right-click | Close the PM, with a second click within 1.5 seconds if Confirm close is on. |
-| Drag a channel to another channel | Swap channel positions. Only channels on the same connection and within the same pinned or unpinned group can be swapped. Use /matrixundo to undo a valid recent swap. |
-| P / p | Pin or unpin the channel. Enable Sidebar → Controls → Full to see P/M/H. |
-| M / m | Mute or unmute channel notification activity. Messages remain in chat. For a timed mute use `/mute #channel 30m` or a window number. |
-| H / h | Mask or restore the channel name and topic. The channel is still joined and chat/nicks remain visible; this is useful for screenshots. Use Privacy for hiding chat content. |
-| [-] / [+] | Collapse or expand a network. A blinking + flags unread mentions or PMs. |
-| Network / Status row | Select that network or open its Status. |
-| Mouse wheel on left panel | Navigate conversations, scroll overflow or switch menu/inbox/PM pages according to pointer position. |
-| Nicklist scrolling controls | Browse the right panel. |
-| Double left-click author / nicklist user | Open a PM. |
-| Right-click author / nicklist user | Open the nick action menu for a current member of the channel. |
-| Shift while selecting/pasting | Use the terminal’s ordinary selection and paste if supported. |
-
-MATRIX 5.3.2 lets GNU Screen manage mouse reporting. After detaching with Ctrl+A, D, right-click paste should be available again at the shell prompt. Reattach with `screen -r`. If you previously disabled MATRIX mouse support, use `/matrixmouse on` inside Irssi.
-
-## Working with Channel Management
-
-Open a joined channel first, then click **[i]** beside Menu or type `/matrix channel`. Members can read information and supported access lists. Managing modes, keys, limits and masks requires operator permissions. Members may edit the topic if +t is not set. Unsupported options are hidden or marked n/a. A hidden channel may prevent opening this panel.
-
-**Example.** To make a channel moderated, choose Modes → +m Moderated. With Confirm changes On, the proposed mode is marked with * and listed under Pending. Click Review, check the channel and change, then Confirm. To undo an unsubmitted edit use Reset. Confirm changes Off sends supported flag toggles directly; other edits still use the review flow. A server response determines the actual result.
-
-**Example.** To add a ban, choose Ban list, wait for the list, select Add ban, enter the mask (e.g. ExampleNick!*@*), click Review and Confirm. To remove the ban, select the exact existing mask and use Remove ban. Refresh if the list has changed. IRC server policy and permissions apply.
-
-The statistics page reports local counts, not global or historical server analytics. Server acknowledgements can take time. If MATRIX reports State changed, Refresh list, Awaiting IRC or Verify before retry, check the current state before sending another command.
-
-## Messages, privacy and safety
-
-- Inbox combines PMs and mentions across networks. It omits muted channels and masks hidden-channel previews. `/inbox all` includes ordinary unread channel activity. Choosing an entry opens it. Use `/pmclear nick` or `/pmclear all` to clear PM alerts without closing chats.
-- Msg Guard limits floods of PMs, notices and technical CTCP requests. Its Status page is informational; the rate limits themselves are Irssi settings, not editable from that page. Defaults include 4 new senders per second, 8 messages per sender per 3 seconds, 60-second mass blocks and 40 as the query-count threshold. CTCP has independent thresholds. Trusted/allowed traffic and valid replies can have exceptions. It helps protect your local client and does not ban users from IRC.
-- The nick Ignore menu changes a simple exact-nickname filter for the current connection. It preserves unrelated global, channel-specific and complex masks. If it cannot safely match a rule it shows Check /ignore. Choose the message type, then confirm. Clear filters removes the matching simple rule's levels; it does not clear all Irssi ignore rules.
-- Privacy hides the conversation view and blocks normal submissions. It does not erase chat history, disconnect you or stop logs. Notification counts are anonymous per network. Turning Privacy off restores the display.
-- Logging is separate from profiles. MATRIX writes private text files in the Irssi directory’s `matrix/logs` folder, usually `~/.irssi/matrix/logs`. Turning off MATRIX logs does not disable native Irssi logging. Retention can delete old MATRIX log entries, so review the confirmation. Take care when storing private conversations.
-- Away reason and NOTICE text editors are local. Save sends no chat message; actual away messages/notices are sent only as part of the relevant away behavior. Auto NOTICE can reveal your reason if enabled.
-
-## Saving your configuration
-
-Use Save As to make distinct profiles for different setups, e.g. `violet` or `minimal`. Profile names are 1–16 characters, start with a letter or digit and use lowercase letters, digits, underscore and hyphen. Save Matrix updates the active profile; Auto Save keeps it updated automatically. Load Matrix restores the selected profile. The built-in default cannot be renamed or deleted. Factory reset restores default and disables Auto Save; other profiles remain. Logs are global, separate from profiles. Individual nick colour overrides are included in saved profiles.
-
-## Verification and scope
-
-This reference is version-specific. It was prepared from the supplied MATRIX 5.3.2 FINAL source (including its embedded Perl body). The source was read without editing it. The menus were compared with the menu constructors, click handlers, colour picker, command handlers and preference definitions. Dynamic lists and permission-dependent rows are described as such. No live IRC connections or terminal interactions were executed during this documentation review; terminal-specific visuals and server-dependent outcomes may vary.
-
-Source SHA-256: `d6e21e43bf9d0a281f5295a0b98d505223e677068eef60372812d85e8dd924ef`.

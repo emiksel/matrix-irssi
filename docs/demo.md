@@ -1,64 +1,27 @@
-# MATRIX in action
+# Explore MATRIX 5.4.0
 
-[Watch in the project player](https://matrix.ipv4.pl/#video) · [Download the original MP4](https://github.com/emiksel/matrix-irssi/releases/download/v5.3.0/MATRIX-5.3.0-FINAL-Official-Demo.mp4) · [Try it in your browser](https://matrix.ipv4.pl/#demo)
+[Documentation](README.md) · [Setup](setup.md) · [Menu map](menu-map.md)
 
-**9:44 · 2560 × 1440 · 60 fps · H.264 · Silent with on-screen captions**
+The two browser modes run on the [project site](https://matrixirc.org/#demo). To try this repository snapshot locally, open `website/index.html`.
 
-Follow mxl across IRCnet and IRCnet2 in Irssi. The demo uses local test traffic, including the conversations about SASL registration. The installation sequence is simulated. The channel scenes use the release script in Irssi and GNU Screen against local IRC simulators. Individual examples use separate sessions. The captions are in English. See the [installation instructions](setup.md) for your own session.
+## Guided tour
 
-## Chapters
+The 2 minute 20 second tour loops through eleven scenes. Pause, choose a chapter, use the timeline or enter full screen. The demonstration uses fictional events. No video player or IRC connection is required.
 
-Use the buttons below the video on the [project site](https://matrix.ipv4.pl/#video) or open the MP4 in a chapter-aware player.
+## Interactive demo
 
-| Start | Scene |
-| --- | --- |
-| [00:00](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=0.000) | MATRIX 5.3.0 FINAL |
-| [00:06](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=6.000) | Set up MATRIX |
-| [00:34](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=34.500) | Two networks, one session |
-| [00:57](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=57.700) | A conversation on #ircnet |
-| [01:38](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=98.283) | Mentions and private messages |
-| [02:27](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=147.483) | Arrange the sidebar |
-| [03:01](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=181.467) | Nick actions and WHOIS |
-| [03:21](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=201.350) | Styles and chat colours |
-| [05:09](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=309.017) | Nicklist activity |
-| [06:01](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=361.417) | Channel Management |
-| [06:44](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=404.400) | Modes and access lists |
-| [07:34](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=454.800) | Messages and protection |
-| [08:08](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=488.933) | Save your setup |
-| [08:34](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=514.383) | Rain, Stars and Typing FX |
-| [09:19](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=559.783) | Privacy Mode |
-| [09:37](https://matrix.ipv4.pl/MATRIX-5.3.0-FINAL-Official-Demo.mp4#t=577.133) | MATRIX for Irssi |
+[Open the sandbox](https://matrixirc.org/#interactive). The simulation covers selected controls. It keeps temporary state in this tab. Reloading the page clears that state.
 
-## Try the controls
+1. Choose a channel. On a small screen, use the Menu button to reveal the sidebar.
+2. Select `[i]`, try Park and change up to three channel modes. Review the pending changes and select Confirm.
+3. Scroll to People, choose a nickname and open a private conversation. Send a test line. Enter `/inbox` to read other alerts.
+4. Choose Menu → Notes. Save a note or use Preview a reminder to skip the wait. Click REMINDER and OK.
+5. Turn Privacy on, then use Privacy ON to uncover the conversation. Use Restart to reset the demo.
 
-The [interactive terminal](https://matrix.ipv4.pl/#demo) uses a local model of the interface. Pick a style and then adjust a chat event. Select **[i]** to try reviewing a mode or topic. Open the **Activity** shortcut to bring recent speakers to the top of the nicklist. Reset restores the demo session.
+## Real Irssi panels
 
-## Screenshots
+These images render terminal cells captured from Irssi in an isolated test session. The messages and identities are synthetic. Font metrics, colours and the visible area depend on your terminal.
 
-### Channel Management
+![Channel controls, modes, settings, access lists and channel overview in Irssi](media/5.4.0-channel.png)
 
-![Channel Management](media/channel.jpg)
-
-### Indexed colours
-
-![Indexed colours](media/colours.jpg)
-
-### Recent speakers and the full nicklist
-
-![Recent speakers and the full nicklist](media/activity.jpg)
-
-### Two networks in GNU Screen
-
-![Two networks in GNU Screen](media/networks.jpg)
-
-### Mentions and private messages
-
-![Mentions and private messages](media/inbox.jpg)
-
-### WHOIS in the active window
-
-![WHOIS in the active window](media/whois.jpg)
-
-### Privacy Mode
-
-![Privacy Mode](media/privacy.jpg)
+![Sidebar, event colours, Notes and an open reminder in Irssi](media/5.4.0-panels.png)

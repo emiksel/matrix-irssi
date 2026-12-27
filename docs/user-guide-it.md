@@ -1,29 +1,336 @@
-# MATRIX 5.3.2 FINAL — Guida utente
-
-[Mappa rapida dei menu](menu-map-it.md) · [Progetto su GitHub](https://github.com/emiksel/matrix-irssi)
+# MATRIX 5.4.0 FINAL · Guida utente
 
 [EN](user-guide.md) · [PL](user-guide-pl.md) · **IT** · [DE](user-guide-de.md)
 
-MATRIX è un'interfaccia per Irssi. Aggiunge a sinistra una barra per reti e conversazioni, a destra una nicklist opzionale, colori, controlli del mouse, gestione dei canali e altro. Questa guida spiega ogni opzione e dove trovarla. Le etichette dei menu, i valori e i comandi rimangono in inglese come in MATRIX.
+[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
 
-## Per iniziare
 
-1. Carica MATRIX in Irssi. Se usi GNU Screen, puoi attivare la nicklist a destra con `/nicklist screen`.
-2. Fai clic su **Menu** in alto nella barra laterale sinistra (oppure digita `/matrix menu`).
-3. Fai clic sull'opzione desiderata. Usa **Back** o il clic destro per tornare. Usa **Prev / Next** o la rotellina per vedere altre pagine.
-4. Scegli uno Style principale prima di regolare i singoli colori. Salva quindi il risultato con **Save Matrix** o **Save As**.
 
-I pannelli stretti possono abbreviare le etichette: Nick sort = Nick order; Nick hues = Nick colours; Blink = Blink numbers; Switch = Transitions; Active for = Activity timeout; Twinkle = Twinkle speed; Star count = Star density; Keep = Retention.
+Indice
 
-Le impostazioni mostrate sono quelle di fabbrica e non necessariamente quelle della tua configurazione. Alcune funzioni sono disponibili solo in GNU Screen o se supportate dal server. Per le normali impostazioni del menu non devi digitare comandi IRC.
+1. [Introduzione](#ch-01)
+2. [Requisiti](#ch-02)
+3. [Installazione](#ch-03)
+4. [Aggiornamento](#ch-04)
+5. [Prima sessione](#ch-05)
+6. [Interfaccia](#ch-06)
+7. [Mouse](#ch-07)
+8. [Scorciatoie](#ch-08)
+9. [Reti e canali](#ch-09)
+10. [Pannello del canale [i]](#ch-10)
+11. [Modalità e impostazioni](#ch-11)
+12. [Liste di accesso](#ch-12)
+13. [People e Statistics](#ch-13)
+14. [Lista utenti](#ch-14)
+15. [Messaggi privati](#ch-15)
+16. [Inbox e notifiche](#ch-16)
+17. [Hide, Park, Mute](#ch-17)
+18. [Impostazioni dei colori](#ch-18)
+19. [Eventi della chat](#ch-19)
+20. [Visibilità degli eventi](#ch-20)
+21. [Stili ed effetti](#ch-21)
+22. [Note e promemoria](#ch-22)
+23. [Privacy](#ch-23)
+24. [Automazione](#ch-24)
+25. [Protezione messaggi](#ch-25)
+26. [Registrazione](#ch-26)
+27. [Profili e impostazioni](#ch-27)
+28. [GNU Screen](#ch-28)
+29. [Comandi](#ch-29)
+30. [Risoluzione dei problemi](#ch-30)
+31. [Domande frequenti](#ch-31)
+32. [Novità](#ch-32)
 
-**Importante.** La maggior parte delle impostazioni si applica subito. I selettori dei colori restano aperti per l'anteprima. Back serve solo a navigare. Le azioni distruttive e le modifiche dei canali hanno conferme proprie. Usa un profilo con nome per conservare una configurazione funzionante.
+[Indice delle opzioni](#menu-home)
 
-## Riferimento del menu principale
+<a name="ch-01"></a>
 
-Vai a [Menu principale](#menu-home), [Channel Management](#menu-channel-manage), [Menu contestuale del nick](#menu-nick-menu), [Inbox](#menu-inbox-panel), [Privacy](#menu-privacy-panel) o [Editor del testo Away](#menu-away-edit).
+## 1. Introduzione
 
-La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non è necessario fare clic sulle intestazioni. Ogni sottomenu rimanda al suo riferimento. Le impostazioni condivise sono descritte sia nei punti di accesso, sia nel sottomenu comune.
+MATRIX raggruppa le reti di Irssi a sinistra. La chat occupa il centro e l’elenco facoltativo degli utenti appare a destra. Per rispondere a una menzione apri Inbox, seleziona la riga e verifica il destinatario accanto al cursore.
+
+<a name="ch-02"></a>
+
+## 2. Requisiti
+
+Usa Irssi con Perl e un terminale UTF-8 che trasmetta gli eventi del mouse. GNU Screen permette di integrare la lista a destra. Il pannello sinistro funziona anche senza Screen. Prove su Debian 13, Irssi 1.4.5 e Perl 5.40.
+
+<a name="ch-03"></a>
+
+## 3. Installazione
+
+Esegui i comandi della shell in una cartella vuota. Verifica la somma prima di installare. Carica lo script in Irssi e controlla la diagnostica. Attiva l’avvio automatico dopo una prova manuale riuscita.
+
+```sh
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.4.0/matrix-5.4.0.pl
+printf '%s\n' '754ed257ad88fad132e0b17b1f685100147adcbbea5d2c850c9e8f292a5167f1  matrix-5.4.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
+```
+
+**Irssi**
+
+```text
+/script load matrix-5.4.0.pl
+/matrix doctor
+/matrixhelp
+```
+
+**Autorun**
+
+```sh
+mkdir -p "$HOME/.irssi/scripts/autorun"
+ln -s ../matrix-5.4.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.0.pl"
+```
+
+<a name="ch-04"></a>
+
+## 4. Aggiornamento
+
+Crea una copia privata della configurazione, degli script e di `~/.irssi/matrix/`. Identifica la versione con `/script list`, scaricala con `/script unload NOME` e togli il vecchio collegamento da autorun. Lascia attiva una sola copia. Ripeti l’installazione, carica il profilo e verifica freccia e avvisi. Se ripristini la vecchia versione evita di sovrascrivere il profilo nuovo.
+
+<a name="ch-05"></a>
+
+## 5. Prima sessione
+
+Connettiti come al solito, entra in un canale di prova e apri Menu o digita `/matrix menu`. Scegli Appearance → Style, salva con Save As e chiudi con [x] o `/matrix menu off`.
+
+<a name="ch-06"></a>
+
+## 6. Interfaccia
+
+La freccia indica la finestra attiva. [i] riguarda il canale, Menu le preferenze generali. In basso nella barra trovi REMINDER a sinistra e Privacy a destra. Usa Prev e Next negli spazi ridotti. Allarga il terminale se il pannello scompare.
+
+<a name="ch-07"></a>
+
+## 7. Mouse
+
+Il clic sinistro seleziona il canale. Il doppio e il triplo clic sul canale non hanno azioni aggiuntive. Il destro può chiudere canali o chat private. Controlla Sidebar → Confirm close. Il vecchio profilo Manage mostra un suggerimento. Trascina canali della stessa rete e dello stesso gruppo. Per selezionare testo tieni premuto Shift o usa `/matrixmouse off`.
+
+<a name="ch-08"></a>
+
+## 8. Scorciatoie
+
+Alt+↑ e Alt+↓ cambiano canale, Alt+← e Alt+→ scorrono le chat private. Se il terminale intercetta i tasti, usa i quattro comandi matrixnav. Ctrl+G annulla la modifica in Notes e ripristina la bozza della chat.
+
+<a name="ch-09"></a>
+
+## 9. Reti e canali
+
+Usa [−] per comprimere una rete. [+] segnala menzioni e messaggi privati in attesa. Espandere la rete conserva lo stato di lettura. Distingui i nomi uguali con `/matrixfind IRCnet/#linux`.
+
+<a name="ch-10"></a>
+
+## 10. Pannello del canale [i]
+
+Seleziona un canale a cui partecipi e poi [i] in alto a sinistra. Trovi interruttori locali, modalità, impostazioni, liste, riepilogo e filtri. Scorri per le sezioni inferiori. Controlla rete e canale prima di confermare.
+
+Inizia su un canale di prova. Controlla rete e canale nell’intestazione. Scorri fino a Channel Overview ed Event Visibility. Usa Back per tornare e fai clic sul nome di un altro canale per cambiare conversazione. Su un’altra rete lo stesso nome può indicare una stanza diversa.
+
+[Mappa dei menu](menu-map-it.md)
+
+<a name="ch-11"></a>
+
+## 11. Modalità e impostazioni
+
+Leggi Current, seleziona da una a tre modifiche e controlla Pending. Il server può imporre un limite inferiore. Passare fra +p e +s può usare due posti. Clicca di nuovo per deselezionare o usa Reset. Confirm invia subito MODE con le modifiche indicate da Pending. Edit topic, Channel key e User limit hanno riepiloghi separati. Le opzioni grigie indicano limiti o permessi insufficienti.
+
+Prova senza inviare comandi. Partendo da `+nt`, scegli `+i` e poi `+m`. Verifica le due modifiche in Pending. Seleziona di nuovo `+m` per lasciare soltanto `+i`, quindi premi Reset. Per una modifica reale premi Confirm e verifica in Current i modi comunicati dal server.
+
+<a name="ch-12"></a>
+
+## 12. Liste di accesso
+
+Bans +b mostra i ban, Exceptions +e le eccezioni ai ban, Invites +I le eccezioni all’invito. Apri una voce per verificare la maschera prima di rimuoverla. Controllala anche prima di aggiungerla. Se la risposta non termina, attendi 12 secondi e usa Refresh. Le liste non supportate mostrano n/a.
+
+<a name="ch-13"></a>
+
+## 13. People e Statistics
+
+Apri Channel Overview → Information per argomento e conteggi. People distingue operatori del canale, utenti con voice e operatori IRC confermati dal server. I ruoli possono sovrapporsi. I dati IRC@ dipendono dalle regole WHO della rete. Statistics mostra l’attività osservata.
+
+<a name="ch-14"></a>
+
+## 14. Lista utenti
+
+Nicklist → Nick order → Activity mostra gli utenti attivi di recente. Regola Activity limit e Activity timeout. Ripeti `/findnick ali` per scorrere i risultati. Doppio clic su un autore o nick in Screen per il privato, clic destro per le azioni.
+
+<a name="ch-15"></a>
+
+## 15. Messaggi privati
+
+Apri un privato dalla riga. Close read PMs conserva le conversazioni non lette. Close all PMs include anche quelle non lette in tutte le reti. Verifica la scelta prima di confermare.
+
+<a name="ch-16"></a>
+
+## 16. Inbox e notifiche
+
+Apri Menu → Messages → Inbox o `/inbox`. Seleziona un’anteprima per aprire la chat. `/matrix next` passa al prossimo avviso. `/matrix unread` comprende i canali con messaggi non letti.
+
+<a name="ch-17"></a>
+
+## 17. Hide, Park, Mute
+
+In [i] Hide nasconde nome e argomento, Park fissa il canale e Mute silenzia gli avvisi. I messaggi arrivano comunque. Ripristina la finestra 24 con `/unhide 24`. `/mute 24 30m` la silenzia per mezz’ora.
+
+<a name="ch-18"></a>
+
+## 18. Impostazioni dei colori
+
+Scegli prima Style, poi personalizza. Colour settings → Sidebar → Active arrow modifica solo la freccia. Active channel usa un colore separato. Default annulla una scelta manuale. Salva il risultato con Save As.
+
+<a name="ch-19"></a>
+
+## 19. Eventi della chat
+
+In Colour settings → Events, Join, Part e Quit definiscono i colori principali. In Event details regola Nickname, Ident@Host, Brackets e Reason. Scegli per esempio Ice per Ident@Host e Amber per PART Ident@Host. JOIN e QUIT mantengono Ice salvo eccezioni. Default sull’evento ripristina la scelta comune.
+
+<a name="ch-20"></a>
+
+## 20. Visibilità degli eventi
+
+Menu → Messages → Event Visibility gestisce JOIN, PART, QUIT e Netsplit su tutte le reti. Cambiare un interruttore globale sostituisce le eccezioni per quell’evento. [i] → Event Visibility riguarda solo il canale attuale. Show all events abilita qui tutti e quattro. Reset to global nel Menu chiede conferma e rimuove tutte le eccezioni, mantenendo le scelte globali.
+
+Per nascondere JOIN ovunque tranne in una stanza, disattiva Show JOIN a livello globale. Apri `[i]` sul canale scelto e attiva Show JOIN. Reset to global nel Menu cancellerà questa eccezione insieme a tutte le altre eccezioni locali. JOIN resterà disattivato a livello globale.
+
+<a name="ch-21"></a>
+
+## 21. Stili ed effetti
+
+Scegli fra Classic, Neon, Ice, Amber, Pink, Violet, White, Dark e Minimal. Riselezionare uno stile azzera i colori personalizzati della tavolozza. Effects → Channel FX offre Rain, Stars e Off. Minimal sospende le animazioni. `/matrix motion off` ferma il movimento e mantiene l’interfaccia.
+
+<a name="ch-22"></a>
+
+## 22. Note e promemoria
+
+Apri Menu → Messages → Notes → + Add note. Scrivi in basso dopo Note >. Lascia Reminder OFF per il solo testo o attivalo, controlla Zone e imposta Date (GG/MM/AAAA) e Time (OO:MM). Scegli Save note. Clicca la riga salvata per vedere Edit e Delete. Delete note conferma la rimozione. Alert colour cambia il colore in basso a sinistra. Clicca REMINDER e OK per conservare la nota e fermare l’avviso. Le note sono locali e condivise dalle reti nella stessa cartella Irssi. Un avviso scaduto durante l’assenza appare al prossimo avvio.
+
+Inserisci una riga di testo semplice, fino a 510 byte UTF-8. Ctrl+G annulla la modifica. Cancella un campo data o ora errato con Ctrl+U. Scegli un orario futuro. Se con il cambio dell’ora un orario si ripete o non esiste, scegli un’altra ora oppure usa UTC.
+
+Zone alterna Europe/London, Local e UTC. Local segue l’orologio del sistema che esegue Irssi. Il cambio di fuso modifica l’ora visualizzata mantenendo la scadenza. Prova con “Riavvio del server di prova” fra due minuti. Attendi REMINDER, seleziona OK e verifica che la nota resti in Notes.
+
+`Menu → Messages → Notes → + Add note → Note > → Reminder ON → Date → Time → Save note`
+
+<a name="ch-23"></a>
+
+## 23. Privacy
+
+Clicca Privacy OFF per coprire lo schermo e Privacy ON per tornare. L’invio è bloccato. Testo digitato, orologio e totali di rete possono restare visibili. I log attivi continuano. Gli avvisi attendono lo sblocco. Blocca anche la sessione quando lasci il dispositivo.
+
+<a name="ch-24"></a>
+
+## 24. Automazione
+
+Menu → Automation → Privacy offre 5, 10, 15, 30 o 60 minuti. Privacy Timer vale una volta e va riattivato. Auto Privacy rileva l’inattività locale di mouse e tastiera, resta dopo il riavvio e riparte allo sblocco. Il traffico IRC non azzera il timer. Away gestisce gli avvisi di assenza e Auto cycle il rientro. Controlla la rete prima di attivare i messaggi automatici.
+
+Per una sola pausa usa `/matrix privacy timer 10`. Annulla il conto alla rovescia con `/matrix privacy timer off`. Per l’attivazione ricorrente usa `/matrix privacy auto 15`. Disattivala con `/matrix privacy auto off`. Prova le due opzioni separatamente per riconoscere quella attiva.
+
+<a name="ch-25"></a>
+
+## 25. Protezione messaggi
+
+Prima di modificare la protezione controlla Messages → Msg Guard → Status. Unlock rimuove i blocchi temporanei. CTCP offre Off, Limit, Strict e Block. Purge PMs chiude anche le chat private non lette su tutte le reti.
+
+<a name="ch-26"></a>
+
+## 26. Registrazione
+
+Menu → System → Logs → Log details mostra la destinazione. La registrazione è disattivata all’inizio. Verifica separatamente privati e canali nascosti prima di attivarla. Scegli Rotation e Retention con attenzione. Ridurre la durata può cancellare i vecchi log.
+
+<a name="ch-27"></a>
+
+## 27. Profili e impostazioni
+
+Save As crea un profilo, Save Matrix aggiorna quello attivo. Controlla Load Matrix prima di sostituirlo. Auto Save riguarda il profilo attivo. Notes e Auto Privacy usano file indipendenti in matrix/notes.json e matrix/privacy.json. Il timer singolo si annulla al riavvio.
+
+<a name="ch-28"></a>
+
+## 28. GNU Screen
+
+Avvia Irssi in GNU Screen ed esegui `/nicklist screen`. Dopo un ridimensionamento prova `/nicklist screensize`. Le opzioni Screen dipendono dall’ambiente. Con un lettore FIFO separato usa `/nicklist fifo`. Disattiva la lista con `/nicklist off`.
+
+<a name="ch-29"></a>
+
+## 29. Comandi
+
+Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`, `/matrix help` e Menu → System → Help stampano sei link. Controlla Status se non li vedi nella finestra attiva.
+
+| Comando | Azione |
+| --- | --- |
+| `/matrixhelp` · `/matrix help` | Solo link del progetto |
+| `/matrix` · `/matrix doctor` | Stato e diagnostica |
+| `/matrix menu` · `/matrix menu off` | Apri o chiudi Menu |
+| `/matrixfind IRCnet/#linux` · `/matrixfind 24` · `/matrixfind ali` | Cerca per rete, numero o testo |
+| `/matrixnetnext` · `/matrixnavup` · `/matrixnavdown` | Rete successiva e navigazione canali |
+| `/matrixnavleft` · `/matrixnavright` | Scorri i privati |
+| `/collapse IRCnet` · `/expand IRCnet` | Comprimi o espandi la rete |
+| `/matrix controls full` · `/matrix controls off` | Mostra o nascondi P/M/H |
+| `/pin 24` · `/unpin 24` | Fissa o libera un canale |
+| `/mute 24 30m` · `/mute #linux` · `/unmute 24` | Silenzia avvisi. Unità s, m, h e d |
+| `/hide 24 26` · `/unhide 24` · `/unhide all` | Nascondi o ripristina nomi e argomenti |
+| `/matrixundo` | Annulla l’ultimo scambio |
+| `/netbars refresh` · `/netbars rebuild` | Aggiorna o ricrea la barra |
+| `/clientsmap` · `/clientsmap all` | Richiedi statistiche di rete |
+| `/clientsreset` · `/clientsreset all` | Azzera i contatori qui o ovunque |
+| `/inbox` · `/inbox more` · `/inbox prev` · `/inbox off` | Inbox e pagine |
+| `/inbox 24` · `/matrix next` · `/matrix unread` | Apri voce, prossimo avviso o non letti |
+| `/pmunread` · `/pmclear alice` · `/pmclear all` | Elenca o azzera avvisi senza chiudere chat |
+| `/pmtest alice` | Genera una notifica di prova |
+| `/prvguard status` · `/prvguard on` · `/prvguard off` · `/prvguard unlock` | Protezione privati e blocchi temporanei |
+| `/prvguard ctcp limit` · `/prvguard ctcp strict` · `/prvguard ctcp block` · `/prvguard ctcp off` | Scegli politica CTCP |
+| `/prvguard purge` | Chiude tutti i privati, anche non letti |
+| `/nickmenu alice` · `/matrix whois active` · `/matrix whois status` | Menu del nick e destinazione WHOIS |
+| `/nicklist` · `/nicklist help` · `/nicklist screen` · `/nicklist fifo` · `/nicklist off` | Comandi, modalità e aiuto lista utenti |
+| `/nicklist sort rank` · `/nicklist sort activity` · `/findnick ali` · `/findnick` | Ordina, trova il prossimo, azzera |
+| `/nicklist scroll 10` · `/nicklist screensize` · `/nicklist update` | Scorri, ricalcola, aggiorna |
+| `/nickalign left` · `/nickalign right` · `/matrix nickcolors mixed` · `/matrix nickcolors style` | Allineamento nick e tavolozza |
+| `/matrixmouse status` · `/matrixmouse on` · `/matrixmouse off` · `/matrixmouse precise` · `/matrixmouse offset 0` | Mouse e calibrazione |
+| `/matrixmousexterm` · `/matrixmousesgr` | Gestori interni del mouse. Non associare a mano |
+| `/matrixformats` | Riapplica orologio, prompt e formati |
+| `/matrix style dark` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Stile e tavolozza terminale |
+| `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Transizioni e durata in ms (180–900) |
+| `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Effetti e digitazione in Screen |
+| `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Animazioni e lampo di digitazione in ms (20–120) |
+| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect off` · `/matrix effect on` | Sfondo del canale |
+| `/rain status` · `/rain on` · `/rain off` · `/rain speed slow` · `/rain light` · `/rain colour ice` | Opzioni Rain |
+| `/matrix stars status` · `/matrix stars speed slow` · `/matrix stars brightness bright` · `/matrix stars frequency rare` · `/matrix stars density light` · `/matrix stars colour pink` | Opzioni Stars |
+| `/gaway Back in 10 minutes` · `/gaway off` | Attiva o disattiva Away su tutte le reti |
+| `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Soglia di inattività, motivo e avviso |
+| `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Copri, sblocca o scegli effetto |
+| `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | Timer singolo e inattività in minuti |
+| `/matrix logs status` · `/matrix logs on` | Verifica o attiva. Disattiva da Menu → System → Logs → Logging |
+| `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Elenca, salva e carica profili |
+| `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rinomina e imposta Auto Save |
+| `/matrix profile import` · `/matrix profile reset` | Anteprima importazione o ripristino profilo predefinito. Salva prima una copia |
+
+<a name="ch-30"></a>
+
+## 30. Risoluzione dei problemi
+
+Pannello assente? Allarga il terminale ed esegui `/matrix doctor` e `/netbars refresh`. Escludi script doppi prima di `/netbars rebuild`. Per clic imprecisi verifica `/matrixmouse status`. Indica versioni, dimensioni e passaggi. Elimina messaggi, indirizzi e chiavi.
+
+Se una conversazione sostituisce la barra laterale, annota rete, canale, numeri delle finestre e dimensioni del terminale prima e dopo. Registra eventuali WHOIS, PART, disconnessioni o ridimensionamenti. Oscura i dati privati nelle immagini. Controlla le finestre prima di chiuderle.
+
+<a name="ch-31"></a>
+
+## 31. Domande frequenti
+
+**Hide ferma la chat?** I messaggi continuano ad arrivare.
+
+**La nota richiede una data?** Lascia Reminder OFF.
+
+**Perché i modi sono grigi?** Verifica permessi, supporto del server e conteggio.
+
+**Come copiare?** Seleziona con Shift o disattiva temporaneamente il mouse.
+
+<a name="ch-32"></a>
+
+## 32. Novità
+
+5.4.0 introduce colore della freccia, controlli in [i], operatori IRC, filtri e colori degli eventi, Notes globali con promemoria e Privacy automatica. Corregge il ripristino del pannello dopo l’uscita e le liste con avvisi scaduti. Mantiene comandi e campi dei profili.
+
+[CHANGELOG](../CHANGELOG.md) · [5.4.0 FINAL](../docs/release-5.4.0.md)
+
+## Indice delle opzioni
 
 <a name="menu-home"></a>
 
@@ -47,6 +354,8 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Inbox | Azione | Apri l'elenco dei messaggi privati non letti e delle menzioni. |
+| [Notes](#ch-22) | Guida utente | Apri Menu → Messages → Notes → + Add note |
+| [Event Visibility](#ch-20) | Guida utente | Menu → Messages → Event Visibility gestisce JOIN, PART, QUIT e Netsplit su tutte le reti |
 | [Close read PMs](#menu-close-read) | Apre il sottomenu | Chiudi le conversazioni private già lette su tutte le reti. |
 | [Close all PMs](#menu-close-all) | Apre il sottomenu | Chiudi tutte le conversazioni private, comprese quelle non lette. |
 | [Msg Guard](#menu-guard) | Apre il sottomenu | Controlla la protezione contro il flood di messaggi privati e CTCP. |
@@ -55,6 +364,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
+| [Privacy](#ch-24) | Guida utente | Menu → Automation → Privacy offre 5, 10, 15, 30 o 60 minuti |
 | [Away](#menu-away-options) | Apre il sottomenu | Imposta automaticamente lo stato Away e gestisci le risposte automatiche. |
 | [Auto cycle](#menu-cycle-options) | Apre il sottomenu | Rientra o esegui automaticamente il ciclo dei canali in determinate situazioni. |
 
@@ -64,16 +374,16 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | --- | --- | --- |
 | [Logs](#menu-logs) | Apre il sottomenu | Registra le chat e gestisci lo spazio dei log. |
 | [GNU Screen](#menu-screen-settings) | Apre il sottomenu | Configura le funzioni specifiche di Screen (visibili solo in GNU Screen). |
-| Help | Azione | Mostra i comandi e i suggerimenti MATRIX in Irssi. |
+| Help | Azione | Sei link del progetto |
 
 #### PROFILES
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Save Matrix | Azione | Salva le impostazioni correnti nel profilo attivo. Il primo salvataggio crea default; impostazioni non associate possono richiedere Save As. |
+| Save Matrix | Azione | Salva le impostazioni correnti nel profilo attivo. Il primo salvataggio crea default. impostazioni non associate possono richiedere Save As. |
 | [Save As](#menu-profile-new) | Apre il sottomenu | Crea un profilo con nome dalle impostazioni correnti. |
 | [Load Matrix](#menu-profile-load) | Apre il sottomenu | Seleziona un profilo salvato da ripristinare. |
-| Auto Save | On / Off; **Off** | Salva automaticamente le modifiche nel profilo attivo. Attivandolo su una configurazione nuova viene creato default. |
+| Auto Save | On / Off · **Off** | Salva automaticamente le modifiche nel profilo attivo. Attivandolo su una configurazione nuova viene creato default. |
 | [Manage profiles](#menu-profiles) | Apre il sottomenu | Rinomina, elimina, importa vecchi colori o reimposta il profilo default. |
 
 <a name="menu-appearance"></a>
@@ -84,27 +394,27 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal; **Classic** | Scegli lo stile visivo principale. Selezionare o riselezionare uno stile ripristina i colori manuali dei ruoli e sospende le personalizzazioni individuali dei nick. Minimal sospende le animazioni. |
-| Colours | Auto / 16 / 256; **Auto** | Auto rileva il supporto colori del terminale tramite TERM. Usa 16 per terminali di base o 256 per un terminale compatibile e Screen. |
+| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal · **Classic** | Scegli lo stile visivo principale. Selezionare o riselezionare uno stile ripristina i colori manuali dei ruoli e sospende le personalizzazioni individuali dei nick. Minimal sospende le animazioni. |
+| Colours | Auto / 16 / 256 · **Auto** | Auto rileva il supporto colori del terminale tramite TERM. Usa 16 per terminali di base o 256 per un terminale compatibile e Screen. |
 
 #### CLOCK
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Format | HH:MM:SS / HH:MM; **HH:MM:SS** | Mostra l'orologio con o senza secondi. |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Imposta il colore dell'orologio e degli orari della chat. Style segue il tema scelto. |
+| Format | HH:MM:SS / HH:MM · **HH:MM:SS** | Mostra l'orologio con o senza secondi. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Imposta il colore dell'orologio e degli orari della chat. Style segue il tema scelto. |
 
 #### INFO BAR
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Follow clock** | Imposta il colore generale della barra informazioni. Follow clock usa il colore dell'orologio. |
+| Colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow clock** | Imposta il colore generale della barra informazioni. Follow clock usa il colore dell'orologio. |
 
 #### CURSOR
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Shape | Block / Underscore; **Underscore** | Scegli un blocco pieno o un trattino basso come cursore di input. L'aspetto effettivo dipende dal terminale. |
+| Shape | Block / Underscore · **Underscore** | Scegli un blocco pieno o un trattino basso come cursore di input. L'aspetto effettivo dipende dal terminale. |
 
 <a name="menu-colour-settings"></a>
 
@@ -116,8 +426,8 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal; **Classic** | Scegli lo stile visivo principale. Selezionare o riselezionare uno stile ripristina i colori manuali dei ruoli e sospende le personalizzazioni individuali dei nick. Minimal sospende le animazioni. |
-| Colour mode | Auto / 16 / 256; **Auto** | Auto rileva il supporto colori del terminale tramite TERM. Usa 16 per terminali di base o 256 per un terminale compatibile e Screen. |
+| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal · **Classic** | Scegli lo stile visivo principale. Selezionare o riselezionare uno stile ripristina i colori manuali dei ruoli e sospende le personalizzazioni individuali dei nick. Minimal sospende le animazioni. |
+| Colour mode | Auto / 16 / 256 · **Auto** | Auto rileva il supporto colori del terminale tramite TERM. Usa 16 per terminali di base o 256 per un terminale compatibile e Screen. |
 
 #### CHAT
 
@@ -125,8 +435,8 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | --- | --- | --- |
 | [Messages](#menu-chat-colours) | Apre il sottomenu | Scegli i colori per i diversi tipi di testo in chat. |
 | [Events](#menu-chat-events) | Apre il sottomenu | Scegli i colori per gli eventi della chat. |
-| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours; **Off** | Scegli la palette dei nick in chat. Mixed assegna colori diversi; Style segue il tema; un colore con nome o numero uniforma i nick; Off rimuove la palette generale. I colori individuali espliciti possono essere impostati anche con Off. Selezionare Off cancella le eccezioni individuali attive. L'evidenziazione nativa delle menzioni resta attiva. |
-| Clock | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Imposta il colore dell'orologio e degli orari della chat. Style segue il tema scelto. |
+| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **Off** | Scegli la palette dei nick in chat. Mixed assegna colori diversi. Style segue il tema. un colore con nome o numero uniforma i nick. Off rimuove la palette generale. I colori individuali espliciti possono essere impostati anche con Off. Selezionare Off cancella le eccezioni individuali attive. L'evidenziazione nativa delle menzioni resta attiva. |
+| Clock | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Imposta il colore dell'orologio e degli orari della chat. Style segue il tema scelto. |
 
 #### PANELS
 
@@ -141,10 +451,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Rain | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Scegli il colore della pioggia animata. Condiviso tra Channel FX e Privacy FX. |
-| Stars | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Scegli il colore delle stelle animate. Condiviso tra Channel FX e Privacy FX. |
-| Windows | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colore dell'animazione di transizione tra finestre. |
-| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colore del lampeggio durante la digitazione. |
+| Rain | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Scegli il colore della pioggia animata. Condiviso tra Channel FX e Privacy FX. |
+| Stars | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Scegli il colore delle stelle animate. Condiviso tra Channel FX e Privacy FX. |
+| Windows | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore dell'animazione di transizione tra finestre. |
+| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore del lampeggio durante la digitazione. |
 
 <a name="menu-chat-colours"></a>
 
@@ -154,12 +464,12 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Il tuo nick in chat. |
-| My messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Testo dei tuoi messaggi nei canali. |
-| Messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Testo dei normali messaggi in arrivo nei canali. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Testo dei messaggi evidenziati nei canali. |
-| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Testo dei messaggi nelle conversazioni private. |
-| Actions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Righe di azione come /me waves. |
+| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Il tuo nick in chat. |
+| My messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei tuoi messaggi nei canali. |
+| Messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei normali messaggi in arrivo nei canali. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei messaggi evidenziati nei canali. |
+| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei messaggi nelle conversazioni private. |
+| Actions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Righe di azione come /me waves. |
 
 <a name="menu-chat-events"></a>
 
@@ -169,14 +479,20 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Join | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Quando qualcuno entra in un canale. |
-| Part | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Quando qualcuno esce da un canale. |
-| Quit | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Quando qualcuno si disconnette da IRC. |
-| Nick changes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Quando qualcuno cambia nick. |
-| Topic | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Informazioni e modifiche del topic. |
-| Modes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Modifiche delle modalità del canale. |
-| Kick / Ban | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Testo degli eventi kick e ban. |
-| New messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Separatore visivo che indica i messaggi non letti. |
+| Join | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno entra in un canale. |
+| Part | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno esce da un canale. |
+| Quit | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno si disconnette da IRC. |
+| Nick changes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno cambia nick. |
+| Topic | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Informazioni e modifiche del topic. |
+| Modes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Modifiche delle modalità del canale. |
+| Kick / Ban | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo degli eventi kick e ban. |
+| New messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Separatore visivo che indica i messaggi non letti. |
+
+### EVENT DETAILS
+
+In Colour settings → Events, Join, Part e Quit definiscono i colori principali. In Event details regola Nickname, Ident@Host, Brackets e Reason. Scegli per esempio Ice per Ident@Host e Amber per PART Ident@Host. JOIN e QUIT mantengono Ice salvo eccezioni. Default sull’evento ripristina la scelta comune.
+
+`Nickname` · `Ident@Host` · `JOIN Ident@Host` · `PART Ident@Host` · `QUIT Ident@Host` · `Brackets` · `Reason`
 
 <a name="menu-side-colours"></a>
 
@@ -189,34 +505,35 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Intestazioni delle reti. |
-| Status | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Etichette delle finestre Status. |
+| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Intestazioni delle reti. |
+| Status | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Etichette delle finestre Status. |
 
 #### CHANNELS
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Active channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Canale attualmente selezionato. |
-| Channel names | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Nomi degli altri canali. |
-| Channel numbers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Numeri delle finestre accanto ai canali. |
+| Active channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Canale attualmente selezionato. |
+| [Active arrow](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Solo freccia |
+| Channel names | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Nomi degli altri canali. |
+| Channel numbers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Numeri delle finestre accanto ai canali. |
 
 #### ACTIVITY
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Unread | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Indicatori di attività ordinaria non letta. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Indicatori dei messaggi che ti menzionano. |
-| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Indicatori dei messaggi privati. |
-| Blink colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colore usato durante il lampeggio delle notifiche. |
+| Unread | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Indicatori di attività ordinaria non letta. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Indicatori dei messaggi che ti menzionano. |
+| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Indicatori dei messaggi privati. |
+| Blink colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore usato durante il lampeggio delle notifiche. |
 
 #### PANEL
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Controls | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Simboli di controllo della barra laterale. |
-| Dividers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Linee di separazione dei pannelli. |
-| Menu | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Pulsante di apertura del menu. |
-| Privacy | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Pulsante Privacy. |
+| Controls | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Simboli di controllo della barra laterale. |
+| Dividers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Linee di separazione dei pannelli. |
+| Menu | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Pulsante di apertura del menu. |
+| Privacy | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Pulsante Privacy. |
 
 <a name="menu-list-tints"></a>
 
@@ -226,13 +543,13 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Follow chat** | Scegli i colori della nicklist a destra. Follow chat segue i colori dei nick in chat (usa il tema se sono disattivati senza eccezioni); Default usa le tonalità dei ruoli predefinite; Mixed assegna colori ai nick; By rank usa Rank colours; una palette con nome o numero assegna a tutti la tonalità scelta. |
+| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Scegli i colori della nicklist a destra. Follow chat segue i colori dei nick in chat (usa il tema se sono disattivati senza eccezioni). Default usa le tonalità dei ruoli predefinite. Mixed assegna colori ai nick. By rank usa Rank colours. una palette con nome o numero assegna a tutti la tonalità scelta. |
 | [Rank colours](#menu-list-ranks) | Apre il sottomenu | Scegli un colore diverso per ogni ruolo. Selezionando un colore del ruolo, la lista passa a By rank. |
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colore dei nick nel gruppo dei partecipanti recenti. La lista completa mantiene i colori normali; il tuo nick usa My nick se configurato. |
-| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colore del tuo nick nella lista. |
+| Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore dei nick nel gruppo dei partecipanti recenti. La lista completa mantiene i colori normali. il tuo nick usa My nick se configurato. |
+| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del tuo nick nella lista. |
 
 <a name="menu-list-ranks"></a>
 
@@ -243,10 +560,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| @ Operator | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours; **Red** | Colore degli operatori del canale. |
-| Halfop | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours; **Yellow** | Colore degli half-op, dove supportati. |
-| + Voice | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours; **Green** | Colore dei membri con voice. |
-| Normal | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours; **Grey** | Colore dei membri senza questi ruoli. |
+| @ Operator | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Red** | Colore degli operatori del canale. |
+| Halfop | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Yellow** | Colore degli half-op, dove supportati. |
+| + Voice | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Green** | Colore dei membri con voice. |
+| Normal | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Grey** | Colore dei membri senza questi ruoli. |
 
 <a name="menu-info-colours"></a>
 
@@ -256,17 +573,17 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Bar colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Follow clock** | Imposta il colore generale della barra informazioni. Follow clock usa il colore dell'orologio. |
+| Bar colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow clock** | Imposta il colore generale della barra informazioni. Follow clock usa il colore dell'orologio. |
 
 #### DETAILS
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Campo rete nella barra informazioni. |
-| Channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Campo canale nella barra informazioni. |
-| PM | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Campo messaggi privati. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Campo menzioni. |
-| Last | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Campo ultima attività. |
+| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo rete nella barra informazioni. |
+| Channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo canale nella barra informazioni. |
+| PM | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo messaggi privati. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo menzioni. |
+| Last | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo ultima attività. |
 
 <a name="menu-entry-colours"></a>
 
@@ -276,13 +593,13 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Cursor | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Imposta il colore del cursore se il terminale lo supporta. |
-| Prompt | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colore del prompt di input. |
-| Input text | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Default** | Colore del testo digitato. |
+| Cursor | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Imposta il colore del cursore se il terminale lo supporta. |
+| Prompt | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del prompt di input. |
+| Input text | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del testo digitato. |
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colore del lampeggio durante la digitazione. |
+| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore del lampeggio durante la digitazione. |
 
 <a name="menu-sidebar"></a>
 
@@ -293,11 +610,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | [Colours](#menu-side-colours) | Apre il sottomenu | Apri i singoli colori della barra laterale. |
-| Controls | Full / Off; **Off** | Full mostra i controlli P, M e H nelle righe dei canali. Off li nasconde mantenendo i canali accessibili. |
-| Accents | On / Off; **On** | Attiva gli accenti decorativi dei pannelli. |
-| Blink numbers | On / Off; **On** | Permetti ai numeri delle notifiche di lampeggiare per le attività non lette. Disattivando il lampeggio, gli indicatori delle conversazioni restano disponibili. |
-| Right click | Close / Manage; **Close** | Fai clic destro su un canale per chiuderlo o aprire Channel Management. Il clic destro su un PM lo chiude comunque. |
-| Confirm close | On / Off; **On** | Richiedi un secondo clic destro entro 1,5 secondi per chiudere la conversazione selezionata. |
+| Controls | Full / Off · **Off** | Full mostra i controlli P, M e H nelle righe dei canali. Off li nasconde mantenendo i canali accessibili. |
+| Accents | On / Off · **On** | Attiva gli accenti decorativi dei pannelli. |
+| Blink numbers | On / Off · **On** | Permetti ai numeri delle notifiche di lampeggiare per le attività non lette. Disattivando il lampeggio, gli indicatori delle conversazioni restano disponibili. |
+| Confirm close | On / Off · **On** | Richiedi un secondo clic destro entro 1,5 secondi per chiudere la conversazione selezionata. |
 
 <a name="menu-nicknames"></a>
 
@@ -307,9 +623,9 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours; **Off** | Scegli la palette dei nick in chat. Mixed assegna colori diversi; Style segue il tema; un colore con nome o numero uniforma i nick; Off rimuove la palette generale. I colori individuali espliciti possono essere impostati anche con Off. Selezionare Off cancella le eccezioni individuali attive. L'evidenziazione nativa delle menzioni resta attiva. |
-| Nick align | Left / Right; **Right** | Allinea le colonne dei nick in chat a sinistra o a destra. |
-| WHOIS | Status / Active window; **Status** | Invia l'output WHOIS a Status o alla finestra da cui lo hai richiesto. Vale per i menu dei nick e i comandi WHOIS supportati. |
+| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **Off** | Scegli la palette dei nick in chat. Mixed assegna colori diversi. Style segue il tema. un colore con nome o numero uniforma i nick. Off rimuove la palette generale. I colori individuali espliciti possono essere impostati anche con Off. Selezionare Off cancella le eccezioni individuali attive. L'evidenziazione nativa delle menzioni resta attiva. |
+| Nick align | Left / Right · **Right** | Allinea le colonne dei nick in chat a sinistra o a destra. |
+| WHOIS | Status / Active window · **Status** | Invia l'output WHOIS a Status o alla finestra da cui lo hai richiesto. Vale per i menu dei nick e i comandi WHOIS supportati. |
 
 <a name="menu-list-options"></a>
 
@@ -319,19 +635,19 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Follow chat** | Scegli i colori della nicklist a destra. Follow chat segue i colori dei nick in chat (usa il tema se sono disattivati senza eccezioni); Default usa le tonalità dei ruoli predefinite; Mixed assegna colori ai nick; By rank usa Rank colours; una palette con nome o numero assegna a tutti la tonalità scelta. |
+| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Scegli i colori della nicklist a destra. Follow chat segue i colori dei nick in chat (usa il tema se sono disattivati senza eccezioni). Default usa le tonalità dei ruoli predefinite. Mixed assegna colori ai nick. By rank usa Rank colours. una palette con nome o numero assegna a tutti la tonalità scelta. |
 | [Rank colours](#menu-list-ranks) | Apre il sottomenu | Scegli un colore diverso per ogni ruolo. Selezionando un colore del ruolo, la lista passa a By rank. |
-| Nick order | Rank / Activity; **Rank** | Rank ordina per ruolo e poi nick. Activity mostra un gruppo separato di partecipanti recenti sopra la lista completa ordinata per ruolo. |
-| Activity limit | 5 / 10 / 15 / 20; **5** | Numero massimo di partecipanti recenti nel gruppo Activity, ordinati per attività. I pannelli corti ne mostrano meno per mantenere accessibile la lista completa. |
-| Activity timeout | 5 / 10 / 15 / 30 / 60 min; **15 min** | Ogni partecipante recente scade individualmente dopo questo intervallo senza nuovi messaggi. L'utente resta nella lista completa. |
+| Nick order | Rank / Activity · **Rank** | Rank ordina per ruolo e poi nick. Activity mostra un gruppo separato di partecipanti recenti sopra la lista completa ordinata per ruolo. |
+| Activity limit | 5 / 10 / 15 / 20 · **5** | Numero massimo di partecipanti recenti nel gruppo Activity, ordinati per attività. I pannelli corti ne mostrano meno per mantenere accessibile la lista completa. |
+| Activity timeout | 5 / 10 / 15 / 30 / 60 min · **15 min** | Ogni partecipante recente scade individualmente dopo questo intervallo senza nuovi messaggi. L'utente resta nella lista completa. |
 
 #### WIDTH
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Auto width | On / Off; **Off** | Adatta automaticamente la larghezza del pannello destro tra minimo e massimo configurati. |
-| Minimum / Fixed width | 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32; **16 colonne** | Larghezza fissa con Auto width disattivato; larghezza minima se attivo. Aumentandola oltre Maximum viene aumentato anche Maximum. |
-| Maximum | 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80; **24 colonne** | Limite superiore della larghezza in modalità automatica. Riducendolo sotto Minimum viene ridotto anche Minimum. |
+| Auto width | On / Off · **Off** | Adatta automaticamente la larghezza del pannello destro tra minimo e massimo configurati. |
+| Minimum / Fixed width | 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32 · **16 colonne** | Larghezza fissa con Auto width disattivato. larghezza minima se attivo. Aumentandola oltre Maximum viene aumentato anche Maximum. |
+| Maximum | 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80 · **24 colonne** | Limite superiore della larghezza in modalità automatica. Riducendolo sotto Minimum viene ridotto anche Minimum. |
 
 <a name="menu-effects"></a>
 
@@ -343,25 +659,25 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Motion | On / Off; **On** | Interruttore generale delle animazioni MATRIX. Off le sospende; anche Minimal sospende le animazioni normali. |
+| Motion | On / Off · **On** | Interruttore generale delle animazioni MATRIX. Off le sospende. anche Minimal sospende le animazioni normali. |
 | [Channel FX](#menu-channel-fx) | Apre il sottomenu | Scegli e regola l'effetto nei canali attivi. |
-| Privacy FX | Rain / Stars / Off; **Rain** | Scegli la sovrapposizione Privacy. Off nasconde comunque la chat e mantiene orologio e data. |
+| Privacy FX | Rain / Stars / Off · **Rain** | Scegli la sovrapposizione Privacy. Off nasconde comunque la chat e mantiene orologio e data. |
 
 #### WINDOWS
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Transitions | Window / Join / Off; **Window** | Window anima i cambi di canale tramite mouse; Join anima l'ingresso in un canale; Off disabilita le transizioni. |
-| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colore dell'animazione di transizione tra finestre. |
-| Duration | 180 / 250 / 360 / 500 / 700 / 900 ms; **360 ms** | Durata della transizione tra finestre. Può apparire anche una durata personalizzata esistente valida nell'intervallo. |
+| Transitions | Window / Join / Off · **Window** | Window anima i cambi di canale tramite mouse. Join anima l'ingresso in un canale. Off disabilita le transizioni. |
+| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore dell'animazione di transizione tra finestre. |
+| Duration | 180 / 250 / 360 / 500 / 700 / 900 ms · **360 ms** | Durata della transizione tra finestre. Può apparire anche una durata personalizzata esistente valida nell'intervallo. |
 
 #### KEYBOARD
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Typing FX | On / Off; **On** | Attiva il lampeggio visivo durante la digitazione. |
-| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Colore del lampeggio durante la digitazione. |
-| Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms; **35 ms** | Durata del lampeggio di digitazione. Può apparire anche una durata personalizzata valida nell'intervallo. |
+| Typing FX | On / Off · **On** | Attiva il lampeggio visivo durante la digitazione. |
+| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore del lampeggio durante la digitazione. |
+| Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms · **35 ms** | Durata del lampeggio di digitazione. Può apparire anche una durata personalizzata valida nell'intervallo. |
 
 <a name="menu-channel-fx"></a>
 
@@ -371,7 +687,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Mode | Rain / Stars / Off; **Rain** | Scegli l'effetto decorativo del canale. Si applica alle viste dei canali attivi; modificare solo le impostazioni Rain o Stars non cambia l'effetto scelto. |
+| Mode | Rain / Stars / Off · **Rain** | Scegli l'effetto decorativo del canale. Si applica alle viste dei canali attivi. modificare solo le impostazioni Rain o Stars non cambia l'effetto scelto. |
 | [Rain](#menu-rain-options) | Apre il sottomenu | Regola colore, velocità e densità della pioggia. |
 | [Stars](#menu-star-options) | Apre il sottomenu | Regola aspetto e animazione delle stelle. |
 
@@ -383,9 +699,9 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Scegli il colore della pioggia animata. Condiviso tra Channel FX e Privacy FX. |
-| Speed | Slow / Normal / Fast; **Normal** | Velocità di movimento delle colonne di pioggia. |
-| Density | Light / Normal / Heavy; **Normal** | Numero di colonne di pioggia visualizzate. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Scegli il colore della pioggia animata. Condiviso tra Channel FX e Privacy FX. |
+| Speed | Slow / Normal / Fast · **Normal** | Velocità di movimento delle colonne di pioggia. |
+| Density | Light / Normal / Heavy · **Normal** | Numero di colonne di pioggia visualizzate. |
 
 <a name="menu-star-options"></a>
 
@@ -395,11 +711,11 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours; **Style** | Scegli il colore delle stelle animate. Condiviso tra Channel FX e Privacy FX. |
-| Brightness | Normal / Soft / Bright; **Normal** | Intensità massima del bagliore delle stelle. |
-| Frequency | Normal / Rare / Often; **Normal** | Frequenza con cui appaiono nuovi bagliori. |
-| Twinkle speed | Normal / Slow / Fast; **Normal** | Velocità con cui le stelle si illuminano e svaniscono. |
-| Star density | Normal / Light / Heavy; **Normal** | Numero di stelle visualizzate. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Scegli il colore delle stelle animate. Condiviso tra Channel FX e Privacy FX. |
+| Brightness | Normal / Soft / Bright · **Normal** | Intensità massima del bagliore delle stelle. |
+| Frequency | Normal / Rare / Often · **Normal** | Frequenza con cui appaiono nuovi bagliori. |
+| Twinkle speed | Normal / Slow / Fast · **Normal** | Velocità con cui le stelle si illuminano e svaniscono. |
+| Star density | Normal / Light / Heavy · **Normal** | Numero di stelle visualizzate. |
 
 <a name="menu-close-read"></a>
 
@@ -457,7 +773,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | On | Azione | Attiva la protezione (impostazione di fabbrica). |
-| [Off](#menu-guard-off) | Apre il sottomenu | Disattiva la protezione solo dopo conferma; azzera i blocchi e i contatori correnti. |
+| [Off](#menu-guard-off) | Apre il sottomenu | Disattiva la protezione solo dopo conferma. azzera i blocchi e i contatori correnti. |
 
 <a name="menu-guard-off"></a>
 
@@ -543,27 +859,27 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Protection | Sola lettura; **On** | Stato corrente della protezione. |
+| Protection | Sola lettura · **On** | Stato corrente della protezione. |
 
 #### PM / NOTICE
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| New senders | Sola lettura; **4/1s** | Soglia di massa per nuovi mittenti. |
-| Per sender | Sola lettura; **8/3s** | Soglia dei messaggi per mittente. |
-| Mass block | Sola lettura; **60s** | Durata del blocco di massa. |
-| Max PMs | Sola lettura; **40** | Soglia del numero massimo di query. |
-| Flood cleanup | Sola lettura; **On** | Chiudi automaticamente le query create dal flood. |
+| New senders | Sola lettura · **4/1s** | Soglia di massa per nuovi mittenti. |
+| Per sender | Sola lettura · **8/3s** | Soglia dei messaggi per mittente. |
+| Mass block | Sola lettura · **60s** | Durata del blocco di massa. |
+| Max PMs | Sola lettura · **40** | Soglia del numero massimo di query. |
+| Flood cleanup | Sola lettura · **On** | Chiudi automaticamente le query create dal flood. |
 
 #### CTCP
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Mode / Paused | Sola lettura; **Strict** | Modalità CTCP corrente. |
-| Senders | Sola lettura; **4/1s** | Soglia CTCP per nuovi mittenti. |
-| Per sender | Sola lettura; **3/10s** | Soglia CTCP per mittente. |
-| Mass block | Sola lettura; **60s** | Durata del blocco CTCP di massa. |
-| PING/VER | Sola lettura; **On** | Consenti richieste diagnostiche sicure entro i limiti del guard. |
+| Mode / Paused | Sola lettura · **Strict** | Modalità CTCP corrente. |
+| Senders | Sola lettura · **4/1s** | Soglia CTCP per nuovi mittenti. |
+| Per sender | Sola lettura · **3/10s** | Soglia CTCP per mittente. |
+| Mass block | Sola lettura · **60s** | Durata del blocco CTCP di massa. |
+| PING/VER | Sola lettura · **On** | Consenti richieste diagnostiche sicure entro i limiti del guard. |
 
 #### NETWORK LOCKS
 
@@ -609,25 +925,25 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Auto Away | On / Off; **Off** | Segnala lo stato Away dopo il periodo di inattività. Inviare un messaggio al canale o /me termina l'Away automatico. |
-| Idle time | 5 / 10 / 15 / 30 / 60 / 120 / 240 / 480 min; **60 min** | Tempo di inattività prima di Auto Away. Può essere offerto anche un valore personalizzato positivo esistente. |
-| Away reason | Editor testo (vedi editor del testo Away); **Away (testo personalizzato vuoto)** | Imposta il motivo Away inviato a IRC. L'[editor del testo Away](#menu-away-edit) offre Save, Use default e Cancel. Usa testo semplice su una sola riga, massimo 220 byte UTF-8. |
+| Auto Away | On / Off · **Off** | Segnala lo stato Away dopo il periodo di inattività. Inviare un messaggio al canale o /me termina l'Away automatico. |
+| Idle time | 5 / 10 / 15 / 30 / 60 / 120 / 240 / 480 min · **60 min** | Tempo di inattività prima di Auto Away. Può essere offerto anche un valore personalizzato positivo esistente. |
+| Away reason | Editor testo (vedi editor del testo Away) · **Away (testo personalizzato vuoto)** | Imposta il motivo Away inviato a IRC. L'[editor del testo Away](#menu-away-edit) offre Save, Use default e Cancel. Usa testo semplice su una sola riga, massimo 220 byte UTF-8. |
 
 #### NOTIFICATIONS
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Auto NOTICE | On / Off; **On** | Invia automaticamente un NOTICE privato a chi ti menziona mentre sei assente. I limiti di frequenza riducono lo spam. |
-| Reply to PM | On / Off; **Off** | Rispondi automaticamente anche ai messaggi privati durante l'assenza, in base ad Auto NOTICE e alla protezione flood. |
-| NOTICE text | Editor testo (vedi editor del testo Away); **I'm currently away. (testo personalizzato vuoto)** | Scegli il testo della risposta Away automatica. Usa l'[editor del testo Away](#menu-away-edit). Stesso limite di una riga e 220 byte. |
-| Include reason | On / Off; **Off** | Aggiungi il motivo Away ai NOTICE automatici quando opportuno. Questo può rivelare il motivo ad altre persone. |
+| Auto NOTICE | On / Off · **On** | Invia automaticamente un NOTICE privato a chi ti menziona mentre sei assente. I limiti di frequenza riducono lo spam. |
+| Reply to PM | On / Off · **Off** | Rispondi automaticamente anche ai messaggi privati durante l'assenza, in base ad Auto NOTICE e alla protezione flood. |
+| NOTICE text | Editor testo (vedi editor del testo Away) · **I'm currently away. (testo personalizzato vuoto)** | Scegli il testo della risposta Away automatica. Usa l'[editor del testo Away](#menu-away-edit). Stesso limite di una riga e 220 byte. |
+| Include reason | On / Off · **Off** | Aggiungi il motivo Away ai NOTICE automatici quando opportuno. Questo può rivelare il motivo ad altre persone. |
 
 #### REPORT
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Unread PMs | On / Off; **On** | Includi i messaggi privati non letti nel rapporto al tuo ritorno. |
-| Message text | On / Off; **On** | Conserva il testo dei messaggi per il rapporto Away anziché solo il riepilogo. |
+| Unread PMs | On / Off · **On** | Includi i messaggi privati non letti nel rapporto al tuo ritorno. |
+| Message text | On / Off · **On** | Conserva il testo dei messaggi per il rapporto Away anziché solo il riepilogo. |
 
 <a name="menu-cycle-options"></a>
 
@@ -637,9 +953,9 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Rejoin on kick | On / Off; **Off** | Tenta di rientrare nel canale dopo un kick, con protezione contro tentativi ripetuti. Ban e permessi IRC possono impedirlo. |
-| Alone, no op | On / Off; **Off** | Tenta di uscire e rientrare in un canale quando sei l'unico membro e non sei operatore. Salta canali protetti con invito o chiave. Ottenere op non è garantito. |
-| Delay | 2 / 3 / 5 / 10 / 15 / 30 / 60 s; **5 s** | Tempo di attesa prima del ciclo o rientro automatico. Controlli aggiuntivi possono ritardare o annullare l'operazione. |
+| Rejoin on kick | On / Off · **Off** | Tenta di rientrare nel canale dopo un kick, con protezione contro tentativi ripetuti. Ban e permessi IRC possono impedirlo. |
+| Alone, no op | On / Off · **Off** | Tenta di uscire e rientrare in un canale quando sei l'unico membro e non sei operatore. Salta canali protetti con invito o chiave. Ottenere op non è garantito. |
+| Delay | 2 / 3 / 5 / 10 / 15 / 30 / 60 s · **5 s** | Tempo di attesa prima del ciclo o rientro automatico. Controlli aggiuntivi possono ritardare o annullare l'operazione. |
 
 <a name="menu-logs"></a>
 
@@ -649,22 +965,22 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Logging | On / Off; **Off** | Attiva i log testuali locali di MATRIX. Se il logging segnala Error, controlla spazio e permessi. |
+| Logging | On / Off · **Off** | Attiva i log testuali locali di MATRIX. Se il logging segnala Error, controlla spazio e permessi. |
 
 #### RECORD
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Channels | On / Off; **On** | Registra le conversazioni dei canali. |
-| Private messages | On / Off; **On** | Registra le normali conversazioni private. MATRIX salta i target di servizi IRC conosciuti e i prefissi di autenticazione riconosciuti. Evita di condividere testo sensibile: il filtro non garantisce la riservatezza. |
-| Channel events | On / Off; **On** | Registra gli eventi dei canali. |
-| Network status | On / Off; **On** | Registra i messaggi di stato. |
+| Channels | On / Off · **On** | Registra le conversazioni dei canali. |
+| Private messages | On / Off · **On** | Registra le normali conversazioni private. MATRIX salta i target di servizi IRC conosciuti e i prefissi di autenticazione riconosciuti. Evita di condividere testo sensibile: il filtro non garantisce la riservatezza. |
+| Channel events | On / Off · **On** | Registra gli eventi dei canali. |
+| Network status | On / Off · **On** | Registra i messaggi di stato. |
 
 #### PRIVACY
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Hidden channels | On / Off; **Off** | Includi i canali mascherati con Hide. Privacy da sola non sospende il logging. |
+| Hidden channels | On / Off · **Off** | Includi i canali mascherati con Hide. Privacy da sola non sospende il logging. |
 
 #### STORAGE
 
@@ -682,7 +998,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Daily | Select; **Default** | Separa i file per giorno. |
+| Daily | Select · **Default** | Separa i file per giorno. |
 | Monthly | Azione | Separa i file per mese. |
 | Single | Azione | Usa un unico log continuo per destinazione. |
 
@@ -694,12 +1010,12 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Forever | Select; **Default** | Non eliminare automaticamente i vecchi log. |
-| [7 days](#menu-keep-7) | Apre il sottomenu | Conserva i log per questo numero di giorni; una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-| [30 days](#menu-keep-30) | Apre il sottomenu | Conserva i log per questo numero di giorni; una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-| [90 days](#menu-keep-90) | Apre il sottomenu | Conserva i log per questo numero di giorni; una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-| [180 days](#menu-keep-180) | Apre il sottomenu | Conserva i log per questo numero di giorni; una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-| [365 days](#menu-keep-365) | Apre il sottomenu | Conserva i log per questo numero di giorni; una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
+| Forever | Select · **Default** | Non eliminare automaticamente i vecchi log. |
+| [7 days](#menu-keep-7) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
+| [30 days](#menu-keep-30) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
+| [90 days](#menu-keep-90) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
+| [180 days](#menu-keep-180) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
+| [365 days](#menu-keep-365) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
 
 <a name="menu-keep-7"></a>
 
@@ -710,7 +1026,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 7 giorni; le voci MATRIX più vecchie possono essere eliminate. |
+| Apply | Azione | Applica una conservazione di 7 giorni. le voci MATRIX più vecchie possono essere eliminate. |
 
 <a name="menu-keep-30"></a>
 
@@ -721,7 +1037,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 30 giorni; le voci MATRIX più vecchie possono essere eliminate. |
+| Apply | Azione | Applica una conservazione di 30 giorni. le voci MATRIX più vecchie possono essere eliminate. |
 
 <a name="menu-keep-90"></a>
 
@@ -732,7 +1048,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 90 giorni; le voci MATRIX più vecchie possono essere eliminate. |
+| Apply | Azione | Applica una conservazione di 90 giorni. le voci MATRIX più vecchie possono essere eliminate. |
 
 <a name="menu-keep-180"></a>
 
@@ -743,7 +1059,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 180 giorni; le voci MATRIX più vecchie possono essere eliminate. |
+| Apply | Azione | Applica una conservazione di 180 giorni. le voci MATRIX più vecchie possono essere eliminate. |
 
 <a name="menu-keep-365"></a>
 
@@ -754,7 +1070,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 365 giorni; le voci MATRIX più vecchie possono essere eliminate. |
+| Apply | Azione | Applica una conservazione di 365 giorni. le voci MATRIX più vecchie possono essere eliminate. |
 
 <a name="menu-details"></a>
 
@@ -784,9 +1100,9 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Nicklist | Screen / Off; **Screen** | Mostra o nascondi la nicklist a destra di GNU Screen. Questa riga è omessa se è attiva la nicklist FIFO separata. |
-| Transitions | On / Off; **On** | Consenti transizioni tra finestre in GNU Screen, purché le impostazioni generali lo permettano. |
-| Typing FX | On / Off; **On** | Consenti gli effetti di digitazione in GNU Screen se gli effetti globali e le animazioni sono attivi. |
+| Nicklist | Screen / Off · **Screen** | Mostra o nascondi la nicklist a destra di GNU Screen. Questa riga è omessa se è attiva la nicklist FIFO separata. |
+| Transitions | On / Off · **On** | Consenti transizioni tra finestre in GNU Screen, purché le impostazioni generali lo permettano. |
+| Typing FX | On / Off · **On** | Consenti gli effetti di digitazione in GNU Screen se gli effetti globali e le animazioni sono attivi. |
 
 <a name="menu-profile-new"></a>
 
@@ -796,7 +1112,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Type profile name | 1–16 caratteri: a–z, 0–9, _ o -; primo carattere alfanumerico | Inserisci un nome univoco. L'input viene convertito in minuscolo. |
+| Type profile name | 1–16 caratteri: a–z, 0–9, _ o -. primo carattere alfanumerico | Inserisci un nome univoco. L'input viene convertito in minuscolo. |
 | Save | Azione | Salva le impostazioni correnti con questo nome. |
 | Cancel | Azione | Esci dall'editor senza salvare. |
 
@@ -840,7 +1156,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-profile-rename-edit"></a>
 
-### Rename profile — editor
+### Rename profile · editor
 
 - **Percorso:** Menu → Manage profiles → Rename profile → Saved profile name
 
@@ -870,7 +1186,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Cancel | Azione | Mantieni il profilo. |
-| Yes, delete | Azione | Elimina definitivamente il profilo selezionato. Se è attivo, carica o crea default; se era selezionato all'avvio, il prossimo avvio userà default. |
+| Yes, delete | Azione | Elimina definitivamente il profilo selezionato. Se è attivo, carica o crea default. se era selezionato all'avvio, il prossimo avvio userà default. |
 
 <a name="menu-profile-legacy"></a>
 
@@ -887,7 +1203,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-profile-legacy-apply"></a>
 
-### Import colours — confirmation
+### Import colours · confirmation
 
 - **Percorso:** Menu → Manage profiles → Import colours → Saved theme name
 
@@ -907,426 +1223,24 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Cancel | Azione | Lascia invariate le preferenze correnti. |
 | Reset default | Azione | Ripristina default alle impostazioni di fabbrica e disattiva Auto Save. Gli altri profili salvati sono mantenuti. |
 
-<a name="menu-channel-manage"></a>
-
-### Channel Management ([i])
-
-- **Percorso:** Channel Management ([i])
-
-#### CHANNEL
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Information](#menu-cm-info) | Apre il sottomenu | Mostra dettagli del canale e topic. |
-| [Modes](#menu-cm-modes) | Apre il sottomenu | Visualizza o modifica le modalità del canale supportate. |
-| [Edit topic](#menu-cm-topic) | Apre il sottomenu | Modifica il topic del canale se consentito. Altrimenti appare Locked. |
-
-#### ACCESS
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Ban list](#menu-cm-b) | Apre il sottomenu | Visualizza o gestisci le maschere +b. |
-| [Exceptions +e](#menu-cm-e) | Apre il sottomenu | Visualizza o gestisci le eccezioni ai ban se supportate. |
-| [Invite except. +I](#menu-cm-i) | Apre il sottomenu | Visualizza o gestisci le eccezioni agli inviti se supportate. |
-
-#### PEOPLE
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Operators](#menu-cm-ops) | Apre il sottomenu | Mostra operatori e utenti con voice; fai clic su un nick per le sue azioni. |
-| [Statistics](#menu-cm-stats) | Apre il sottomenu | Mostra l'attività del canale nella sessione locale. |
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| View only | Sola lettura | Mostrato quando non hai il permesso di modificare topic o modalità. |
-
-<a name="menu-cm-info"></a>
-
-### Channel information
-
-- **Percorso:** Channel Management ([i]) → Information
-
-#### CHANNEL
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Network / channel | Sola lettura | Identità del canale selezionato. |
-| Access | Sola lettura | Il tuo ruolo, Operator o Member. |
-| Users | Sola lettura | Numero di utenti. |
-| Operators | Sola lettura | Numero di operatori. |
-| Voiced | Sola lettura | Numero di utenti con voice. |
-| Modes | Sola lettura | Modalità correnti del canale. |
-| Key | Sola lettura | Mascherata come ****** se impostata, altrimenti Off. |
-| Limit | Sola lettura | Limite corrente di utenti o Off. |
-
-#### TOPIC
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Topic text | Sola lettura | Topic corrente o (empty). |
-| Set by | Sola lettura | Autore del topic, se noto. |
-| [Edit topic](#menu-cm-topic) | Apre il sottomenu | Apri l'editor del topic se hai il permesso di modificarlo. |
-
-<a name="menu-cm-topic"></a>
-
-### Edit topic
-
-- **Percorso:** Channel Management ([i]) → Information → Edit topic
-- **Percorso:** Channel Management ([i]) → Edit topic
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| TYPE HERE | Testo semplice; **Topic corrente** | Modifica il topic corrente. Usa Clear per rimuoverlo intenzionalmente. La formattazione IRC esistente viene rimossa se il topic cambia. Si applicano TOPICLEN e i limiti di lunghezza delle righe del server. |
-| [\[ Review \]](#menu-cm-review) | Apre il sottomenu | Convalida la modifica e mostra esattamente il canale e l'azione proposta. Anche Enter apre Review. |
-| [ Clear ] | Azione | Svuota l'editor (Ctrl+U). |
-| [ Cancel ] | Azione | Annulla la modifica (Ctrl+G). |
-
-<a name="menu-cm-review"></a>
-
-### Review channel changes
-
-- **Percorso:** Channel Management ([i]) → Information → Edit topic → [ Review ]
-- **Percorso:** Channel Management ([i]) → Modes → [ Review ]
-- **Percorso:** Channel Management ([i]) → Modes → Set key → [ Review ]
-- **Percorso:** Channel Management ([i]) → Modes → Remove key → [ Review ]
-- **Percorso:** Channel Management ([i]) → Modes → Set limit → [ Review ]
-- **Percorso:** Channel Management ([i]) → Modes → Remove limit → Review (opens directly)
-- **Percorso:** Channel Management ([i]) → Edit topic → [ Review ]
-- **Percorso:** Channel Management ([i]) → Ban list → Add ban → [ Review ]
-- **Percorso:** Channel Management ([i]) → Ban list → Mask → Remove ban → Review
-- **Percorso:** Channel Management ([i]) → Exceptions +e → Add exception → [ Review ]
-- **Percorso:** Channel Management ([i]) → Exceptions +e → Mask → Remove exception → Review
-- **Percorso:** Channel Management ([i]) → Invite except. +I → Add exception → [ Review ]
-- **Percorso:** Channel Management ([i]) → Invite except. +I → Mask → Remove exception → Review
-
-#### TARGET
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Network / channel | Sola lettura | Verifica che l'operazione proposta riguardi il canale desiderato. |
-
-#### CURRENT (topic edits only)
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Topic corrente | Sola lettura | Topic esistente e avviso sulla formattazione quando applicabile. |
-
-#### PROPOSED CHANGE
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Action and detail | Sola lettura | Mostra il topic, la stringa di modalità, la maschera, il limite o la chiave nascosta previsti. |
-| [ Cancel ] | Azione | Torna senza inviare la modifica. |
-| [ Confirm ] | Azione | Invia soltanto dopo aver visualizzato l'ultima pagina di Review e quelle precedenti. Non disponibile se la convalida fallisce. Attendi la risposta del server IRC. |
-
-<a name="menu-cm-modes"></a>
-
-### Channel modes
-
-- **Percorso:** Channel Management ([i]) → Modes
-
-#### CHANNEL MODES
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Confirm changes | On / Off; **On** | On prepara le modifiche ordinarie dei flag, contrassegnate da *, per Review. Off invia direttamente al clic le modifiche dei flag supportati. Disabilitato quando esiste una modifica in sospeso. Chiave, limite, topic ed elenchi di accesso richiedono comunque Review. |
-| +i Invite only | On / Off | Richiedi un invito o un'eccezione agli inviti valida per entrare. |
-| +m Moderated | On / Off | Solo gli utenti autorizzati a parlare (normalmente op e utenti con voice) possono scrivere. |
-| +n No external | On / Off | Impedisci a chi è fuori dal canale di inviarvi messaggi. |
-| +p Private | On / Off | Limita la visibilità pubblica del canale secondo le regole del server. MATRIX tratta +p e +s come mutuamente esclusivi. |
-| +s Secret | On / Off | Nascondi il canale dagli elenchi pubblici ordinari, secondo le regole del server. MATRIX rimuove +p se necessario. |
-| +t Topic lock | On / Off | Limita la modifica del topic agli operatori del canale. |
-
-#### PENDING (when staged changes exist)
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Pending mode string | Sola lettura | Mostra ciò che verrà inviato, ad esempio +im o -p+s. |
-| [\[ Review \]](#menu-cm-review) | Apre il sottomenu | Controlla la stringa di modalità proposta e la destinazione prima di applicarla. |
-| [ Reset ] | Azione | Scarta le modifiche in sospeso e aggiorna lo stato originale delle modalità. |
-
-#### ACCESS (when no staged changes exist)
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Channel key | Sola lettura | Mostra la chiave mascherata o Off. |
-| [Set key](#menu-cm-key) | Apre il sottomenu | Imposta una nuova chiave del canale quando +k non è presente. |
-| [Remove key](#menu-cm-remove-key) | Apre il sottomenu | Rimuovi la chiave esistente; apre direttamente Review se nota, altrimenti l'editor Current key. |
-| User limit | Sola lettura | Mostra il limite o Off. |
-| [Set limit](#menu-cm-limit) | Apre il sottomenu | Imposta un limite positivo di utenti del canale. |
-| [Remove limit](#menu-cm-unlimit) | Apre il sottomenu | Rimuovi +l quando è impostato; apre direttamente Review. |
-
-<a name="menu-cm-key"></a>
-
-### New key
-
-- **Percorso:** Channel Management ([i]) → Modes → Set key
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| TYPE HERE | Testo semplice; **Vuoto** | Digita una chiave. Spazi, virgole, due punti e un singolo * non sono validi. Si applicano KEYLEN del server e i limiti di lunghezza IRC. È mascherata sullo schermo. |
-| [\[ Review \]](#menu-cm-review) | Apre il sottomenu | Convalida la modifica e mostra esattamente il canale e l'azione proposta. Anche Enter apre Review. |
-| [ Clear ] | Azione | Svuota l'editor (Ctrl+U). |
-| [ Cancel ] | Azione | Annulla la modifica (Ctrl+G). |
-
-<a name="menu-cm-remove-key"></a>
-
-### Current key / Review
-
-- **Percorso:** Channel Management ([i]) → Modes → Remove key
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| TYPE HERE | Testo semplice; **Chiave corrente se nota** | Rimuovi la chiave corrente; se nota, MATRIX può passare direttamente a Review con la chiave già fornita. Rimane mascherata. |
-| [\[ Review \]](#menu-cm-review) | Apre il sottomenu | Convalida la modifica e mostra esattamente il canale e l'azione proposta. Anche Enter apre Review. |
-| [ Clear ] | Azione | Svuota l'editor (Ctrl+U). |
-| [ Cancel ] | Azione | Annulla la modifica (Ctrl+G). |
-
-<a name="menu-cm-limit"></a>
-
-### User limit
-
-- **Percorso:** Channel Management ([i]) → Modes → Set limit
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| TYPE HERE | Intero 1–2147483647; **Limite corrente o vuoto** | Digita il numero massimo di membri consentiti. Il server può imporre un limite minore. |
-| [\[ Review \]](#menu-cm-review) | Apre il sottomenu | Convalida la modifica e mostra esattamente il canale e l'azione proposta. Anche Enter apre Review. |
-| [ Clear ] | Azione | Svuota l'editor (Ctrl+U). |
-| [ Cancel ] | Azione | Annulla la modifica (Ctrl+G). |
-
-<a name="menu-cm-unlimit"></a>
-
-### Remove limit — Review
-
-- **Percorso:** Channel Management ([i]) → Modes → Remove limit
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Review (opens directly)](#menu-cm-review) | Apre il sottomenu | Controlla la rimozione del limite utenti esistente (-l). |
-
-<a name="menu-cm-b"></a>
-
-### Ban list
-
-- **Percorso:** Channel Management ([i]) → Ban list
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Loading... | Sola lettura | Mostrato mentre viene recuperato l'elenco dal server. |
-| Refresh | Azione | Recupera l'elenco corrente dal server. |
-| [Add ban](#menu-cm-add-b) | Apre il sottomenu | Apri l'editor della maschera (solo operatori, lista pronta). |
-
-#### MASKS +b
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| No entries | Sola lettura | Mostrato quando l'elenco corrente è vuoto. |
-| [Mask](#menu-cm-entry-b) | Apre il sottomenu | Fai clic su una maschera esistente per mostrarne autore e orario. |
-
-<a name="menu-cm-add-b"></a>
-
-### Add ban
-
-- **Percorso:** Channel Management ([i]) → Ban list → Add ban
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host; **Vuoto** | Inserisci una maschera nel formato nick!user@host, ad esempio SomeNick!*@*. L'elenco deve essere aggiornato e le maschere duplicate vengono rifiutate. Con wildcard ampie, considera chi ne sarà interessato. |
-| [\[ Review \]](#menu-cm-review) | Apre il sottomenu | Convalida la modifica e mostra esattamente il canale e l'azione proposta. Anche Enter apre Review. |
-| [ Clear ] | Azione | Svuota l'editor (Ctrl+U). |
-| [ Cancel ] | Azione | Annulla la modifica (Ctrl+G). |
-
-<a name="menu-cm-entry-b"></a>
-
-### Selected ban
-
-- **Percorso:** Channel Management ([i]) → Ban list → Mask
-
-#### MASK +b
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Mask | Sola lettura | Maschera selezionata del server. |
-
-#### SET BY
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Setter | Sola lettura | Chi ha aggiunto la maschera, se noto. |
-| Date and time | Sola lettura | Quando è stata aggiunta, se il server lo indica. |
-| [Remove ban](#menu-cm-remove-b) | Apre il sottomenu | Apri direttamente Review per rimuovere questa maschera; disponibile agli operatori se la voce è ancora attuale. |
-
-<a name="menu-cm-remove-b"></a>
-
-### Remove ban — Review
-
-- **Percorso:** Channel Management ([i]) → Ban list → Mask → Remove ban
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Apre il sottomenu | Controlla la rimozione della maschera esatta selezionata. |
-
-<a name="menu-cm-e"></a>
-
-### Exceptions
-
-- **Percorso:** Channel Management ([i]) → Exceptions +e
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Loading... | Sola lettura | Mostrato mentre viene recuperato l'elenco dal server. |
-| Refresh | Azione | Recupera l'elenco corrente dal server. |
-| [Add exception](#menu-cm-add-e) | Apre il sottomenu | Apri l'editor della maschera (solo operatori, lista pronta). |
-
-#### MASKS +e
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| No entries | Sola lettura | Mostrato quando l'elenco corrente è vuoto. |
-| [Mask](#menu-cm-entry-e) | Apre il sottomenu | Fai clic su una maschera esistente per mostrarne autore e orario. |
-
-<a name="menu-cm-add-e"></a>
-
-### Add ban exception
-
-- **Percorso:** Channel Management ([i]) → Exceptions +e → Add exception
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host; **Vuoto** | Inserisci una maschera nel formato nick!user@host, ad esempio SomeNick!*@*. L'elenco deve essere aggiornato e le maschere duplicate vengono rifiutate. Con wildcard ampie, considera chi ne sarà interessato. |
-| [\[ Review \]](#menu-cm-review) | Apre il sottomenu | Convalida la modifica e mostra esattamente il canale e l'azione proposta. Anche Enter apre Review. |
-| [ Clear ] | Azione | Svuota l'editor (Ctrl+U). |
-| [ Cancel ] | Azione | Annulla la modifica (Ctrl+G). |
-
-<a name="menu-cm-entry-e"></a>
-
-### Selected ban exception
-
-- **Percorso:** Channel Management ([i]) → Exceptions +e → Mask
-
-#### MASK +e
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Mask | Sola lettura | Maschera selezionata del server. |
-
-#### SET BY
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Setter | Sola lettura | Chi ha aggiunto la maschera, se noto. |
-| Date and time | Sola lettura | Quando è stata aggiunta, se il server lo indica. |
-| [Remove exception](#menu-cm-remove-e) | Apre il sottomenu | Apri direttamente Review per rimuovere questa maschera; disponibile agli operatori se la voce è ancora attuale. |
-
-<a name="menu-cm-remove-e"></a>
-
-### Remove ban exception — Review
-
-- **Percorso:** Channel Management ([i]) → Exceptions +e → Mask → Remove exception
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Apre il sottomenu | Controlla la rimozione della maschera esatta selezionata. |
-
-<a name="menu-cm-i"></a>
-
-### Invite exceptions
-
-- **Percorso:** Channel Management ([i]) → Invite except. +I
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Loading... | Sola lettura | Mostrato mentre viene recuperato l'elenco dal server. |
-| Refresh | Azione | Recupera l'elenco corrente dal server. |
-| [Add exception](#menu-cm-add-i) | Apre il sottomenu | Apri l'editor della maschera (solo operatori, lista pronta). |
-
-#### MASKS +I
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| No entries | Sola lettura | Mostrato quando l'elenco corrente è vuoto. |
-| [Mask](#menu-cm-entry-i) | Apre il sottomenu | Fai clic su una maschera esistente per mostrarne autore e orario. |
-
-<a name="menu-cm-add-i"></a>
-
-### Add invite exception
-
-- **Percorso:** Channel Management ([i]) → Invite except. +I → Add exception
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| TYPE HERE | nick!user@host; **Vuoto** | Inserisci una maschera nel formato nick!user@host, ad esempio SomeNick!*@*. L'elenco deve essere aggiornato e le maschere duplicate vengono rifiutate. Con wildcard ampie, considera chi ne sarà interessato. |
-| [\[ Review \]](#menu-cm-review) | Apre il sottomenu | Convalida la modifica e mostra esattamente il canale e l'azione proposta. Anche Enter apre Review. |
-| [ Clear ] | Azione | Svuota l'editor (Ctrl+U). |
-| [ Cancel ] | Azione | Annulla la modifica (Ctrl+G). |
-
-<a name="menu-cm-entry-i"></a>
-
-### Selected invite exception
-
-- **Percorso:** Channel Management ([i]) → Invite except. +I → Mask
-
-#### MASK +I
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Mask | Sola lettura | Maschera selezionata del server. |
-
-#### SET BY
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Setter | Sola lettura | Chi ha aggiunto la maschera, se noto. |
-| Date and time | Sola lettura | Quando è stata aggiunta, se il server lo indica. |
-| [Remove exception](#menu-cm-remove-i) | Apre il sottomenu | Apri direttamente Review per rimuovere questa maschera; disponibile agli operatori se la voce è ancora attuale. |
-
-<a name="menu-cm-remove-i"></a>
-
-### Remove invite exception — Review
-
-- **Percorso:** Channel Management ([i]) → Invite except. +I → Mask → Remove exception
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Review](#menu-cm-review) | Apre il sottomenu | Controlla la rimozione della maschera esatta selezionata. |
-
-<a name="menu-cm-ops"></a>
-
-### Operators and voiced users
-
-- **Percorso:** Channel Management ([i]) → Operators
-
-#### OPERATORS
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [@nickname](#menu-nick-menu) | Apre il sottomenu | Seleziona un operatore attuale per aprire il suo menu nick. |
-
-#### VOICED
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [+nickname](#menu-nick-menu) | Apre il sottomenu | Seleziona un membro con voice per aprire il suo menu nick. |
-
 <a name="menu-nick-menu"></a>
 
 ### Nickname context menu
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname
-- **Percorso:** Channel Management ([i]) → Operators → +nickname
+- **Percorso:** [i] → Channel Overview → People → @nickname
+- **Percorso:** [i] → Channel Overview → People → +nickname
 - **Percorso:** Nickname context menu
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Query | Azione | Apri una chat privata con il nick selezionato. |
-| WHOIS | Azione | Richiedi informazioni sull'utente; l'output segue Menu → Nicknames → WHOIS. |
+| WHOIS | Azione | Richiedi informazioni sull'utente. l'output segue Menu → Nicknames → WHOIS. |
 | Ping | Azione | Invia una richiesta CTCP PING per misurare il tempo di risposta. |
 | Version | Azione | Richiedi la versione del client IRC dell'utente. |
 | [Nick colour >](#menu-nick-colour) | Apre il sottomenu | Assegna o rimuovi un colore solo per questo nick su questa connessione. |
-| Copy nick | Azione | Richiedi la copia del nick negli appunti del terminale. Il terminale può rifiutare scritture OSC 52; la selezione con Shift è un'alternativa. |
+| Copy nick | Azione | Richiedi la copia del nick negli appunti del terminale. Il terminale può rifiutare scritture OSC 52. la selezione con Shift è un'alternativa. |
 | [Ignore >](#menu-ignore) | Apre il sottomenu | Scegli i tipi di messaggio da ignorare per questo nick su questa connessione. |
-| [Kick...](#menu-kick) | Apre il sottomenu | Rimuovi il nick dal canale dopo conferma; richiede permessi da operatore. |
+| [Kick...](#menu-kick) | Apre il sottomenu | Rimuovi il nick dal canale dopo conferma. richiede permessi da operatore. |
 | [Op... / Deop...](#menu-nick-op) | Apre il sottomenu | Concedi o rimuovi lo stato operatore del membro selezionato. L'opzione visibile dipende dal ruolo corrente. |
 | [Voice... / Devoice...](#menu-nick-voice) | Apre il sottomenu | Concedi o rimuovi voice al membro selezionato. |
 | Close | Azione | Chiudi il menu nick. Anche [x] nel titolo lo chiude. |
@@ -1335,20 +1249,20 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 ### Individual nick colour
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Nick colour >
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Nick colour >
+- **Percorso:** [i] → Channel Overview → People → @nickname → Nick colour >
+- **Percorso:** [i] → Channel Overview → People → +nickname → Nick colour >
 - **Percorso:** Nickname context menu → Nick colour >
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Nick colour | Auto, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours, Green; **Auto** | Auto rimuove la personalizzazione. Style segue il tema; un colore con nome o numero imposta questo nick individualmente. Il menu resta aperto durante l'anteprima. Il titolo [List] indica colore solo per la lista. Selezionare un colore riattiva quel nick dopo un cambio di stile. |
+| Nick colour | Auto, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours, Green · **Auto** | Auto rimuove la personalizzazione. Style segue il tema. un colore con nome o numero imposta questo nick individualmente. Il menu resta aperto durante l'anteprima. Il titolo [List] indica colore solo per la lista. Selezionare un colore riattiva quel nick dopo un cambio di stile. |
 
 <a name="menu-ignore"></a>
 
 ### Ignore >
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Ignore >
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Ignore >
+- **Percorso:** [i] → Channel Overview → People → @nickname → Ignore >
+- **Percorso:** [i] → Channel Overview → People → +nickname → Ignore >
 - **Percorso:** Nickname context menu → Ignore >
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1365,10 +1279,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-ig-msgs"></a>
 
-### Ignore — Private messages
+### Ignore · Private messages
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Ignore > → Private messages
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Ignore > → Private messages
+- **Percorso:** [i] → Channel Overview → People → @nickname → Ignore > → Private messages
+- **Percorso:** [i] → Channel Overview → People → +nickname → Ignore > → Private messages
 - **Percorso:** Nickname context menu → Ignore > → Private messages
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1380,10 +1294,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-ig-public"></a>
 
-### Ignore — Channel text
+### Ignore · Channel text
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Ignore > → Channel text
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Ignore > → Channel text
+- **Percorso:** [i] → Channel Overview → People → @nickname → Ignore > → Channel text
+- **Percorso:** [i] → Channel Overview → People → +nickname → Ignore > → Channel text
 - **Percorso:** Nickname context menu → Ignore > → Channel text
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1395,10 +1309,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-ig-notices"></a>
 
-### Ignore — Notices
+### Ignore · Notices
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Ignore > → Notices
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Ignore > → Notices
+- **Percorso:** [i] → Channel Overview → People → @nickname → Ignore > → Notices
+- **Percorso:** [i] → Channel Overview → People → +nickname → Ignore > → Notices
 - **Percorso:** Nickname context menu → Ignore > → Notices
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1410,10 +1324,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-ig-ctcps"></a>
 
-### Ignore — CTCP
+### Ignore · CTCP
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Ignore > → CTCP
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Ignore > → CTCP
+- **Percorso:** [i] → Channel Overview → People → @nickname → Ignore > → CTCP
+- **Percorso:** [i] → Channel Overview → People → +nickname → Ignore > → CTCP
 - **Percorso:** Nickname context menu → Ignore > → CTCP
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1425,10 +1339,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-ig-actions"></a>
 
-### Ignore — Actions
+### Ignore · Actions
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Ignore > → Actions (/me)
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Ignore > → Actions (/me)
+- **Percorso:** [i] → Channel Overview → People → @nickname → Ignore > → Actions (/me)
+- **Percorso:** [i] → Channel Overview → People → +nickname → Ignore > → Actions (/me)
 - **Percorso:** Nickname context menu → Ignore > → Actions (/me)
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1440,10 +1354,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-ig-all"></a>
 
-### Ignore — Ignore all
+### Ignore · Ignore all
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Ignore > → Ignore all...
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Ignore > → Ignore all...
+- **Percorso:** [i] → Channel Overview → People → @nickname → Ignore > → Ignore all...
+- **Percorso:** [i] → Channel Overview → People → +nickname → Ignore > → Ignore all...
 - **Percorso:** Nickname context menu → Ignore > → Ignore all...
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1455,10 +1369,10 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 <a name="menu-ig-clear"></a>
 
-### Ignore — Clear filters
+### Ignore · Clear filters
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Ignore > → Clear filters...
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Ignore > → Clear filters...
+- **Percorso:** [i] → Channel Overview → People → @nickname → Ignore > → Clear filters...
+- **Percorso:** [i] → Channel Overview → People → +nickname → Ignore > → Clear filters...
 - **Percorso:** Nickname context menu → Ignore > → Clear filters...
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1472,8 +1386,8 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 ### Kick...
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Kick...
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Kick...
+- **Percorso:** [i] → Channel Overview → People → @nickname → Kick...
+- **Percorso:** [i] → Channel Overview → People → +nickname → Kick...
 - **Percorso:** Nickname context menu → Kick...
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1486,8 +1400,8 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 ### Op / Deop confirmation
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Op... / Deop...
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Op... / Deop...
+- **Percorso:** [i] → Channel Overview → People → @nickname → Op... / Deop...
+- **Percorso:** [i] → Channel Overview → People → +nickname → Op... / Deop...
 - **Percorso:** Nickname context menu → Op... / Deop...
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1501,8 +1415,8 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 ### Voice / Devoice confirmation
 
-- **Percorso:** Channel Management ([i]) → Operators → @nickname → Voice... / Devoice...
-- **Percorso:** Channel Management ([i]) → Operators → +nickname → Voice... / Devoice...
+- **Percorso:** [i] → Channel Overview → People → @nickname → Voice... / Devoice...
+- **Percorso:** [i] → Channel Overview → People → +nickname → Voice... / Devoice...
 - **Percorso:** Nickname context menu → Voice... / Devoice...
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -1516,7 +1430,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 ### Statistics
 
-- **Percorso:** Channel Management ([i]) → Statistics
+- **Percorso:** [i] → Channel Overview → Statistics
 
 #### LOCAL SESSION
 
@@ -1532,7 +1446,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Nickname and count | Sola lettura | Fino ai tre partecipanti più attivi per numero di messaggi; No messages se vuoto. |
+| Nickname and count | Sola lettura | Fino ai tre partecipanti più attivi per numero di messaggi. No messages se vuoto. |
 
 <a name="menu-inbox-panel"></a>
 
@@ -1543,8 +1457,8 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | INBOX (count) | Sola lettura | Mostra PM e menzioni non letti, prima le notifiche urgenti più vecchie. [x] chiude il pannello. |
-| UNREAD (count) | Sola lettura | Vista alternativa da /inbox all o /matrix unread; include anche i normali canali non letti. |
-| Message preview | Azione | Fai clic su una voce per aprire la conversazione e mostrare il primo PM non letto, ove disponibile. Mostra ora, rete, tipo, conteggio, numero finestra e nick/canale. I canali nascosti hanno il nome mascherato e nessuna anteprima; quelli silenziati sono omessi. |
+| UNREAD (count) | Sola lettura | Vista alternativa da /inbox all o /matrix unread. include anche i normali canali non letti. |
+| Message preview | Azione | Fai clic su una voce per aprire la conversazione e mostrare il primo PM non letto, ove disponibile. Mostra ora, rete, tipo, conteggio, numero finestra e nick/canale. I canali nascosti hanno il nome mascherato e nessuna anteprima. quelli silenziati sono omessi. |
 | Page [>] | Azione | Pagina successiva. Funzionano anche la rotellina o /inbox prev e /inbox more. |
 | All caught up | Sola lettura | Nessuna conversazione non letta corrispondente. |
 
@@ -1556,7 +1470,7 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Privacy OFF / Privacy ON | Azione | Fai clic sul pulsante in basso per mascherare o ripristinare la chat. Quando attivo, il contenuto è nascosto e gli invii normali sono bloccati; i totali delle notifiche per rete rimangono visibili. Unlock azzera questi contatori. Il logging continua se attivato. |
+| Privacy OFF / Privacy ON | Azione | Fai clic sul pulsante in basso per mascherare o ripristinare la chat. Quando attivo, il contenuto è nascosto e gli invii normali sono bloccati. i totali delle notifiche per rete rimangono visibili. Unlock azzera questi contatori. Il logging continua se attivato. |
 | Notifications | Sola lettura | Nuovi messaggi privati accettati per rete dall'inizio di Privacy. Questo pannello non mostra nick né anteprime. |
 
 <a name="menu-away-edit"></a>
@@ -1570,67 +1484,3 @@ La tabella di primo livello segue l'ordine del menu nell'interfaccia reale. Non 
 | Save | Azione | Salva il testo modificato (Enter). |
 | Use default | Azione | Cancella il testo personalizzato e ripristina il messaggio integrato. |
 | Cancel | Azione | Ripristina la bozza di input precedente senza cambiare l'impostazione. |
-
-## Come usare le impostazioni dei colori
-
-- **Default** conserva il colore integrato per il ruolo specifico. **Style** usa l'accento del tema corrente. Un colore con nome è indipendente dal tema corrente.
-- **256 colours** apre 16 intervalli di 16 colori indicizzati. Seleziona un intervallo e un singolo campione. In modalità 16 colori MATRIX usa approssimazioni; la palette del terminale può cambiare l'aspetto effettivo.
-- Cambiare o riselezionare Style ripristina le principali personalizzazioni dei colori allo stile o ai valori integrati, imposta Nick colours su Style e Nicklist colours su Follow chat e sospende le personalizzazioni dei singoli nick. I valori dei colori dei ruoli sono conservati, ma la modalità per ruolo non è più selezionata. Salva un profilo prima di cambiare Style per conservare l'aspetto personalizzato.
-- Fai clic destro su un nick nella colonna degli autori o nella nicklist Screen, scegli **Nick colour** e poi un colore. **Auto** rimuove la personalizzazione del nick. Una modifica manuale dopo il cambio di Style la riattiva. Con Nick colours Off, un colore individuale esplicito può comunque applicarsi. Mixed e Follow chat supportano colori specifici dei nick; le palette fisse e By rank usano invece i propri colori della lista.
-- Il menu **Colour settings** offre scorciatoie alle stesse preferenze di Appearance, Nicknames, Sidebar, Nicklist ed Effects. Una modifica nella scorciatoia cambia anche l'impostazione originale. I colori di pioggia e stelle influenzano gli effetti normali dei canali e di Privacy.
-
-**Esempio.** Seleziona Violet in Appearance → Style. In Colour settings → Events, imposta Join su Green e Quit su Red. In Colour settings → Sidebar, imposta Blink colour su Gold. Fai clic destro su un amico e seleziona Cyan per il suo nick. Usa Save Matrix quando sei soddisfatto.
-
-## Uso della nicklist e della barra laterale
-
-La nicklist a destra richiede GNU Screen per la vista Screen integrata. In GNU Screen → Nicklist scegli Screen oppure Off. Una modalità FIFO separata è configurabile tramite comando; la riga Screen/Off è nascosta quando FIFO è attivo. Un terminale troppo stretto può impedire temporaneamente la visualizzazione della lista.
-
-**Esempio.** Apri Menu → Nicklist. Imposta Nick order su Activity, Activity limit su 20 e Activity timeout su 5 minuti. Fino a 20 partecipanti recenti idonei compaiono sopra la lista completa (meno se il terminale è basso). Il timer di ogni membro si azzera quando scrive; dopo cinque minuti di silenzio esce dal gruppo Activity, ma resta nella lista ordinaria.
-
-| Controllo | Funzione |
-| --- | --- |
-| Riga del canale o PM, clic sinistro | Apri la conversazione. |
-| Riga del canale, clic destro | Chiudi/esci dal canale o apri Channel Management secondo Sidebar → Right click. |
-| Riga PM, clic destro | Chiudi il PM, con un secondo clic entro 1,5 secondi se Confirm close è attivo. |
-| Trascina un canale su un altro | Scambia le posizioni dei canali. Solo canali sulla stessa connessione e nello stesso gruppo fissato o non fissato possono essere scambiati. Usa /matrixundo per annullare uno scambio recente valido. |
-| P / p | Fissa o sgancia il canale. Attiva Sidebar → Controls → Full per vedere P/M/H. |
-| M / m | Silenzia o riattiva le notifiche del canale. I messaggi restano in chat. Per silenziare a tempo usa `/mute #channel 30m` o il numero finestra. |
-| H / h | Maschera o ripristina nome e topic del canale. Resti nel canale e chat/nick rimangono visibili; utile per screenshot. Usa Privacy per nascondere il contenuto della chat. |
-| [-] / [+] | Comprimi o espandi una rete. Il + lampeggiante segnala menzioni o PM non letti. |
-| Riga rete/Status | Seleziona la rete o apri il relativo Status. |
-| Rotellina sul pannello sinistro | Naviga tra conversazioni, scorri le righe in eccesso o cambia pagina di menu/inbox/PM in base alla posizione del puntatore. |
-| Controlli di scorrimento della nicklist | Esplora il pannello destro. |
-| Doppio clic sinistro su autore/utente nicklist | Apri un PM. |
-| Clic destro su autore/utente nicklist | Apri il menu delle azioni del nick per un membro attuale del canale. |
-| Shift durante selezione/incolla | Usa la selezione e l'incolla ordinarie del terminale, se supportate. |
-
-MATRIX 5.3.2 consente a GNU Screen di gestire il mouse reporting. Dopo il detach con Ctrl+A, D, l'incolla con clic destro dovrebbe essere nuovamente disponibile al prompt della shell. Ricollegati con `screen -r`. Se avevi disattivato il supporto mouse MATRIX, usa `/matrixmouse on` in Irssi.
-
-## Gestione dei canali con Channel Management
-
-Apri prima un canale a cui sei connesso, poi fai clic su **[i]** accanto a Menu o digita `/matrix channel`. I membri possono leggere informazioni e liste di accesso supportate. Gestire modalità, chiavi, limiti e maschere richiede permessi di operatore. I membri possono modificare il topic se +t non è impostato. Le opzioni non supportate sono nascoste o indicate come n/a. Un canale nascosto può impedire l'apertura del pannello.
-
-**Esempio.** Per moderare un canale scegli Modes → +m Moderated. Con Confirm changes On, la modalità proposta è marcata con * ed elencata in Pending. Fai clic su Review, verifica canale e modifica, poi Confirm. Usa Reset per annullare una modifica non inviata. Confirm changes Off invia direttamente i cambi di flag supportati; le altre modifiche richiedono ancora Review. Il risultato effettivo dipende dalla risposta del server.
-
-**Esempio.** Per aggiungere un ban scegli Ban list, attendi l'elenco, seleziona Add ban, inserisci la maschera (es. ExampleNick!*@*), fai clic su Review e Confirm. Per rimuoverlo seleziona l'esatta maschera esistente e usa Remove ban. Esegui Refresh se l'elenco è cambiato. Si applicano le regole e i permessi del server IRC.
-
-La pagina delle statistiche mostra conteggi locali, non analisi globali o storiche del server. Le conferme del server possono richiedere tempo. Se MATRIX mostra State changed, Refresh list, Awaiting IRC o Verify before retry, verifica lo stato corrente prima di inviare un altro comando.
-
-## Messaggi, privacy e sicurezza
-
-- Inbox combina PM e menzioni su tutte le reti. Omette i canali silenziati e maschera le anteprime di quelli nascosti. `/inbox all` include le attività ordinarie non lette. Selezionare una voce la apre. Usa `/pmclear nick` o `/pmclear all` per cancellare gli avvisi PM senza chiudere le chat.
-- Msg Guard limita il flood di PM, NOTICE e richieste CTCP tecniche. La pagina Status è informativa; i limiti di frequenza sono impostazioni Irssi e non si modificano da quella pagina. I valori predefiniti includono 4 nuovi mittenti al secondo, 8 messaggi per mittente ogni 3 secondi, blocchi di massa di 60 secondi e soglia di 40 query. CTCP ha soglie indipendenti. Traffico attendibile/consentito e risposte valide possono avere eccezioni. Protegge il client locale e non esclude utenti da IRC.
-- Il menu Ignore del nick modifica un semplice filtro per il nick esatto sulla connessione corrente. Preserva maschere globali, specifiche di canali o complesse non correlate. Se non riesce a trovare una regola in modo sicuro, mostra Check /ignore. Scegli il tipo di messaggio e conferma. Clear filters rimuove i livelli della regola semplice corrispondente, non tutte le regole ignore di Irssi.
-- Privacy nasconde la vista delle conversazioni e blocca gli invii normali. Non cancella la cronologia, non disconnette e non ferma i log. I conteggi delle notifiche sono anonimi per rete. Disattivare Privacy ripristina la vista.
-- Il logging è separato dai profili. MATRIX scrive file di testo privati nella cartella `matrix/logs` di Irssi, normalmente `~/.irssi/matrix/logs`. Disattivare i log MATRIX non disattiva quelli nativi di Irssi. Retention può eliminare vecchie voci dei log MATRIX, quindi controlla la conferma. Fai attenzione quando conservi conversazioni private.
-- Gli editor Away reason e NOTICE text sono locali. Save non invia messaggi in chat; i messaggi Away/NOTICE effettivi sono inviati solo dal relativo comportamento Away. Auto NOTICE può rivelare il motivo dell'assenza se abilitato.
-
-## Salvare la configurazione
-
-Usa Save As per creare profili distinti, per esempio `violet` o `minimal`. I nomi dei profili hanno 1–16 caratteri, iniziano con una lettera o cifra e usano minuscole, cifre, trattino basso e trattino. Save Matrix aggiorna il profilo attivo; Auto Save lo aggiorna automaticamente. Load Matrix ripristina il profilo selezionato. Il profilo integrato default non può essere rinominato o eliminato. Factory reset ripristina default e disattiva Auto Save; gli altri profili restano. I log sono globali e separati dai profili. Le personalizzazioni dei singoli nick sono incluse nei profili salvati.
-
-## Verifica e ambito
-
-Questo riferimento è specifico per la versione. È una traduzione della documentazione preparata dal codice sorgente MATRIX 5.3.2 FINAL (incluso il corpo Perl incorporato). Il sorgente è stato letto senza modificarlo. I menu sono stati confrontati con i costruttori, i gestori dei clic, il selettore colori, i gestori dei comandi e le definizioni delle preferenze. Le liste dinamiche e le righe dipendenti dai permessi sono indicate come tali. La revisione della documentazione non ha eseguito connessioni IRC reali o interazioni nel terminale; l'aspetto e i risultati dipendenti dal server possono variare.
-
-SHA-256 del sorgente: `d6e21e43bf9d0a281f5295a0b98d505223e677068eef60372812d85e8dd924ef`.

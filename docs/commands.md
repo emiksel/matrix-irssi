@@ -1,124 +1,55 @@
-# MATRIX 5.3.2 command reference
+# MATRIX 5.4.0 FINAL · Commands
 
-[Overview](../README.md) · [Setup](setup.md) · [Walkthrough](demo.md)
+**EN** · [PL](commands-pl.md) · [IT](commands-it.md) · [DE](commands-de.md)
 
-Run these in Irssi. Replace example numbers, network tags, channel names and nicknames with your own. For the built-in guide use `/matrixhelp`. Open the sidebar menu with `/matrix menu`, right-click to go back, or enter `/matrix menu off`.
+[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
 
-## Networks and windows
-
-| Command | Action |
-| --- | --- |
-| `/matrixfind linux` · `/matrixfind IRCnet/#linux` · `/matrixfind 24` | Find a channel or query by fragment, network and name, or window number. |
-| `/matrixnetnext` | Cycle to the next network. |
-| `/matrixnavup` · `/matrixnavdown` · `/matrixnavleft` · `/matrixnavright` | Navigate from the keyboard. |
-| `/collapse IRCnet2` · `/expand IRCnet2` | Fold or expand a network. A blinking **+** flags an unread mention or PM. |
-| `/matrix controls full` · `/matrix controls off` | Show or hide the **P**, **M** and **H** shortcuts. |
-| `/pin 24` · `/unpin 24` | Keep a channel at the top of its network or release it. |
-| `/mute 24 30m` · `/mute #linux` · `/unmute 24` | Mute temporarily or until restored. Durations accept s, m, h and d. |
-| `/hide 24 26` · `/unhide 24` · `/unhide all` | Mask channel names and topics. Messages and nicknames stay visible. |
-| `/matrixundo` | Reverse the last same-network channel swap made by dragging. |
-| `/netbars refresh` · `/netbars rebuild` | Refresh or rebuild the sidebar. |
-| `/clientsmap` · `/clientsmap all` | Request MAP statistics for the active network or all supported connections. |
-| `/clientsreset` · `/clientsreset all` | Reset activity counters for the active network or all networks. |
-
-If you disabled the mouse as a workaround, run `/matrixmouse on` once in Irssi. Use `/matrixmouse status` to check the setting or `/matrixmouse off` to disable it.
-
-Click a channel to open it. Right-clicking a channel can **close the window**. To select text instead, hold Left Shift or disable mouse handling with `/matrixmouse off`.
-
-## Channel Management
-
-Open a channel and select **[i]** beside **Menu**. The button is available in channel windows. To change the right-click action on channel rows, choose **Menu → Sidebar → Right click → Manage**. **Confirm close** controls the close action.
-
-| Panel | Use |
-| --- | --- |
-| Information, Operators, Statistics | Check the network, channel, topic, member list and operator status. |
-| Edit topic | Type the proposed topic and select Review. Check the current and new text before confirming. |
-| Modes | Stage changes such as +m. An asterisk marks a pending change. Use Reset to discard, or Review to check the target and changes. |
-| Ban list, Exceptions, Invite exceptions | Inspect +b, +e and +I lists where supported. Select the intended mask and review any removal. |
-
-Check **Confirm changes** before staging mode changes. If the saved choice cannot be verified, confirmation returns to **On**.
-
-Network permissions and supported channel modes vary. In Irssi, confirming an action can change the real channel. The [browser preview](https://matrix.ipv4.pl/#demo) is local.
-
-## Inbox and private messages
+Run commands in Irssi. Replace example targets. `/matrixhelp`, `/matrix help` and Menu → System → Help print six project links in the client. Check Status if the links are not in the active window.
 
 | Command | Action |
 | --- | --- |
-| `/inbox` · `/inbox off` | Show PMs and mentions or close the panel. |
-| `/inbox more` · `/inbox prev` | Page through the list. |
-| `/inbox 24` · `/matrix next` | Open a numbered entry or jump to the next alert. |
-| `/matrix unread` | Include ordinary unread channels. |
-| `/pmunread` · `/pmclear orbit` · `/pmclear all` | Inspect or clear unread PM alerts without closing chats. |
-| `/pmtest orbit` | Create a test alert on the selected network. |
-| `/prvguard status` · `/prvguard on` · `/prvguard off` | Check Msg Guard thresholds or toggle protection. |
-| `/prvguard unlock` | Reset temporary blocks. |
-| `/prvguard ctcp limit` | Choose a CTCP policy from `off`, `limit`, `strict` and `block`. |
-
-**Close read PMs** under **Menu → Messages** preserves unread conversations. **Close all PMs** and `/prvguard purge` close private windows across **all** networks, including unread ones.
-
-## Nicknames and actions
-
-Double-click an author or GNU Screen nick to open a query. Right-click for actions including WHOIS, Ping, Ignore and colour preferences. Channel moderation actions require the appropriate privileges and confirmation.
-
-| Command | Action |
-| --- | --- |
-| `/nickmenu orbit` | Open the nickname menu. |
-| `/matrix whois active` · `/matrix whois status` | Send local WHOIS replies to the requesting window or to Status (default). |
-| `/nicklist screen` · `/nicklist fifo` · `/nicklist off` | Use the integrated GNU Screen list, a separate FIFO display or neither. |
-| `/nicklist sort rank` · `/nicklist sort activity` | Choose rank order or a separate recent-speaker group above the complete list. |
-| `/findnick orb` · `/findnick` | Find a partial name, repeat to cycle, or clear the search. |
-| `/nicklist scroll 10` | Scroll ten entries. In Screen, click the top or bottom arrow for ten-entry steps. |
-| `/nicklist screensize` · `/nicklist update` · `/nicklist help` | Recalculate width, refresh or show the built-in guide. |
-| `/nickalign left` · `/nickalign right` | Align authors in public messages. |
-| `/matrix nickcolors mixed` | Use varied colours. Choose `style` or a named shade such as `pink` for uniform nicks, or `off` to disable. |
-| `/matrixformats` | Reapply MATRIX timestamps, prompt and event formats. |
-
-In **Menu → Nicklist**, set **Activity limit** to 5, 10, 15 or 20 and **Activity timeout** (also shown as **Active for**) to 5, 10, 15, 30 or 60 minutes. Each new message restarts its author's timer.
-
-## Appearance and motion
-
-Start with **Style**. In **Menu → Colour settings**, adjust chat messages, events, timestamps, the sidebar, the nicklist, the info bar, cursor and input, or individual effects. Supported pickers include **256 colours**. Click different shades to compare them and choose **Back** when finished. A new style resets individual colour choices.
-
-| Command | Action |
-| --- | --- |
-| `/matrix style ice` | Select `classic`, `neon`, `ice`, `amber`, `pink`, `violet`, `white`, `dark` or `minimal`. Minimal stops motion. |
-| `/matrix colours auto` | Detect the terminal palette or request `16` or `256`. |
-| `/matrix cursor block` · `/matrix cursor underscore` | Choose a cursor shape. |
-| `/matrix motion off` · `/matrix motion on` | Pause or resume all MATRIX effects. |
-| `/matrix window` · `/matrix join` | Animate sidebar channel selection or joining a channel. |
-| `/matrix off` · `/matrix on` · `/matrix status` | Pause, resume or inspect transitions. Typing and channel effects are separate. |
-| `/matrix duration 400` | Set transition duration in milliseconds, from 180 to 900. |
-| `/matrix screen on` · `/matrix screen off` | Allow or suppress transitions inside GNU Screen. |
-| `/matrix input on` · `/matrix input off` · `/matrix input test` | Control or preview the input glyph effect. |
-| `/matrix input duration 60` · `/matrix screen input on` | Set a 20–120 ms flash or allow the input effect in Screen. |
-| `/matrix effect rain` · `/matrix effect stars` | Choose the live channel effect. Use `off` to pause and `on` to resume. |
-
-For **Rain**, try `/rain speed slow`, `/rain light` and `/rain colour ice`. For **Stars**, try `/matrix stars speed slow`, `/matrix stars density light`, `/matrix stars brightness soft` and `/matrix stars frequency rare`. Check each with `/rain status` or `/matrix stars status`.
-
-Both support speeds `slow`, `normal` and `fast`, densities `light`, `normal` and `heavy`, and colours such as `style`, `ice`, `amber`, `pink`, `violet`, `dark` and `white`. Stars also accepts brightness `soft`, `normal` or `bright` and frequency `rare`, `normal` or `often`.
-
-## Away, privacy and logging
-
-- `/gaway Back in 10 minutes` requests Away on every connected network. `/gaway off` clears it.
-- `/autoaway duration 30min` sets the idle threshold. Use `/autoaway on`, `/autoaway off` and `/autoaway status`. Set a reason with `/autoaway reason At lunch` and a reply with `/autoaway notice Back soon`. Replace the text with `default` to reset it. A public message or `/me` ends automatic Away.
-- Review automatic replies in **Menu → Away**. Private replies to PMs are opt-in. The Away report can include unread PMs in Status.
-- `/matrix privacy on` masks the view and blocks submissions. Typed input and network totals remain visible. Choose `/matrix privacy effect stars`, `rain` or `off`. Use `/matrix privacy off` to return.
-- `/matrix logs status` checks global logging. `/matrix logs on` enables it. To stop, use **Menu → System → Logs → Logging**. Logs are text files under `matrix/logs` in your Irssi directory. Privacy Mode does not stop logging or lock your computer.
-
-## Profiles and diagnostics
-
-Choose **Save Matrix** in the main menu to save the complete profile, including colour preferences. **Save As** creates a named profile. **Load Matrix** restores it.
-
-Use 1–16 characters for a profile name. Start with a letter or digit and use letters, digits, hyphens or underscores. Names are normalised to lowercase.
-
-| Command | Action |
-| --- | --- |
-| `/matrix profile save night` · `/matrix profile load night` | Save or recall preferences. Saving to an existing name can replace that profile. The last selection loads at startup. |
-| `/matrix profile list` | Show the active and saved profiles. |
-| `/matrix profile autosave on` · `/matrix profile autosave off` | Auto-save changes to the active profile. |
-| `/matrix profile rename night dusk` | Rename a profile. The default profile is protected. |
-| `/matrix profile import` | Preview settings from Irssi. |
-| `/matrix profile reset` | Replace the default profile with factory settings and turn Auto Save off. Save a named copy first. |
-| `/matrix doctor` | Inspect the local terminal, mouse, layout, profile and possible script conflicts. |
-
-To delete a named profile use **Menu → Manage profiles**. Removing the active profile loads the default.
+| `/matrixhelp` · `/matrix help` | Project links only |
+| `/matrix` · `/matrix doctor` | Status and diagnostics |
+| `/matrix menu` · `/matrix menu off` | Open or close Menu |
+| `/matrixfind IRCnet/#linux` · `/matrixfind 24` · `/matrixfind ali` | Find by network, number or fragment |
+| `/matrixnetnext` · `/matrixnavup` · `/matrixnavdown` | Next network and channel navigation |
+| `/matrixnavleft` · `/matrixnavright` | Cycle through private windows |
+| `/collapse IRCnet` · `/expand IRCnet` | Fold or expand a network |
+| `/matrix controls full` · `/matrix controls off` | Show or hide P/M/H |
+| `/pin 24` · `/unpin 24` | Park or unpin a channel |
+| `/mute 24 30m` · `/mute #linux` · `/unmute 24` | Silence alerts. Units s, m, h and d |
+| `/hide 24 26` · `/unhide 24` · `/unhide all` | Mask or restore names and topics |
+| `/matrixundo` | Undo the last channel swap |
+| `/netbars refresh` · `/netbars rebuild` | Refresh or rebuild the sidebar |
+| `/clientsmap` · `/clientsmap all` | Request network statistics |
+| `/clientsreset` · `/clientsreset all` | Reset activity counters here or everywhere |
+| `/inbox` · `/inbox more` · `/inbox prev` · `/inbox off` | Inbox and paging |
+| `/inbox 24` · `/matrix next` · `/matrix unread` | Open entry, next alert, unread list |
+| `/pmunread` · `/pmclear alice` · `/pmclear all` | List or clear PM markers without closing chats |
+| `/pmtest alice` | Generate a test notification |
+| `/prvguard status` · `/prvguard on` · `/prvguard off` · `/prvguard unlock` | Private message protection and temporary blocks |
+| `/prvguard ctcp limit` · `/prvguard ctcp strict` · `/prvguard ctcp block` · `/prvguard ctcp off` | Select CTCP policy |
+| `/prvguard purge` | Closes all PMs, including unread |
+| `/nickmenu alice` · `/matrix whois active` · `/matrix whois status` | Nick menu and WHOIS destination |
+| `/nicklist` · `/nicklist help` · `/nicklist screen` · `/nicklist fifo` · `/nicklist off` | Nicklist commands, output mode and help |
+| `/nicklist sort rank` · `/nicklist sort activity` · `/findnick ali` · `/findnick` | Sort, find next, clear search |
+| `/nicklist scroll 10` · `/nicklist screensize` · `/nicklist update` | Scroll, measure, refresh |
+| `/nickalign left` · `/nickalign right` · `/matrix nickcolors mixed` · `/matrix nickcolors style` | Nickname alignment and palette |
+| `/matrixmouse status` · `/matrixmouse on` · `/matrixmouse off` · `/matrixmouse precise` · `/matrixmouse offset 0` | Mouse reporting and alignment |
+| `/matrixmousexterm` · `/matrixmousesgr` | Internal mouse handlers. Do not bind manually |
+| `/matrixformats` | Reapply the clock, prompt and event formats |
+| `/matrix style dark` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Style and terminal palette |
+| `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Transitions and duration in ms (180–900) |
+| `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Screen effects and typing |
+| `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Global motion and typing flash in ms (20–120) |
+| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect off` · `/matrix effect on` | Channel background |
+| `/rain status` · `/rain on` · `/rain off` · `/rain speed slow` · `/rain light` · `/rain colour ice` | Rain settings |
+| `/matrix stars status` · `/matrix stars speed slow` · `/matrix stars brightness bright` · `/matrix stars frequency rare` · `/matrix stars density light` · `/matrix stars colour pink` | Stars settings |
+| `/gaway Back in 10 minutes` · `/gaway off` | Set or clear Away on all networks |
+| `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Idle threshold, reason and notice |
+| `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Mask, unlock or select effect |
+| `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | One-shot and inactivity timers in minutes |
+| `/matrix logs status` · `/matrix logs on` | Check or enable logs. Disable via Menu → System → Logs → Logging |
+| `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | List, save and load profiles |
+| `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rename and control Auto Save |
+| `/matrix profile import` · `/matrix profile reset` | Preview import or reset the default profile. Save a copy first |

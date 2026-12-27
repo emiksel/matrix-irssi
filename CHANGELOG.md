@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.4.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.4.0) · 27 December 2026
+
+- **Channel controls.** Use `[i]` beside Menu for Hide, Park, Mute, topic, key, limit and the three access lists. Check Current, select one to three changes and review Pending before confirming. Information, People and Statistics follow the access lists.
+- **Networks and people.** People separates channel privileges from IRC operators identified by the network. One left click selects a channel. Repeated left clicks add no Hide or Mute action. Check Confirm close before right-clicking.
+- **Event visibility and colours.** Set JOIN, PART, QUIT and netsplit visibility across networks or per channel. Pick a colour for the active arrow and separate Ident@Host colours for JOIN, PART and QUIT.
+- **Notes and reminders.** Keep plain notes or add a date and time. A bottom-left REMINDER stays active until handled. Click OK to keep the note and stop the alert.
+- **Privacy.** Arm a one-shot timer or enable Auto Privacy after local inactivity. Both controls live under Automation. Pending reminders wait for unlock.
+- **Window recovery.** Guard the sidebar when windows disappear, change networks or are renumbered. Preserve the active conversation when recovering the panel.
+
+The load message points to matrixirc.org and the documentation. `/matrixhelp`, `/matrix help` and Menu → Help display the same six links. The [guides, menu maps and command references](docs/README.md) cover English, Polish, Italian and German. The [demo](docs/demo.md) includes a guided tour and an interactive browser session.
+
+[Upgrade instructions](docs/setup.md) · [Full release notes](docs/release-5.4.0.md)
+
 ## [5.3.2 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.3.2) · 26 December 2026
 
 MATRIX now lets GNU Screen manage mouse reporting. After **Ctrl+A, D**, right-click paste works again at the shell prompt. Run `screen -r` to return to Irssi. MATRIX respects your existing mouse setting.

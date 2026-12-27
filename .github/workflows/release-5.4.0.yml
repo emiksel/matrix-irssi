@@ -1,0 +1,42 @@
+name: Publish MATRIX 5.4.0 FINAL
+
+on:
+  push:
+    branches: [main]
+    paths: ['matrix-5.4.0.pl']
+
+permissions:
+  contents: write
+
+concurrency: release-matrix-5.4.0
+
+jobs:
+  publish:
+    if: github.repository == 'emiksel/matrix-irssi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the script and package
+        run: |
+          set -euo pipefail
+          echo "754ed257ad88fad132e0b17b1f685100147adcbbea5d2c850c9e8f292a5167f1  matrix-5.4.0.pl" | sha256sum -c -
+          sha256sum -c SHA256SUMS
+          python3 tools/package-5.4.0.py
+          cp website/assets/matrix-5.4.0.pl.sha256 build/SHA256SUMS
+          sha256sum -c build/SHA256SUMS
+      - name: Publish the new release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v5.4.0 >/dev/null 2>&1; then
+            echo "v5.4.0 already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh release create v5.4.0 matrix-5.4.0.pl build/SHA256SUMS build/MATRIX-5.4.0-FINAL.zip \
+            --target "$GITHUB_SHA" --title "MATRIX 5.4.0 FINAL" \
+            --notes-file docs/release-5.4.0.md --latest
