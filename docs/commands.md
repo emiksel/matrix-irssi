@@ -1,8 +1,15 @@
-# MATRIX 5.4.0 FINAL · Commands
+# MATRIX 5.5.0 FINAL · Commands
 
 **EN** · [PL](commands-pl.md) · [IT](commands-it.md) · [DE](commands-de.md)
 
-[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
+[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.5.0.md)
+
+
+MATRIX starts in **Auto** unless a profile specifies a mode. Auto selects **256 Colours** when `TERM` contains `256`, `direct` or `truecolor`. Otherwise it selects **ANSI 16**. If shades look wrong in PuTTY or KiTTY, choose **Menu → Personalisation → Appearance → Colour mode → ANSI 16** or type `/matrix colours 16`. The change takes effect immediately, without restarting Irssi or reconnecting to IRC.
+
+Use `/matrix colours` to check the current mode. `/matrix colours 256` restores the extended palette. `/matrix colours auto` follows `TERM` as seen by Irssi, including inside GNU Screen. The setting affects the whole Irssi session. ANSI 16 uses the terminal’s own palette, so exact shades depend on the terminal settings.
+
+The first switch to ANSI 16 maps existing colours to their closest basic or bright equivalents. Each palette keeps its own style and colour choices. On a narrow sidebar look for Mode. The mark `[x]` shows the active choice. Select **Save As** for a new profile, then **Save Matrix** or **Auto Save** to keep changes. Irssi’s `/save` alone does not save a MATRIX profile.
 
 Run commands in Irssi. Replace example targets. `/matrixhelp`, `/matrix help` and Menu → System → Help print six project links in the client. Check Status if the links are not in the active window.
 
@@ -38,7 +45,7 @@ Run commands in Irssi. Replace example targets. `/matrixhelp`, `/matrix help` an
 | `/matrixmouse status` · `/matrixmouse on` · `/matrixmouse off` · `/matrixmouse precise` · `/matrixmouse offset 0` | Mouse reporting and alignment |
 | `/matrixmousexterm` · `/matrixmousesgr` | Internal mouse handlers. Do not bind manually |
 | `/matrixformats` | Reapply the clock, prompt and event formats |
-| `/matrix style dark` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Style and terminal palette |
+| `/matrix style dark` · `/matrix colours` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Style and terminal palette |
 | `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Transitions and duration in ms (180–900) |
 | `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Screen effects and typing |
 | `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Global motion and typing flash in ms (20–120) |

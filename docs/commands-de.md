@@ -1,8 +1,15 @@
-# MATRIX 5.4.0 FINAL · Befehle
+# MATRIX 5.5.0 FINAL · Befehle
 
 [EN](commands.md) · [PL](commands-pl.md) · [IT](commands-it.md) · **DE**
 
-[Benutzerhandbuch](user-guide-de.md) · [Menüübersicht](menu-map-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
+[Benutzerhandbuch](user-guide-de.md) · [Menüübersicht](menu-map-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md) · [Versionshinweise](release-5.5.0-de.md)
+
+
+Die Voreinstellung ist **Auto**, sofern das Profil keinen anderen Modus vorgibt. Enthält `TERM` den Wert `256`, `direct` oder `truecolor`, wählt Auto **256 Colours**. Andernfalls gilt **ANSI 16**. Falls die Farben in PuTTY oder KiTTY anders als erwartet aussehen, wähle **Menu → Personalisation → Appearance → Colour mode → ANSI 16** oder gib `/matrix colours 16` ein. Die Änderung wirkt sofort, ohne Irssi neu zu starten oder die IRC-Verbindung zu trennen.
+
+`/matrix colours` zeigt den aktuellen Modus. `/matrix colours 256` stellt die erweiterte Palette wieder her. `/matrix colours auto` wertet `TERM` aus Sicht von Irssi aus, auch in GNU Screen. Die Wahl gilt für die gesamte Sitzung. ANSI 16 nutzt die Palette des Terminals. Die genauen Farbtöne hängen von dessen Einstellungen ab.
+
+Beim ersten Wechsel zu ANSI 16 wählt MATRIX die nächstliegenden normalen oder hellen Farben. Jede Palette speichert Stil und Farben getrennt. Bei schmaler Seitenleiste heißt die Option Mode. `[x]` kennzeichnet die Auswahl. Erstelle mit **Save As** ein Profil. Nutze danach **Save Matrix** oder **Auto Save**. Der Irssi-Befehl `/save` allein speichert kein MATRIX-Profil.
 
 Führe die Befehle in Irssi mit deinen Zielen aus. `/matrixhelp`, `/matrix help` und Menu → System → Help geben sechs Projektlinks aus. Prüfe bei Bedarf das Statusfenster.
 
@@ -38,7 +45,7 @@ Führe die Befehle in Irssi mit deinen Zielen aus. `/matrixhelp`, `/matrix help`
 | `/matrixmouse status` · `/matrixmouse on` · `/matrixmouse off` · `/matrixmouse precise` · `/matrixmouse offset 0` | Maussteuerung und Ausrichtung |
 | `/matrixmousexterm` · `/matrixmousesgr` | Interne Mausbefehle. Nicht manuell belegen |
 | `/matrixformats` | Uhr, Eingabezeile und Formate erneut anwenden |
-| `/matrix style dark` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Stil und Terminalfarben |
+| `/matrix style dark` · `/matrix colours` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Stil und Terminalfarben |
 | `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Übergänge und Dauer in ms (180–900) |
 | `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Effekte und Eingabe in Screen |
 | `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Animation und Tippblitz in ms (20–120) |

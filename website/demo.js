@@ -420,7 +420,7 @@
    let panelName='',offset=0;
    const rooms=state.rooms;
    if(scene===0){
-     rooms[0].messages=[['*','MATRIX 5.4.0 FINAL · Irssi'],...intro.slice(0,11+Math.floor(step/2))];
+     rooms[0].messages=[['*','MATRIX 5.5.0 FINAL · Irssi'],...intro.slice(0,11+Math.floor(step/2))];
    }else if(scene===1){
      rooms[1].messages=[['JOIN','mxl'],...rooms[1].messages,...intro.slice(5,5+step)];
      state.id=step>=5?3:1;

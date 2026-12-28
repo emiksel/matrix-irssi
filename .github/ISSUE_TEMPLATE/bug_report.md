@@ -20,10 +20,10 @@ Give the menu path, command or mouse sequence. For sidebar problems include the 
 
 ## Environment
 
-- MATRIX version (e.g. 5.4.0 FINAL), previous working version and Irssi version:
+- MATRIX version (e.g. 5.5.0 FINAL), previous working version and Irssi version:
 - OS and terminal emulator:
 - GNU Screen version, if used:
-- Terminal size and colour mode:
+- Terminal size, `TERM` and output of `/matrix colours`:
 - Other interface scripts:
 - Relevant output from `/matrix doctor`:
 

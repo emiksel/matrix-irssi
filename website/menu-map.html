@@ -1,250 +1,146 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menu map · MATRIX 5.4.0 for Irssi</title><meta name="description" content="One sidebar for all your networks, conversations and reminders in Irssi."><link rel="canonical" href="https://matrixirc.org/menu-map.html"><link rel="alternate" hreflang="en" href="https://matrixirc.org/menu-map.html"><link rel="alternate" hreflang="pl" href="https://matrixirc.org/menu-map-pl.html"><link rel="alternate" hreflang="it" href="https://matrixirc.org/menu-map-it.html"><link rel="alternate" hreflang="de" href="https://matrixirc.org/menu-map-de.html"><link rel="icon" href="assets/favicon.svg"><meta property="og:title" content="Menu map · MATRIX 5.4.0 for Irssi"><meta property="og:description" content="One sidebar for all your networks, conversations and reminders in Irssi."><meta property="og:url" content="https://matrixirc.org/menu-map.html"><meta property="og:image" content="https://matrixirc.org/assets/social.jpg"><meta name="theme-color" content="#070b0a"><link rel="stylesheet" href="styles.css?v=540"><link rel="stylesheet" href="docs.css?v=540"><script src="site.js?v=540" defer></script></head>
-<body><header><div class="wrap top"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg" width="31" height="25">MATRIX <small>for Irssi</small></a><nav><a href="index.html#demo">Live demo</a><a href="user-guide.html">User guide</a><a href="menu-map.html" aria-current="page">Menu map</a><a href="commands.html">Commands</a></nav><div class="toplinks"><label><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20"/></svg><select id="lang" aria-label="Language"><option value="menu-map.html" selected>EN</option><option value="menu-map-pl.html" >PL</option><option value="menu-map-it.html" >IT</option><option value="menu-map-de.html" >DE</option></select></label><a href="https://github.matrixirc.org" class="gh">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div></div></header><main class="wrap manual" id="top"><aside><input type="search" id="search" aria-label="Find an option or command" placeholder="Find an option or command"><div id="counter" data-label="Matching sections" role="status"></div><details open><summary>Contents</summary><nav id="toc"><a href="#menu">Menu</a><a href="#i-channel">[i] · Channel</a><a href="#nickname-inbox-reminder-privacy">Nickname · Inbox · REMINDER · Privacy</a></nav></details></aside><article><div><h1 id="matrix-5.4.0-final-menu-map">MATRIX 5.4.0 FINAL · Menu map</h1>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menu map · MATRIX 5.5.0 FINAL for Irssi</title><meta name="description" content="One sidebar for all your networks, conversations and reminders in Irssi."><link rel="canonical" href="https://matrixirc.org/menu-map.html"><link rel="alternate" hreflang="en" href="https://matrixirc.org/menu-map.html"><link rel="alternate" hreflang="pl" href="https://matrixirc.org/menu-map-pl.html"><link rel="alternate" hreflang="it" href="https://matrixirc.org/menu-map-it.html"><link rel="alternate" hreflang="de" href="https://matrixirc.org/menu-map-de.html"><link rel="icon" href="assets/favicon.svg"><meta property="og:title" content="Menu map · MATRIX 5.5.0 FINAL for Irssi"><meta property="og:description" content="One sidebar for all your networks, conversations and reminders in Irssi."><meta property="og:url" content="https://matrixirc.org/menu-map.html"><meta property="og:image" content="https://matrixirc.org/assets/social.jpg"><meta name="theme-color" content="#070b0a"><link rel="stylesheet" href="styles.css?v=550"><link rel="stylesheet" href="docs.css?v=550"><script src="site.js?v=550" defer></script></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg" width="31" height="25">MATRIX <small>for Irssi</small></a><nav><a href="index.html#demo">Live demo</a><a href="user-guide.html">User guide</a><a href="menu-map.html" aria-current="page">Menu map</a><a href="commands.html">Commands</a></nav><div class="toplinks"><label><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20"/></svg><select id="lang" aria-label="Language"><option value="menu-map.html" selected>EN</option><option value="menu-map-pl.html" >PL</option><option value="menu-map-it.html" >IT</option><option value="menu-map-de.html" >DE</option></select></label><a href="https://github.matrixirc.org" class="gh">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M6 6h12v12"/></svg></a></div></div></header><main class="wrap manual" id="top"><aside><input type="search" id="search" aria-label="Find an option or command" placeholder="Find an option or command"><div id="counter" data-label="Matching sections" role="status"></div><details open><summary>Contents</summary><nav id="toc"><a href="#menu">Menu</a><a href="#i--channel">[i] · Channel</a><a href="#nickname--inbox--reminder--privacy">Nickname · Inbox · REMINDER · Privacy</a></nav></details></aside><article><div><h1 id="matrix-550-final--menu-map">MATRIX 5.5.0 FINAL · Menu map</h1>
 <p><strong>EN</strong> · <a href="menu-map-pl.html">PL</a> · <a href="menu-map-it.html">IT</a> · <a href="menu-map-de.html">DE</a></p>
-<p><a href="user-guide.html">User guide</a> · <a href="commands.html">Commands</a> · <a href="https://matrixirc.org/">MATRIX</a> · <a href="https://github.com/emiksel/matrix-irssi">GitHub</a> · <a href="https://roadmap.matrixirc.org">Roadmap</a></p>
+<p><a href="user-guide.html">User guide</a> · <a href="commands.html">Commands</a> · <a href="https://matrixirc.org/">MATRIX</a> · <a href="https://github.com/emiksel/matrix-irssi">GitHub</a> · <a href="https://github.com/emiksel/matrix-irssi/blob/v5.5.0/docs/roadmap.md">Roadmap</a> · <a href="https://github.com/emiksel/matrix-irssi/blob/v5.5.0/docs/source-map.md">Source map</a></p>
 <p>The arrow marks the active window. Open [i] on a channel. Menu holds global preferences. REMINDER appears at bottom left and Privacy at bottom right of the sidebar. On small terminals follow Prev and Next. Widen the terminal if a panel disappears.</p>
 <p>Section titles group the controls. Click the entries beneath them. Access depends on the network, privileges and terminal size.</p>
+<p>MATRIX starts in <strong>Auto</strong> unless a profile specifies a mode. Auto selects <strong>256 Colours</strong> when <code>TERM</code> contains <code>256</code>, <code>direct</code> or <code>truecolor</code>. Otherwise it selects <strong>ANSI 16</strong>. If shades look wrong in PuTTY or KiTTY, choose <strong>Menu → Personalisation → Appearance → Colour mode → ANSI 16</strong> or type <code>/matrix colours 16</code>. The change takes effect immediately, without restarting Irssi or reconnecting to IRC.</p>
+<p>Appearance groups the style, colour mode and cursor. Sidebar now separates Network brackets, Status brackets, Channel separator and Selection lines from Dividers. On narrow panels the labels shorten to Network [], Status [], Channel / and Selection. Back returns to the previous menu page.</p>
+<p>Nicklist groups display, order, width and rank colours. Select Activity under Nick order to reveal Activity limit and Activity timeout. Needs Screen indicates that the embedded list needs GNU Screen. FIFO has separate controls. Nicknames holds My nick colour, alignment and the WHOIS destination.</p>
 <h2 id="menu">Menu</h2>
 <ul>
 <li><strong>PERSONALISATION</strong>
 <ul>
-<li>Appearance
+<li><a href="user-guide.html#menu-appearance">Appearance</a>
 <ul>
-<li>Style · classic / neon / ice / amber / pink / violet / white / dark / minimal</li>
-<li>Colours · auto / 16 / 256</li>
+<li>Style · Classic / Neon / Ice / Amber / Pink / Violet / White / Dark / Minimal</li>
+<li>Colour mode · <strong>Auto</strong> / ANSI 16 / 256 Colours</li>
+<li><strong>CURSOR</strong>
+<ul>
+<li>Shape · Block / Underscore</li>
+<li>Colour</li>
+</ul></li>
+</ul></li>
+<li><a href="user-guide.html#menu-sidebar">Sidebar</a>
+<ul>
+<li>Controls · Full / Off</li>
+<li>Accents · On / Off</li>
+<li>Blink numbers · On / Off</li>
+<li>Confirm close · On / Off</li>
+<li><strong>NETWORKS</strong>
+<ul>
+<li>Network</li>
+<li>Network brackets</li>
+<li>Status</li>
+<li>Status brackets</li>
+<li>Channel separator</li>
+</ul></li>
+<li><strong>CHANNELS</strong>
+<ul>
+<li>Active channel</li>
+<li>Active arrow</li>
+<li>Channel names</li>
+<li>Channel numbers</li>
+</ul></li>
+<li><strong>ACTIVITY</strong>
+<ul>
+<li>Unread</li>
+<li>Mentions</li>
+<li>Private messages</li>
+<li>Blink colour</li>
+</ul></li>
+<li><strong>PANEL</strong>
+<ul>
+<li>Controls colour</li>
+<li>Dividers</li>
+<li>Selection lines</li>
+<li>Menu</li>
+<li>Privacy</li>
+</ul></li>
+</ul></li>
+<li><a href="user-guide.html#menu-list-options">Nicklist</a>
+<ul>
+<li>Display · Screen / Off / Needs Screen / FIFO</li>
+<li>Nick order · Rank / Activity</li>
+<li><strong>ACTIVITY</strong>
+<ul>
+<li>Activity limit · 5 / 10 / 15 / 20</li>
+<li>Activity timeout · 5 / 10 / 15 / 30 / 60 min</li>
+</ul></li>
+<li><strong>WIDTH</strong>
+<ul>
+<li>Auto width · On / Off</li>
+<li>Minimum / Fixed width · 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32</li>
+<li>Maximum · 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80</li>
+</ul></li>
+<li><strong>COLOURS</strong>
+<ul>
+<li>Nick colours</li>
+<li>Activity</li>
+<li>My nick</li>
+</ul></li>
+<li><strong>RANK COLOURS</strong>
+<ul>
+<li>@ Operator</li>
+<li>% Halfop</li>
+<li><ul>
+<li>Voice</li>
+</ul></li>
+<li>Normal</li>
+</ul></li>
+</ul></li>
+<li><a href="user-guide.html#menu-nicknames">Nicknames</a>
+<ul>
+<li>Nick colours</li>
+<li>My nick colour</li>
+<li>Nick align · Left / Right</li>
+<li>WHOIS · Status / Active</li>
+</ul></li>
+<li><a href="user-guide.html#menu-effects">Effects</a>
+<ul>
+<li>Motion · On / Off</li>
+<li><strong>CHANNEL EFFECTS</strong>
+<ul>
+<li>Mode · Rain / Stars / Off</li>
+<li>Rain → Colour / Speed / Density</li>
+<li>Stars → Colour / Brightness / Frequency / Twinkle speed / Star density</li>
+</ul></li>
+<li><strong>WINDOW TRANSITIONS</strong>
+<ul>
+<li>Mode · Window / Join / Off</li>
+<li>Colour</li>
+<li>Duration · 180 / 250 / 360 / 500 / 700 / 900 ms</li>
+</ul></li>
+<li><strong>TYPING EFFECTS</strong>
+<ul>
+<li>Enabled · On / Off</li>
+<li>Colour</li>
+<li>Flash time · 20 / 35 / 50 / 80 / 100 / 120 ms</li>
+</ul></li>
+<li>GNU Screen → Transitions / Typing FX</li>
+</ul></li>
+<li><a href="user-guide.html#menu-colour-settings">Colour settings</a>
+<ul>
 <li><strong>CLOCK</strong>
 <ul>
-<li>Format · on / off</li>
+<li>Format · HH:MM:SS / HH:MM</li>
 <li>Colour</li>
 </ul></li>
 <li><strong>INFO BAR</strong>
 <ul>
-<li>Colour</li>
-</ul></li>
-<li><strong>CURSOR</strong>
-<ul>
-<li>Shape · block / underscore</li>
-</ul></li>
-</ul></li>
-<li>Colour settings
-<ul>
-<li><strong>THEME</strong>
-<ul>
-<li>Style · classic / neon / ice / amber / pink / violet / white / dark / minimal</li>
-<li>Colour mode · auto / 16 / 256</li>
+<li>Bar colour</li>
+<li>Network / Channel / PM / Mentions / Last</li>
 </ul></li>
 <li><strong>CHAT</strong>
 <ul>
-<li>Messages
-<ul>
-<li>My nick</li>
-<li>My messages</li>
-<li>Messages</li>
-<li>Mentions</li>
-<li>Private messages</li>
-<li>Actions</li>
+<li><a href="user-guide.html#menu-chat-colours">Messages</a> → My messages / Messages / Mentions / Private messages / Actions</li>
+<li><a href="user-guide.html#menu-chat-events">Events</a> → Join / Part / Quit / Nick changes / Topic / Modes / Kick / Ban / New messages</li>
+<li><a href="user-guide.html#menu-chat-details">Event details</a> → Nickname / Ident@Host / JOIN Ident@Host / PART Ident@Host / QUIT Ident@Host / Brackets / Reason</li>
 </ul></li>
-<li>Events · <a href="user-guide.html#ch-19">Chat events</a>
+<li><strong>INPUT</strong>
 <ul>
-<li><strong>EVENT COLOURS</strong>
-<ul>
-<li>Join</li>
-<li>Part</li>
-<li>Quit</li>
-<li>Nick changes</li>
-<li>Topic</li>
-<li>Modes</li>
-<li>Kick / Ban</li>
-<li>New messages</li>
-</ul></li>
-<li><strong>EVENT DETAILS</strong>
-<ul>
-<li>Nickname</li>
-<li>Ident@Host</li>
-<li>JOIN Ident@Host</li>
-<li>PART Ident@Host</li>
-<li>QUIT Ident@Host</li>
-<li>Brackets</li>
-<li>Reason</li>
-</ul></li>
-</ul></li>
-<li>Nick colours</li>
-<li>Clock</li>
-</ul></li>
-<li><strong>PANELS</strong>
-<ul>
-<li>Sidebar · <a href="user-guide.html#ch-18">Colour settings</a>
-<ul>
-<li><strong>NETWORKS</strong>
-<ul>
-<li>Network</li>
-<li>Status</li>
-</ul></li>
-<li><strong>CHANNELS</strong>
-<ul>
-<li>Active channel</li>
-<li>Active arrow</li>
-<li>Channel names</li>
-<li>Channel numbers</li>
-</ul></li>
-<li><strong>ACTIVITY</strong>
-<ul>
-<li>Unread</li>
-<li>Mentions</li>
-<li>Private messages</li>
-<li>Blink colour</li>
-</ul></li>
-<li><strong>PANEL</strong>
-<ul>
-<li>Controls</li>
-<li>Dividers</li>
-<li>Menu</li>
-<li>Privacy</li>
-</ul></li>
-</ul></li>
-<li>Nicklist
-<ul>
-<li>Colours</li>
-<li>Rank colours
-<ul>
-<li>@ Operator</li>
-<li>Halfop</li>
-<li><ul>
-<li>Voice</li>
-</ul></li>
-<li>Normal</li>
-</ul></li>
-<li>Activity</li>
-<li>My nick</li>
-</ul></li>
-<li>Info bar
-<ul>
-<li>Bar colour</li>
-<li><strong>DETAILS</strong>
-<ul>
-<li>Network</li>
-<li>Channel</li>
-<li>PM</li>
-<li>Mentions</li>
-<li>Last</li>
-</ul></li>
-</ul></li>
-<li>Cursor &amp; Input
-<ul>
-<li>Cursor</li>
 <li>Prompt</li>
 <li>Input text</li>
-<li>Typing FX</li>
-</ul></li>
-</ul></li>
-<li><strong>EFFECTS</strong>
-<ul>
-<li>Rain</li>
-<li>Stars</li>
-<li>Windows</li>
-<li>Typing FX</li>
-</ul></li>
-</ul></li>
-<li>Sidebar · <a href="user-guide.html#ch-07">Mouse controls</a>
-<ul>
-<li>Colours · <a href="user-guide.html#ch-18">Colour settings</a>
-<ul>
-<li><strong>NETWORKS</strong>
-<ul>
-<li>Network</li>
-<li>Status</li>
-</ul></li>
-<li><strong>CHANNELS</strong>
-<ul>
-<li>Active channel</li>
-<li>Active arrow</li>
-<li>Channel names</li>
-<li>Channel numbers</li>
-</ul></li>
-<li><strong>ACTIVITY</strong>
-<ul>
-<li>Unread</li>
-<li>Mentions</li>
-<li>Private messages</li>
-<li>Blink colour</li>
-</ul></li>
-<li><strong>PANEL</strong>
-<ul>
-<li>Controls</li>
-<li>Dividers</li>
-<li>Menu</li>
-<li>Privacy</li>
-</ul></li>
-</ul></li>
-<li>Controls · full / off</li>
-<li>Accents · on / off</li>
-<li>Blink numbers · on / off</li>
-<li>Confirm close · on / off</li>
-</ul></li>
-<li>Nicknames · <a href="user-guide.html#ch-14">Nicklist</a>
-<ul>
-<li>Nick colours</li>
-<li>Nick align · left / right</li>
-<li>WHOIS · status / active</li>
-</ul></li>
-<li>Nicklist · <a href="user-guide.html#ch-14">Nicklist</a>
-<ul>
-<li>Colours</li>
-<li>Rank colours
-<ul>
-<li>@ Operator</li>
-<li>Halfop</li>
-<li><ul>
-<li>Voice</li>
-</ul></li>
-<li>Normal</li>
-</ul></li>
-<li>Nick order · rank / activity</li>
-<li>Activity limit · 5 / 10 / 15 / 20</li>
-<li>Activity timeout · 5 / 10 / 15 / 30 / 60</li>
-<li><strong>WIDTH</strong>
-<ul>
-<li>Auto width · on / off</li>
-<li>Minimum / Fixed width · 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32</li>
-<li>Maximum · 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80</li>
-</ul></li>
-</ul></li>
-<li>Effects · <a href="user-guide.html#ch-21">Styles and effects</a>
-<ul>
-<li><strong>ANIMATION</strong>
-<ul>
-<li>Motion · on / off</li>
-<li>Channel FX · <a href="user-guide.html#ch-21">Styles and effects</a>
-<ul>
-<li>Mode · rain / stars / off</li>
-<li>Rain
-<ul>
-<li>Colour</li>
-<li>Speed · slow / normal / fast</li>
-<li>Density · light / normal / heavy</li>
-</ul></li>
-<li>Stars
-<ul>
-<li>Colour</li>
-<li>Brightness · normal / soft / bright</li>
-<li>Frequency · normal / rare / often</li>
-<li>Twinkle speed · normal / slow / fast</li>
-<li>Star density · normal / light / heavy</li>
-</ul></li>
-</ul></li>
-<li>Privacy FX · rain / stars / off</li>
-</ul></li>
-<li><strong>WINDOWS</strong>
-<ul>
-<li>Transitions · window / join / off</li>
-<li>Colour</li>
-<li>Duration · 180 / 250 / 360 / 500 / 700 / 900</li>
-</ul></li>
-<li><strong>KEYBOARD</strong>
-<ul>
-<li>Typing FX · on / off</li>
-<li>Colour</li>
-<li>Flash time · 20 / 35 / 50 / 80 / 100 / 120</li>
 </ul></li>
 </ul></li>
 </ul></li>
@@ -270,7 +166,7 @@
 <li>Time</li>
 <li>Save note</li>
 <li>Cancel</li>
-<li>Zone</li>
+<li>Zone · Local / UTC / Europe/London</li>
 <li>Alert colour</li>
 <li>Close</li>
 </ul></li>
@@ -282,8 +178,6 @@
 <li>Show Netsplit</li>
 <li>Reset to global</li>
 </ul></li>
-<li>Close read PMs · cancel / close</li>
-<li>Close all PMs · cancel / close</li>
 <li>Msg Guard · <a href="user-guide.html#ch-25">Message Guard</a>
 <ul>
 <li>Protection</li>
@@ -292,10 +186,12 @@
 <li>Unlock</li>
 <li>Purge PMs</li>
 </ul></li>
+<li>Close read PMs · cancel / close</li>
+<li>Close all PMs · cancel / close</li>
 </ul></li>
 <li><strong>AUTOMATION</strong>
 <ul>
-<li>Privacy · <a href="user-guide.html#ch-24">Automation</a>
+<li><a href="user-guide.html#menu-privacy-options">Privacy</a> · <a href="user-guide.html#ch-24">Automation</a>
 <ul>
 <li><strong>PRIVACY</strong>
 <ul>
@@ -306,6 +202,12 @@
 <ul>
 <li>Privacy Timer · off / 5 / 10 / 15 / 30 / 60</li>
 <li>Auto Privacy · off / 5 / 10 / 15 / 30 / 60</li>
+</ul></li>
+<li><strong>APPEARANCE</strong>
+<ul>
+<li>Rain → Colour / Speed / Density</li>
+<li>Stars → Colour / Brightness / Frequency / Twinkle speed / Star density</li>
+<li>Clock → Format / Colour / Date colour</li>
 </ul></li>
 <li><strong>STATUS</strong>
 <ul>
@@ -344,6 +246,11 @@
 </ul></li>
 <li><strong>SYSTEM</strong>
 <ul>
+<li>GNU Screen · <a href="user-guide.html#ch-28">GNU Screen</a>
+<ul>
+<li>Transitions · on / off</li>
+<li>Typing FX · on / off</li>
+</ul></li>
 <li>Logs · <a href="user-guide.html#ch-26">Logging</a>
 <ul>
 <li>Logging</li>
@@ -355,12 +262,6 @@
 <li>Rotation</li>
 <li>Retention</li>
 <li>Log details</li>
-</ul></li>
-<li>GNU Screen · <a href="user-guide.html#ch-28">GNU Screen</a>
-<ul>
-<li>Nicklist · screen / off</li>
-<li>Transitions · on / off</li>
-<li>Typing FX · on / off</li>
 </ul></li>
 <li>Help · <a href="user-guide.html#ch-29">Command reference</a></li>
 </ul></li>
@@ -379,7 +280,7 @@
 </ul></li>
 </ul></li>
 </ul>
-<h2 id="i-channel">[i] · Channel</h2>
+<h2 id="i--channel">[i] · Channel</h2>
 <p>Select a joined channel, then [i] at top left. The first page contains the local switches, modes, settings, access lists, overview and event filters. Scroll for lower sections. Check the network and channel before confirming.</p>
 <ul>
 <li><strong>MATRIX CONTROLS</strong> · <a href="user-guide.html#ch-17">Hide, Park, Mute</a>
@@ -411,10 +312,9 @@
 <li>Show JOIN / Show PART / Show QUIT / Show Netsplit / Show all events</li>
 </ul></li>
 </ul>
-<h2 id="nickname-inbox-reminder-privacy">Nickname · Inbox · REMINDER · Privacy</h2>
+<h2 id="nickname--inbox--reminder--privacy">Nickname · Inbox · REMINDER · Privacy</h2>
 <p>Use Nicklist → Nick order → Activity to rank recent speakers. Adjust Activity limit and Activity timeout. Repeat <code>/findnick ali</code> to cycle through matches. On a chat author or a Screen nickname, double click for a PM or right click for actions.</p>
 <p>Select Menu → Messages → Inbox or <code>/inbox</code>. Click a preview to go to the right conversation. <code>/matrix next</code> goes to the next alert. <code>/matrix unread</code> includes ordinary unread channels.</p>
 <p>Open Menu → Messages → Notes → + Add note. Type at Note &gt; on the bottom line. Leave Reminder OFF for plain text or turn it ON, check Zone and fill Date (DD/MM/YYYY) and Time (HH:MM). Choose Save note. Select a saved row to reveal Edit and Delete. Delete note confirms removal. Alert colour changes the bottom-left reminder. Click REMINDER and OK to keep the note and stop the alert. Notes are local and shared across networks in this Irssi directory. A deadline missed while offline appears on the next load.</p>
 <p>Click Privacy OFF to mask the view. Click Privacy ON to restore it. While masked, submissions are blocked. Input, the clock and network totals can remain visible. Enabled logging continues. Reminders wait until unlock. Use a session lock as well when leaving a device unattended.</p>
-<p><a href="user-guide.html#menu-home">Option index</a></p>
-</div><a href="#top" id="up">↑ Back to top</a></article></main><footer><div class="wrap"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg" width="31" height="25">MATRIX <small>for Irssi</small></a><div class="low"><a href="https://docs.matrixirc.org">Documentation</a><a href="https://roadmap.matrixirc.org">Roadmap</a><a href="https://issues.matrixirc.org">Report an issue</a><a href="assets/GPL-2.0.txt">GPLv2</a><a href="https://github.com/emiksel">mxl ↗</a></div></div></footer></body></html>
+<p><a href="user-guide.html#menu-home">Option index</a></p></div><a href="#top" id="up">↑ Back to top</a></article></main><footer><div class="wrap"><a class="brand" href="index.html"><img alt="" src="assets/mark.svg" width="31" height="25">MATRIX <small>for Irssi</small></a><div class="low"><a href="https://docs.matrixirc.org">Documentation</a><a href="https://roadmap.matrixirc.org">Roadmap</a><a href="https://issues.matrixirc.org">Report an issue</a><a href="assets/GPL-2.0.txt">GPLv2</a><a href="https://github.com/emiksel">mxl ↗</a></div></div></footer></body></html>

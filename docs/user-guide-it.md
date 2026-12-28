@@ -1,8 +1,8 @@
-# MATRIX 5.4.0 FINAL · Guida utente
+# MATRIX 5.5.0 FINAL · Guida utente
 
 [EN](user-guide.md) · [PL](user-guide-pl.md) · **IT** · [DE](user-guide-de.md)
 
-[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
+[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.5.0-it.md)
 
 
 
@@ -62,15 +62,15 @@ Usa Irssi con Perl e un terminale UTF-8 che trasmetta gli eventi del mouse. GNU 
 Esegui i comandi della shell in una cartella vuota. Verifica la somma prima di installare. Carica lo script in Irssi e controlla la diagnostica. Attiva l’avvio automatico dopo una prova manuale riuscita.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.4.0/matrix-5.4.0.pl
-printf '%s\n' '754ed257ad88fad132e0b17b1f685100147adcbbea5d2c850c9e8f292a5167f1  matrix-5.4.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.5.0/matrix-5.5.0.pl &&
+printf '%s\n' '371ac395b3483f121de9f19b8ee3f536d85c5d3b44352d5980da12a22051e10d  matrix-5.5.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.5.0.pl "$HOME/.irssi/scripts/matrix-5.5.0.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.4.0.pl
+/script load matrix-5.5.0.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -79,7 +79,7 @@ install -Dm644 matrix-5.4.0.pl "$HOME/.irssi/scripts/matrix-5.4.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.4.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.0.pl"
+ln -s ../matrix-5.5.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.5.0.pl"
 ```
 
 <a name="ch-04"></a>
@@ -88,11 +88,15 @@ ln -s ../matrix-5.4.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.4.0.pl"
 
 Crea una copia privata della configurazione, degli script e di `~/.irssi/matrix/`. Identifica la versione con `/script list`, scaricala con `/script unload NOME` e togli il vecchio collegamento da autorun. Lascia attiva una sola copia. Ripeti l’installazione, carica il profilo e verifica freccia e avvisi. Se ripristini la vecchia versione evita di sovrascrivere il profilo nuovo.
 
+Salva tutta la directory `~/.irssi/matrix/`, inclusi `profile-ansi16.json` e `notes-ansi16.json` se presenti. Le modalità colore salvate restano attive. I profili precedenti ereditano le impostazioni Privacy mancanti dagli effetti esistenti. Prova un nuovo profilo prima di sostituire quello abituale.
+
 <a name="ch-05"></a>
 
 ## 5. Prima sessione
 
 Connettiti come al solito, entra in un canale di prova e apri Menu o digita `/matrix menu`. Scegli Appearance → Style, salva con Save As e chiudi con [x] o `/matrix menu off`.
+
+La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
 
 <a name="ch-06"></a>
 
@@ -117,6 +121,8 @@ Alt+↑ e Alt+↓ cambiano canale, Alt+← e Alt+→ scorrono le chat private. S
 ## 9. Reti e canali
 
 Usa [−] per comprimere una rete. [+] segnala menzioni e messaggi privati in attesa. Espandere la rete conserva lo stato di lettura. Distingui i nomi uguali con `/matrixfind IRCnet/#linux`.
+
+Con `matrix_order_autosave` attivo, un trascinamento o un annullamento pianifica il salvataggio 1,1 secondi dopo l’ultima modifica. Privacy e gli editor dei canali o delle note lo rimandano. Lo script tenta il salvataggio quando esci o lo scarichi dalla memoria. Una chiusura forzata può perdere l’ultima modifica.
 
 <a name="ch-10"></a>
 
@@ -154,6 +160,8 @@ Apri Channel Overview → Information per argomento e conteggi. People distingue
 
 Nicklist → Nick order → Activity mostra gli utenti attivi di recente. Regola Activity limit e Activity timeout. Ripeti `/findnick ali` per scorrere i risultati. Doppio clic su un autore o nick in Screen per il privato, clic destro per le azioni.
 
+Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli Activity in Nick order per vedere Activity limit e Activity timeout. Needs Screen indica che la lista integrata richiede GNU Screen. FIFO ha comandi separati. Nicknames contiene My nick colour, allineamento e destinazione WHOIS.
+
 <a name="ch-15"></a>
 
 ## 15. Messaggi privati
@@ -176,7 +184,15 @@ In [i] Hide nasconde nome e argomento, Park fissa il canale e Mute silenzia gli 
 
 ## 18. Impostazioni dei colori
 
-Scegli prima Style, poi personalizza. Colour settings → Sidebar → Active arrow modifica solo la freccia. Active channel usa un colore separato. Default annulla una scelta manuale. Salva il risultato con Save As.
+Scegli prima Style, poi personalizza. Menu → Sidebar → Active arrow modifica solo la freccia. Active channel usa un colore separato. Default annulla una scelta manuale. Salva il risultato con Save As.
+
+Controlla la modalità con `/matrix colours`. `/matrix colours 256` ripristina la tavolozza estesa. `/matrix colours auto` si basa sul valore di `TERM` visto da Irssi, anche in GNU Screen. La scelta vale per tutta la sessione. ANSI 16 usa i colori del terminale, quindi le tonalità dipendono dalla sua configurazione.
+
+Al primo passaggio ad ANSI 16, MATRIX sceglie i colori di base o luminosi più vicini. Ogni tavolozza conserva stile e colori propri. Nelle barre strette cerca Mode. Il segno `[x]` indica la scelta attiva. Usa **Save As** per creare un profilo, poi **Save Matrix** o **Auto Save** per le modifiche. Il solo `/save` di Irssi non salva il profilo MATRIX.
+
+Appearance riunisce stile, modalità colore e cursore. In Sidebar puoi regolare separatamente Network brackets, Status brackets, Channel separator e Selection lines. Dividers controlla la linea verticale. Nelle barre strette cerca Network [], Status [], Channel / e Selection. Back riapre la pagina precedente.
+
+In Colour settings, CLOCK → Colour cambia il colore degli orari nei canali e nelle conversazioni private. INFO BAR, Messages, Events, Event details e INPUT hanno controlli dedicati. L’indice mostra le scelte per 256 colori. ANSI 16 offre da `c0` a `c15` e le opzioni automatiche o ereditate disponibili.
 
 <a name="ch-19"></a>
 
@@ -196,7 +212,7 @@ Per nascondere JOIN ovunque tranne in una stanza, disattiva Show JOIN a livello 
 
 ## 21. Stili ed effetti
 
-Scegli fra Classic, Neon, Ice, Amber, Pink, Violet, White, Dark e Minimal. Riselezionare uno stile azzera i colori personalizzati della tavolozza. Effects → Channel FX offre Rain, Stars e Off. Minimal sospende le animazioni. `/matrix motion off` ferma il movimento e mantiene l’interfaccia.
+Scegli fra Classic, Neon, Ice, Amber, Pink, Violet, White, Dark e Minimal. Riselezionare uno stile azzera i colori personalizzati della tavolozza. Effects → CHANNEL EFFECTS → Mode offre Rain, Stars e Off. Minimal sospende le animazioni. `/matrix motion off` ferma il movimento e mantiene l’interfaccia.
 
 <a name="ch-22"></a>
 
@@ -206,7 +222,7 @@ Apri Menu → Messages → Notes → + Add note. Scrivi in basso dopo Note >. La
 
 Inserisci una riga di testo semplice, fino a 510 byte UTF-8. Ctrl+G annulla la modifica. Cancella un campo data o ora errato con Ctrl+U. Scegli un orario futuro. Se con il cambio dell’ora un orario si ripete o non esiste, scegli un’altra ora oppure usa UTC.
 
-Zone alterna Europe/London, Local e UTC. Local segue l’orologio del sistema che esegue Irssi. Il cambio di fuso modifica l’ora visualizzata mantenendo la scadenza. Prova con “Riavvio del server di prova” fra due minuti. Attendi REMINDER, seleziona OK e verifica che la nota resti in Notes.
+I nuovi blocchi note usano **Local**, il fuso orario del processo Irssi. Zone scorre Local → UTC → Europe/London. I fusi salvati e le scadenze restano invariati. Il colore dell’avviso viene salvato subito per ciascuna tavolozza e condiviso tra i profili.
 
 `Menu → Messages → Notes → + Add note → Note > → Reminder ON → Date → Time → Save note`
 
@@ -215,6 +231,10 @@ Zone alterna Europe/London, Local e UTC. Local segue l’orologio del sistema ch
 ## 23. Privacy
 
 Clicca Privacy OFF per coprire lo schermo e Privacy ON per tornare. L’invio è bloccato. Testo digitato, orologio e totali di rete possono restare visibili. I log attivi continuano. Gli avvisi attendono lo sblocco. Blocca anche la sessione quando lasci il dispositivo.
+
+**Menu → Automation → Privacy** offre impostazioni separate per Rain, Stars e Clock. Velocità, densità, luminosità e frequenza dei bagliori sono indipendenti dagli effetti della chat. Scegli il formato dell’ora e colori distinti per ora e data. Con Effect Off la conversazione resta coperta.
+
+All’uscita da Privacy ritrovi i messaggi più recenti o il punto di lettura, anche nelle righe a capo e dopo `/clear`. Se scegli un canale entro due secondi, il cambio di finestra e l’inizio di Window avvengono nello stesso aggiornamento. Una menzione non letta ha priorità. La durata impostata rimane invariata.
 
 <a name="ch-24"></a>
 
@@ -229,6 +249,8 @@ Per una sola pausa usa `/matrix privacy timer 10`. Annulla il conto alla rovesci
 ## 25. Protezione messaggi
 
 Prima di modificare la protezione controlla Messages → Msg Guard → Status. Unlock rimuove i blocchi temporanei. CTCP offre Off, Limit, Strict e Block. Purge PMs chiude anche le chat private non lette su tutte le reti.
+
+I NOTICE riconosciuti come provenienti da un server passano a Irssi prima dell’aggiornamento dei contatori PRV-GUARD. Restano attivi i limiti PM, NOTICE e CTCP per gli utenti e le regole di esclusione di Irssi. Status seleziona il server della rete nella finestra condivisa 1.
 
 <a name="ch-26"></a>
 
@@ -247,6 +269,8 @@ Save As crea un profilo, Save Matrix aggiorna quello attivo. Controlla Load Matr
 ## 28. GNU Screen
 
 Avvia Irssi in GNU Screen ed esegui `/nicklist screen`. Dopo un ridimensionamento prova `/nicklist screensize`. Le opzioni Screen dipendono dall’ambiente. Con un lettore FIFO separato usa `/nicklist fifo`. Disattiva la lista con `/nicklist off`.
+
+La lista dei nick si ripristina più rapidamente dopo un ridimensionamento in GNU Screen. Le aree cliccabili restano allineate anche in elenchi di canali larghi. Il cambio di tavolozza annulla un gesto del mouse incompleto. Il filtro dei log riconosce anche comandi sensibili separati da tabulazioni.
 
 <a name="ch-29"></a>
 
@@ -286,7 +310,7 @@ Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`,
 | `/matrixmouse status` · `/matrixmouse on` · `/matrixmouse off` · `/matrixmouse precise` · `/matrixmouse offset 0` | Mouse e calibrazione |
 | `/matrixmousexterm` · `/matrixmousesgr` | Gestori interni del mouse. Non associare a mano |
 | `/matrixformats` | Riapplica orologio, prompt e formati |
-| `/matrix style dark` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Stile e tavolozza terminale |
+| `/matrix style dark` · `/matrix colours` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Stile e tavolozza terminale |
 | `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Transizioni e durata in ms (180–900) |
 | `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Effetti e digitazione in Screen |
 | `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Animazioni e lampo di digitazione in ms (20–120) |
@@ -326,9 +350,11 @@ Se una conversazione sostituisce la barra laterale, annota rete, canale, numeri 
 
 ## 32. Novità
 
-5.4.0 introduce colore della freccia, controlli in [i], operatori IRC, filtri e colori degli eventi, Notes globali con promemoria e Privacy automatica. Corregge il ripristino del pannello dopo l’uscita e le liste con avvisi scaduti. Mantiene comandi e campi dei profili.
+La chat e Privacy hanno effetti indipendenti. MATRIX conserva due tavolozze, ripristina la posizione nella cronologia dopo Privacy ed esclude i NOTICE riconosciuti del server dai contatori antispam.
 
-[CHANGELOG](../CHANGELOG.md) · [5.4.0 FINAL](../docs/release-5.4.0.md)
+La lista dei nick si ripristina più rapidamente dopo un ridimensionamento in GNU Screen. Le aree cliccabili restano allineate anche in elenchi di canali larghi. Il cambio di tavolozza annulla un gesto del mouse incompleto. Il filtro dei log riconosce anche comandi sensibili separati da tabulazioni.
+
+[CHANGELOG](../CHANGELOG.md) · [5.5.0 FINAL](release-5.5.0-it.md)
 
 ## Indice delle opzioni
 
@@ -342,12 +368,12 @@ Se una conversazione sostituisce la barra laterale, annota rete, canale, numeri 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| [Appearance](#menu-appearance) | Apre il sottomenu | Scegli l'aspetto generale, gli orologi e il cursore. |
-| [Colour settings](#menu-colour-settings) | Apre il sottomenu | Tutti i controlli dei colori in un unico posto. |
+| [Appearance](#menu-appearance) | Apre il sottomenu | Scegli stile, modalità colore e cursore. |
 | [Sidebar](#menu-sidebar) | Apre il sottomenu | Configura a sinistra l'elenco delle conversazioni. |
-| [Nicknames](#menu-nicknames) | Apre il sottomenu | Modifica i colori dei nick in chat, l'allineamento e la destinazione di WHOIS. |
 | [Nicklist](#menu-list-options) | Apre il sottomenu | Configura a destra l'elenco dei membri del canale. |
-| [Effects](#menu-effects) | Apre il sottomenu | Controlla le animazioni nei canali, in Privacy e durante la digitazione. |
+| [Nicknames](#menu-nicknames) | Apre il sottomenu | Modifica i colori dei nick in chat, l'allineamento e la destinazione di WHOIS. |
+| [Effects](#menu-effects) | Apre il sottomenu | Configura effetti della chat, transizioni e digitazione. |
+| [Colour settings](#menu-colour-settings) | Apre il sottomenu | Regola orologio, barra informativa, chat e campo di scrittura. |
 
 #### MESSAGES
 
@@ -356,9 +382,9 @@ Se una conversazione sostituisce la barra laterale, annota rete, canale, numeri 
 | Inbox | Azione | Apri l'elenco dei messaggi privati non letti e delle menzioni. |
 | [Notes](#ch-22) | Guida utente | Apri Menu → Messages → Notes → + Add note |
 | [Event Visibility](#ch-20) | Guida utente | Menu → Messages → Event Visibility gestisce JOIN, PART, QUIT e Netsplit su tutte le reti |
+| [Msg Guard](#menu-guard) | Apre il sottomenu | Controlla la protezione contro il flood di messaggi privati e CTCP. |
 | [Close read PMs](#menu-close-read) | Apre il sottomenu | Chiudi le conversazioni private già lette su tutte le reti. |
 | [Close all PMs](#menu-close-all) | Apre il sottomenu | Chiudi tutte le conversazioni private, comprese quelle non lette. |
-| [Msg Guard](#menu-guard) | Apre il sottomenu | Controlla la protezione contro il flood di messaggi privati e CTCP. |
 
 #### AUTOMATION
 
@@ -372,8 +398,8 @@ Se una conversazione sostituisce la barra laterale, annota rete, canale, numeri 
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| [Logs](#menu-logs) | Apre il sottomenu | Registra le chat e gestisci lo spazio dei log. |
 | [GNU Screen](#menu-screen-settings) | Apre il sottomenu | Configura le funzioni specifiche di Screen (visibili solo in GNU Screen). |
+| [Logs](#menu-logs) | Apre il sottomenu | Registra le chat e gestisci lo spazio dei log. |
 | Help | Azione | Sei link del progetto |
 
 #### PROFILES
@@ -390,123 +416,43 @@ Se una conversazione sostituisce la barra laterale, annota rete, canale, numeri 
 
 ### Appearance
 
-- **Percorso:** Menu → Appearance
+La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal · **Classic** | Scegli lo stile visivo principale. Selezionare o riselezionare uno stile ripristina i colori manuali dei ruoli e sospende le personalizzazioni individuali dei nick. Minimal sospende le animazioni. |
-| Colours | Auto / 16 / 256 · **Auto** | Auto rileva il supporto colori del terminale tramite TERM. Usa 16 per terminali di base o 256 per un terminale compatibile e Screen. |
-
-#### CLOCK
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Format | HH:MM:SS / HH:MM · **HH:MM:SS** | Mostra l'orologio con o senza secondi. |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Imposta il colore dell'orologio e degli orari della chat. Style segue il tema scelto. |
-
-#### INFO BAR
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow clock** | Imposta il colore generale della barra informazioni. Follow clock usa il colore dell'orologio. |
+| Colour mode | **Auto** / ANSI 16 / 256 Colours | `/matrix colours` · `/matrix colours 16` · `/matrix colours 256` · `/matrix colours auto` |
 
 #### CURSOR
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Shape | Block / Underscore · **Underscore** | Scegli un blocco pieno o un trattino basso come cursore di input. L'aspetto effettivo dipende dal terminale. |
+| Colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Imposta il colore del cursore se il terminale lo supporta. |
 
-<a name="menu-colour-settings"></a>
-
-### Colour settings
-
-- **Percorso:** Menu → Colour settings
-
-#### THEME
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal · **Classic** | Scegli lo stile visivo principale. Selezionare o riselezionare uno stile ripristina i colori manuali dei ruoli e sospende le personalizzazioni individuali dei nick. Minimal sospende le animazioni. |
-| Colour mode | Auto / 16 / 256 · **Auto** | Auto rileva il supporto colori del terminale tramite TERM. Usa 16 per terminali di base o 256 per un terminale compatibile e Screen. |
-
-#### CHAT
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Messages](#menu-chat-colours) | Apre il sottomenu | Scegli i colori per i diversi tipi di testo in chat. |
-| [Events](#menu-chat-events) | Apre il sottomenu | Scegli i colori per gli eventi della chat. |
-| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **Off** | Scegli la palette dei nick in chat. Mixed assegna colori diversi. Style segue il tema. un colore con nome o numero uniforma i nick. Off rimuove la palette generale. I colori individuali espliciti possono essere impostati anche con Off. Selezionare Off cancella le eccezioni individuali attive. L'evidenziazione nativa delle menzioni resta attiva. |
-| Clock | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Imposta il colore dell'orologio e degli orari della chat. Style segue il tema scelto. |
-
-#### PANELS
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Sidebar](#menu-side-colours) | Apre il sottomenu | Scegli i colori della barra laterale. |
-| [Nicklist](#menu-list-tints) | Apre il sottomenu | Imposta palette del pannello destro, colori dei ruoli, attività e proprio nick. |
-| [Info bar](#menu-info-colours) | Apre il sottomenu | Scegli il colore generale della barra e dei singoli campi. |
-| [Cursor & Input](#menu-entry-colours) | Apre il sottomenu | Seleziona i colori di input, prompt, cursore ed effetto di digitazione. |
-
-#### EFFECTS
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Rain | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Scegli il colore della pioggia animata. Condiviso tra Channel FX e Privacy FX. |
-| Stars | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Scegli il colore delle stelle animate. Condiviso tra Channel FX e Privacy FX. |
-| Windows | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore dell'animazione di transizione tra finestre. |
-| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore del lampeggio durante la digitazione. |
-
-<a name="menu-chat-colours"></a>
-
-### Messages
-
-- **Percorso:** Menu → Colour settings → Messages
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Il tuo nick in chat. |
-| My messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei tuoi messaggi nei canali. |
-| Messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei normali messaggi in arrivo nei canali. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei messaggi evidenziati nei canali. |
-| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei messaggi nelle conversazioni private. |
-| Actions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Righe di azione come /me waves. |
-
-<a name="menu-chat-events"></a>
-
-### Events
-
-- **Percorso:** Menu → Colour settings → Events
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Join | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno entra in un canale. |
-| Part | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno esce da un canale. |
-| Quit | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno si disconnette da IRC. |
-| Nick changes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno cambia nick. |
-| Topic | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Informazioni e modifiche del topic. |
-| Modes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Modifiche delle modalità del canale. |
-| Kick / Ban | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo degli eventi kick e ban. |
-| New messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Separatore visivo che indica i messaggi non letti. |
-
-### EVENT DETAILS
-
-In Colour settings → Events, Join, Part e Quit definiscono i colori principali. In Event details regola Nickname, Ident@Host, Brackets e Reason. Scegli per esempio Ice per Ident@Host e Amber per PART Ident@Host. JOIN e QUIT mantengono Ice salvo eccezioni. Default sull’evento ripristina la scelta comune.
-
-`Nickname` · `Ident@Host` · `JOIN Ident@Host` · `PART Ident@Host` · `QUIT Ident@Host` · `Brackets` · `Reason`
-
+<a name="menu-sidebar"></a>
 <a name="menu-side-colours"></a>
 
-### Colours
+### Sidebar
 
-- **Percorso:** Menu → Colour settings → Sidebar
-- **Percorso:** Menu → Sidebar → Colours
+Appearance riunisce stile, modalità colore e cursore. In Sidebar puoi regolare separatamente Network brackets, Status brackets, Channel separator e Selection lines. Dividers controlla la linea verticale. Nelle barre strette cerca Network [], Status [], Channel / e Selection. Back riapre la pagina precedente.
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Controls | Full / Off · **Off** | Full mostra i controlli P, M e H nelle righe dei canali. Off li nasconde mantenendo i canali accessibili. |
+| Accents | On / Off · **On** | Attiva gli accenti decorativi dei pannelli. |
+| Blink numbers | On / Off · **On** | Permetti ai numeri delle notifiche di lampeggiare per le attività non lette. Disattivando il lampeggio, gli indicatori delle conversazioni restano disponibili. |
+| Confirm close | On / Off · **On** | Richiedi un secondo clic destro entro 1,5 secondi per chiudere la conversazione selezionata. |
 
 #### NETWORKS
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Intestazioni delle reti. |
+| Network brackets | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | `[network]` → `[ ]` |
 | Status | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Etichette delle finestre Status. |
+| Status brackets | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | `[nick]` → `[ ]` |
+| Channel separator | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | `2/#channel` → `/` |
 
 #### CHANNELS
 
@@ -530,114 +476,29 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Controls | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Simboli di controllo della barra laterale. |
-| Dividers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Linee di separazione dei pannelli. |
+| Controls colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Simboli di controllo della barra laterale. |
+| Dividers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | `│` |
+| Selection lines | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | `───` |
 | Menu | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Pulsante di apertura del menu. |
 | Privacy | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Pulsante Privacy. |
 
+<a name="menu-list-options"></a>
 <a name="menu-list-tints"></a>
-
-### Nicklist
-
-- **Percorso:** Menu → Colour settings → Nicklist
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Scegli i colori della nicklist a destra. Follow chat segue i colori dei nick in chat (usa il tema se sono disattivati senza eccezioni). Default usa le tonalità dei ruoli predefinite. Mixed assegna colori ai nick. By rank usa Rank colours. una palette con nome o numero assegna a tutti la tonalità scelta. |
-| [Rank colours](#menu-list-ranks) | Apre il sottomenu | Scegli un colore diverso per ogni ruolo. Selezionando un colore del ruolo, la lista passa a By rank. |
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore dei nick nel gruppo dei partecipanti recenti. La lista completa mantiene i colori normali. il tuo nick usa My nick se configurato. |
-| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del tuo nick nella lista. |
-
 <a name="menu-list-ranks"></a>
 
-### Rank colours
-
-- **Percorso:** Menu → Colour settings → Nicklist → Rank colours
-- **Percorso:** Menu → Nicklist → Rank colours
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| @ Operator | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Red** | Colore degli operatori del canale. |
-| Halfop | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Yellow** | Colore degli half-op, dove supportati. |
-| + Voice | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Green** | Colore dei membri con voice. |
-| Normal | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Grey** | Colore dei membri senza questi ruoli. |
-
-<a name="menu-info-colours"></a>
-
-### Info bar
-
-- **Percorso:** Menu → Colour settings → Info bar
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Bar colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow clock** | Imposta il colore generale della barra informazioni. Follow clock usa il colore dell'orologio. |
-
-#### DETAILS
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo rete nella barra informazioni. |
-| Channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo canale nella barra informazioni. |
-| PM | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo messaggi privati. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo menzioni. |
-| Last | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo ultima attività. |
-
-<a name="menu-entry-colours"></a>
-
-### Cursor & Input
-
-- **Percorso:** Menu → Colour settings → Cursor & Input
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Cursor | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Imposta il colore del cursore se il terminale lo supporta. |
-| Prompt | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del prompt di input. |
-| Input text | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del testo digitato. |
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Typing FX | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore del lampeggio durante la digitazione. |
-
-<a name="menu-sidebar"></a>
-
-### Sidebar
-
-- **Percorso:** Menu → Sidebar
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Colours](#menu-side-colours) | Apre il sottomenu | Apri i singoli colori della barra laterale. |
-| Controls | Full / Off · **Off** | Full mostra i controlli P, M e H nelle righe dei canali. Off li nasconde mantenendo i canali accessibili. |
-| Accents | On / Off · **On** | Attiva gli accenti decorativi dei pannelli. |
-| Blink numbers | On / Off · **On** | Permetti ai numeri delle notifiche di lampeggiare per le attività non lette. Disattivando il lampeggio, gli indicatori delle conversazioni restano disponibili. |
-| Confirm close | On / Off · **On** | Richiedi un secondo clic destro entro 1,5 secondi per chiudere la conversazione selezionata. |
-
-<a name="menu-nicknames"></a>
-
-### Nicknames
-
-- **Percorso:** Menu → Nicknames
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **Off** | Scegli la palette dei nick in chat. Mixed assegna colori diversi. Style segue il tema. un colore con nome o numero uniforma i nick. Off rimuove la palette generale. I colori individuali espliciti possono essere impostati anche con Off. Selezionare Off cancella le eccezioni individuali attive. L'evidenziazione nativa delle menzioni resta attiva. |
-| Nick align | Left / Right · **Right** | Allinea le colonne dei nick in chat a sinistra o a destra. |
-| WHOIS | Status / Active window · **Status** | Invia l'output WHOIS a Status o alla finestra da cui lo hai richiesto. Vale per i menu dei nick e i comandi WHOIS supportati. |
-
-<a name="menu-list-options"></a>
-
 ### Nicklist
 
-- **Percorso:** Menu → Nicklist
+Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli Activity in Nick order per vedere Activity limit e Activity timeout. Needs Screen indica che la lista integrata richiede GNU Screen. FIFO ha comandi separati. Nicknames contiene My nick colour, allineamento e destinazione WHOIS.
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Scegli i colori della nicklist a destra. Follow chat segue i colori dei nick in chat (usa il tema se sono disattivati senza eccezioni). Default usa le tonalità dei ruoli predefinite. Mixed assegna colori ai nick. By rank usa Rank colours. una palette con nome o numero assegna a tutti la tonalità scelta. |
-| [Rank colours](#menu-list-ranks) | Apre il sottomenu | Scegli un colore diverso per ogni ruolo. Selezionando un colore del ruolo, la lista passa a By rank. |
+| Display | Screen / Off · Needs Screen / FIFO | `/nicklist screen` · `/nicklist off` · `/nicklist fifo` |
 | Nick order | Rank / Activity · **Rank** | Rank ordina per ruolo e poi nick. Activity mostra un gruppo separato di partecipanti recenti sopra la lista completa ordinata per ruolo. |
+
+#### ACTIVITY
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
 | Activity limit | 5 / 10 / 15 / 20 · **5** | Numero massimo di partecipanti recenti nel gruppo Activity, ordinati per attività. I pannelli corti ne mostrano meno per mantenere accessibile la lista completa. |
 | Activity timeout | 5 / 10 / 15 / 30 / 60 min · **15 min** | Ogni partecipante recente scade individualmente dopo questo intervallo senza nuovi messaggi. L'utente resta nella lista completa. |
 
@@ -649,41 +510,44 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 | Minimum / Fixed width | 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32 · **16 colonne** | Larghezza fissa con Auto width disattivato. larghezza minima se attivo. Aumentandola oltre Maximum viene aumentato anche Maximum. |
 | Maximum | 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80 · **24 colonne** | Limite superiore della larghezza in modalità automatica. Riducendolo sotto Minimum viene ridotto anche Minimum. |
 
+#### COLOURS
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Nick colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Scegli i colori della nicklist a destra. Follow chat segue i colori dei nick in chat (usa il tema se sono disattivati senza eccezioni). Default usa le tonalità dei ruoli predefinite. Mixed assegna colori ai nick. By rank usa Rank colours. una palette con nome o numero assegna a tutti la tonalità scelta. |
+| Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore dei nick nel gruppo dei partecipanti recenti. La lista completa mantiene i colori normali. il tuo nick usa My nick se configurato. |
+| My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del tuo nick nella lista. |
+
+#### RANK COLOURS
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| @ Operator | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Red** | Colore degli operatori del canale. |
+| % Halfop | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Yellow** | Colore degli half-op, dove supportati. |
+| + Voice | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Green** | Colore dei membri con voice. |
+| Normal | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Grey** | Colore dei membri senza questi ruoli. |
+
+<a name="menu-nicknames"></a>
+
+### Nicknames
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **Off** | Scegli la palette dei nick in chat. Mixed assegna colori diversi. Style segue il tema. un colore con nome o numero uniforma i nick. Off rimuove la palette generale. I colori individuali espliciti possono essere impostati anche con Off. Selezionare Off cancella le eccezioni individuali attive. L'evidenziazione nativa delle menzioni resta attiva. |
+| My nick colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Il tuo nick in chat. |
+| Nick align | Left / Right · **Right** | Allinea le colonne dei nick in chat a sinistra o a destra. |
+| WHOIS | Status / Active window · **Status** | Invia l'output WHOIS a Status o alla finestra da cui lo hai richiesto. Vale per i menu dei nick e i comandi WHOIS supportati. |
+
 <a name="menu-effects"></a>
+<a name="menu-channel-fx"></a>
 
 ### Effects
-
-- **Percorso:** Menu → Effects
-
-#### ANIMATION
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Motion | On / Off · **On** | Interruttore generale delle animazioni MATRIX. Off le sospende. anche Minimal sospende le animazioni normali. |
-| [Channel FX](#menu-channel-fx) | Apre il sottomenu | Scegli e regola l'effetto nei canali attivi. |
-| Privacy FX | Rain / Stars / Off · **Rain** | Scegli la sovrapposizione Privacy. Off nasconde comunque la chat e mantiene orologio e data. |
 
-#### WINDOWS
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Transitions | Window / Join / Off · **Window** | Window anima i cambi di canale tramite mouse. Join anima l'ingresso in un canale. Off disabilita le transizioni. |
-| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore dell'animazione di transizione tra finestre. |
-| Duration | 180 / 250 / 360 / 500 / 700 / 900 ms · **360 ms** | Durata della transizione tra finestre. Può apparire anche una durata personalizzata esistente valida nell'intervallo. |
-
-#### KEYBOARD
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Typing FX | On / Off · **On** | Attiva il lampeggio visivo durante la digitazione. |
-| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore del lampeggio durante la digitazione. |
-| Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms · **35 ms** | Durata del lampeggio di digitazione. Può apparire anche una durata personalizzata valida nell'intervallo. |
-
-<a name="menu-channel-fx"></a>
-
-### Channel FX
-
-- **Percorso:** Menu → Effects → Channel FX
+#### CHANNEL EFFECTS
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -691,37 +555,150 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 | [Rain](#menu-rain-options) | Apre il sottomenu | Regola colore, velocità e densità della pioggia. |
 | [Stars](#menu-star-options) | Apre il sottomenu | Regola aspetto e animazione delle stelle. |
 
-<a name="menu-rain-options"></a>
-
-### Rain
-
-- **Percorso:** Menu → Effects → Channel FX → Rain
+#### WINDOW TRANSITIONS
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Scegli il colore della pioggia animata. Condiviso tra Channel FX e Privacy FX. |
+| Mode | Window / Join / Off · **Window** | Window anima i cambi di canale tramite mouse. Join anima l'ingresso in un canale. Off disabilita le transizioni. |
+| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore dell'animazione di transizione tra finestre. |
+| Duration | 180 / 250 / 360 / 500 / 700 / 900 ms · **360 ms** | Durata della transizione tra finestre. Può apparire anche una durata personalizzata esistente valida nell'intervallo. |
+
+#### TYPING EFFECTS
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Enabled | On / Off · **On** | Attiva il lampeggio visivo durante la digitazione. |
+| Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore del lampeggio durante la digitazione. |
+| Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms · **35 ms** | Durata del lampeggio di digitazione. Può apparire anche una durata personalizzata valida nell'intervallo. |
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| [GNU Screen](#menu-screen-settings) | Apre il sottomenu | Configura le funzioni specifiche di Screen (visibili solo in GNU Screen). |
+
+<a name="menu-rain-options"></a>
+
+### Effects → Rain
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Rain · CHANNEL EFFECTS |
 | Speed | Slow / Normal / Fast · **Normal** | Velocità di movimento delle colonne di pioggia. |
 | Density | Light / Normal / Heavy · **Normal** | Numero di colonne di pioggia visualizzate. |
 
 <a name="menu-star-options"></a>
 
-### Stars
-
-- **Percorso:** Menu → Effects → Channel FX → Stars
+### Effects → Stars
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Scegli il colore delle stelle animate. Condiviso tra Channel FX e Privacy FX. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Stars · CHANNEL EFFECTS |
 | Brightness | Normal / Soft / Bright · **Normal** | Intensità massima del bagliore delle stelle. |
 | Frequency | Normal / Rare / Often · **Normal** | Frequenza con cui appaiono nuovi bagliori. |
 | Twinkle speed | Normal / Slow / Fast · **Normal** | Velocità con cui le stelle si illuminano e svaniscono. |
 | Star density | Normal / Light / Heavy · **Normal** | Numero di stelle visualizzate. |
 
+<a name="menu-colour-settings"></a>
+<a name="menu-info-colours"></a>
+<a name="menu-entry-colours"></a>
+
+### Colour settings
+
+In Colour settings, CLOCK → Colour cambia il colore degli orari nei canali e nelle conversazioni private. INFO BAR, Messages, Events, Event details e INPUT hanno controlli dedicati. L’indice mostra le scelte per 256 colori. ANSI 16 offre da `c0` a `c15` e le opzioni automatiche o ereditate disponibili.
+
+#### CLOCK
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Format | HH:MM:SS / HH:MM · **HH:MM:SS** | Mostra l'orologio con o senza secondi. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Imposta il colore dell'orologio e degli orari della chat. Style segue il tema scelto. |
+
+#### INFO BAR
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Bar colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow clock** | Imposta il colore generale della barra informazioni. Follow clock usa il colore dell'orologio. |
+| Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo rete nella barra informazioni. |
+| Channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo canale nella barra informazioni. |
+| PM | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo messaggi privati. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo menzioni. |
+| Last | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Campo ultima attività. |
+
+#### CHAT
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| [Messages](#menu-chat-colours) | Apre il sottomenu | Scegli i colori per i diversi tipi di testo in chat. |
+| [Events](#menu-chat-events) | Apre il sottomenu | Scegli i colori per gli eventi della chat. |
+| [Event details](#menu-chat-details) | Apre il sottomenu | Nickname · Ident@Host · Brackets · Reason |
+
+#### INPUT
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Prompt | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del prompt di input. |
+| Input text | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del testo digitato. |
+
+<a name="menu-chat-colours"></a>
+
+### Colour settings → Messages
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| My messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei tuoi messaggi nei canali. |
+| Messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei normali messaggi in arrivo nei canali. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei messaggi evidenziati nei canali. |
+| Private messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo dei messaggi nelle conversazioni private. |
+| Actions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Righe di azione come /me waves. |
+
+<a name="menu-chat-events"></a>
+
+### Colour settings → Events
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Join | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno entra in un canale. |
+| Part | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno esce da un canale. |
+| Quit | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno si disconnette da IRC. |
+| Nick changes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Quando qualcuno cambia nick. |
+| Topic | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Informazioni e modifiche del topic. |
+| Modes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Modifiche delle modalità del canale. |
+| Kick / Ban | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Testo degli eventi kick e ban. |
+| New messages | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Separatore visivo che indica i messaggi non letti. |
+
+<a name="menu-chat-details"></a>
+
+### Colour settings → Event details
+
+In Colour settings → Events, Join, Part e Quit definiscono i colori principali. In Event details regola Nickname, Ident@Host, Brackets e Reason. Scegli per esempio Ice per Ident@Host e Amber per PART Ident@Host. JOIN e QUIT mantengono Ice salvo eccezioni. Default sull’evento ripristina la scelta comune.
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Nickname | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Nickname |
+| Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ident@Host |
+| JOIN Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ident@Host |
+| PART Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ident@Host |
+| QUIT Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ident@Host |
+| Brackets | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Brackets |
+| Reason | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Reason |
+
+<a name="menu-privacy-options"></a>
+
+### Automation → Privacy
+
+**Menu → Automation → Privacy** offre impostazioni separate per Rain, Stars e Clock. Velocità, densità, luminosità e frequenza dei bagliori sono indipendenti dagli effetti della chat. Scegli il formato dell’ora e colori distinti per ora e data. Con Effect Off la conversazione resta coperta.
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Effect | Rain / Stars / Off · **Rain** | `/matrix privacy effect stars` |
+| Rain | Privacy | Colour / Speed / Density |
+| Stars | Privacy | Colour / Brightness / Frequency / Twinkle speed / Star density |
+| Clock | **HH:MM:SS** / HH:MM | Ora e data in Privacy · Colour / Date colour |
+
 <a name="menu-close-read"></a>
 
 ### Close read PMs
 
-- **Percorso:** Menu → Close read PMs
+- **Percorso:** Menu → Messages → Close read PMs
 
 #### ALL NETWORKS
 
@@ -734,7 +711,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Close all PMs
 
-- **Percorso:** Menu → Close all PMs
+- **Percorso:** Menu → Messages → Close all PMs
 
 #### ALL NETWORKS
 
@@ -747,7 +724,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Msg Guard
 
-- **Percorso:** Menu → Msg Guard
+- **Percorso:** Menu → Messages → Msg Guard
 
 #### ALL NETWORKS
 
@@ -768,7 +745,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Protection
 
-- **Percorso:** Menu → Msg Guard → Protection
+- **Percorso:** Menu → Messages → Msg Guard → Protection
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -779,7 +756,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Off
 
-- **Percorso:** Menu → Msg Guard → Protection → Off
+- **Percorso:** Menu → Messages → Msg Guard → Protection → Off
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -790,7 +767,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### CTCP mode / CTCP paused
 
-- **Percorso:** Menu → Msg Guard → CTCP mode / CTCP paused
+- **Percorso:** Menu → Messages → Msg Guard → CTCP mode / CTCP paused
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -803,7 +780,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Strict
 
-- **Percorso:** Menu → Msg Guard → CTCP mode / CTCP paused → Strict
+- **Percorso:** Menu → Messages → Msg Guard → CTCP mode / CTCP paused → Strict
 
 #### ALL NETWORKS
 
@@ -816,7 +793,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Limit
 
-- **Percorso:** Menu → Msg Guard → CTCP mode / CTCP paused → Limit
+- **Percorso:** Menu → Messages → Msg Guard → CTCP mode / CTCP paused → Limit
 
 #### ALL NETWORKS
 
@@ -829,7 +806,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Block
 
-- **Percorso:** Menu → Msg Guard → CTCP mode / CTCP paused → Block
+- **Percorso:** Menu → Messages → Msg Guard → CTCP mode / CTCP paused → Block
 
 #### ALL NETWORKS
 
@@ -842,7 +819,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Off
 
-- **Percorso:** Menu → Msg Guard → CTCP mode / CTCP paused → Off
+- **Percorso:** Menu → Messages → Msg Guard → CTCP mode / CTCP paused → Off
 
 #### ALL NETWORKS
 
@@ -855,7 +832,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Status
 
-- **Percorso:** Menu → Msg Guard → Status
+- **Percorso:** Menu → Messages → Msg Guard → Status
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -893,7 +870,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Unlock
 
-- **Percorso:** Menu → Msg Guard → Unlock
+- **Percorso:** Menu → Messages → Msg Guard → Unlock
 
 #### ALL NETWORKS
 
@@ -906,7 +883,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Purge PMs
 
-- **Percorso:** Menu → Msg Guard → Purge PMs
+- **Percorso:** Menu → Messages → Msg Guard → Purge PMs
 
 #### ALL NETWORKS
 
@@ -919,7 +896,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Away
 
-- **Percorso:** Menu → Away
+- **Percorso:** Menu → Automation → Away
 
 #### AUTOMATIC
 
@@ -949,7 +926,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Auto cycle
 
-- **Percorso:** Menu → Auto cycle
+- **Percorso:** Menu → Automation → Auto cycle
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -961,7 +938,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Logs
 
-- **Percorso:** Menu → Logs
+- **Percorso:** Menu → System → Logs
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -994,7 +971,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Rotation
 
-- **Percorso:** Menu → Logs → Rotation
+- **Percorso:** Menu → System → Logs → Rotation
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -1006,7 +983,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Retention
 
-- **Percorso:** Menu → Logs → Retention
+- **Percorso:** Menu → System → Logs → Retention
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -1021,7 +998,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### 7 days
 
-- **Percorso:** Menu → Logs → Retention → 7 days
+- **Percorso:** Menu → System → Logs → Retention → 7 days
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -1032,7 +1009,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### 30 days
 
-- **Percorso:** Menu → Logs → Retention → 30 days
+- **Percorso:** Menu → System → Logs → Retention → 30 days
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -1043,7 +1020,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### 90 days
 
-- **Percorso:** Menu → Logs → Retention → 90 days
+- **Percorso:** Menu → System → Logs → Retention → 90 days
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -1054,7 +1031,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### 180 days
 
-- **Percorso:** Menu → Logs → Retention → 180 days
+- **Percorso:** Menu → System → Logs → Retention → 180 days
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -1065,7 +1042,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### 365 days
 
-- **Percorso:** Menu → Logs → Retention → 365 days
+- **Percorso:** Menu → System → Logs → Retention → 365 days
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -1076,7 +1053,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### Log details
 
-- **Percorso:** Menu → Logs → Log details
+- **Percorso:** Menu → System → Logs → Log details
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -1096,11 +1073,10 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 ### GNU Screen
 
-- **Percorso:** Menu → GNU Screen
+- **Percorso:** Menu → System → GNU Screen · Menu → Effects → GNU Screen
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Nicklist | Screen / Off · **Screen** | Mostra o nascondi la nicklist a destra di GNU Screen. Questa riga è omessa se è attiva la nicklist FIFO separata. |
 | Transitions | On / Off · **On** | Consenti transizioni tra finestre in GNU Screen, purché le impostazioni generali lo permettano. |
 | Typing FX | On / Off · **On** | Consenti gli effetti di digitazione in GNU Screen se gli effetti globali e le animazioni sono attivi. |
 

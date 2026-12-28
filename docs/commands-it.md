@@ -1,8 +1,15 @@
-# MATRIX 5.4.0 FINAL · Comandi
+# MATRIX 5.5.0 FINAL · Comandi
 
 [EN](commands.md) · [PL](commands-pl.md) · **IT** · [DE](commands-de.md)
 
-[Guida utente](user-guide-it.md) · [Mappa dei menu](menu-map-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
+[Guida utente](user-guide-it.md) · [Mappa dei menu](menu-map-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.5.0-it.md)
+
+
+La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
+
+Controlla la modalità con `/matrix colours`. `/matrix colours 256` ripristina la tavolozza estesa. `/matrix colours auto` si basa sul valore di `TERM` visto da Irssi, anche in GNU Screen. La scelta vale per tutta la sessione. ANSI 16 usa i colori del terminale, quindi le tonalità dipendono dalla sua configurazione.
+
+Al primo passaggio ad ANSI 16, MATRIX sceglie i colori di base o luminosi più vicini. Ogni tavolozza conserva stile e colori propri. Nelle barre strette cerca Mode. Il segno `[x]` indica la scelta attiva. Usa **Save As** per creare un profilo, poi **Save Matrix** o **Auto Save** per le modifiche. Il solo `/save` di Irssi non salva il profilo MATRIX.
 
 Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`, `/matrix help` e Menu → System → Help stampano sei link. Controlla Status se non li vedi nella finestra attiva.
 
@@ -38,7 +45,7 @@ Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`,
 | `/matrixmouse status` · `/matrixmouse on` · `/matrixmouse off` · `/matrixmouse precise` · `/matrixmouse offset 0` | Mouse e calibrazione |
 | `/matrixmousexterm` · `/matrixmousesgr` | Gestori interni del mouse. Non associare a mano |
 | `/matrixformats` | Riapplica orologio, prompt e formati |
-| `/matrix style dark` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Stile e tavolozza terminale |
+| `/matrix style dark` · `/matrix colours` · `/matrix colours auto` · `/matrix colours 16` · `/matrix colours 256` | Stile e tavolozza terminale |
 | `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Transizioni e durata in ms (180–900) |
 | `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Effetti e digitazione in Screen |
 | `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Animazioni e lampo di digitazione in ms (20–120) |

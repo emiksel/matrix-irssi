@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.5.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.5.0) · 28 December 2026
+
+- **Two colour palettes.** Auto selects 256 Colours when the terminal entry advertises 256, direct or truecolor support. Otherwise it selects ANSI 16. Switch to ANSI 16 for a terminal’s basic and bright colours. Each palette keeps its own style, nickname colours and reminder colour. Saved profiles keep their mode, including Auto.
+- **Menu and sidebar.** Set network brackets, Status brackets, the channel separator and selection lines separately. The six Personalisation entries now group related controls. Back remembers the parent page. Activity options appear when that sort order is selected.
+- **Privacy.** Set Rain, Stars and the clock independently of the conversation. Restore the reading position after wrapping, resizing or `/clear`. Selecting a channel just after unlocking starts its Window transition in the same redraw.
+- **Notes.** New notebooks follow the Irssi process time zone. Switching between Local, UTC and Europe/London preserves reminder deadlines. Alert colours are shared across profiles within each palette.
+- **Message protection.** Recognised server NOTICE messages, including connection messages and server CTCP replies, no longer count towards user flood limits. User limits and Irssi ignore rules remain in effect. Log filtering also recognises sensitive commands separated by tabs.
+- **Navigation and display.** A channel drag or undo schedules a single save after 1.1 seconds of inactivity. The GNU Screen nicklist recovers faster after resizing. Switching palettes cancels incomplete clicks and refreshes the colours of existing Status lines.
+
+[Release notes](docs/release-5.5.0.md) · [Test report](docs/testing-5.5.0.md) · [Compare scripts and documentation](https://github.com/emiksel/matrix-irssi/compare/v5.4.0...v5.5.0)
+
 ## [5.4.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.4.0) · 27 December 2026
 
 - **Channel controls.** Use `[i]` beside Menu for Hide, Park, Mute, topic, key, limit and the three access lists. Check Current, select one to three changes and review Pending before confirming. Information, People and Statistics follow the access lists.

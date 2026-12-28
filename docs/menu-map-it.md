@@ -1,173 +1,108 @@
-# MATRIX 5.4.0 FINAL · Mappa dei menu
+# MATRIX 5.5.0 FINAL · Mappa dei menu
 
 [EN](menu-map.md) · [PL](menu-map-pl.md) · **IT** · [DE](menu-map-de.md)
 
-[Guida utente](user-guide-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](../ROADMAP.md)
-
-
+[Guida utente](user-guide-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md)
 
 La freccia indica la finestra attiva. [i] riguarda il canale, Menu le preferenze generali. In basso nella barra trovi REMINDER a sinistra e Privacy a destra. Usa Prev e Next negli spazi ridotti. Allarga il terminale se il pannello scompare.
 
 Le intestazioni raggruppano le opzioni. Seleziona le righe sottostanti. La disponibilità dipende da rete, permessi e terminale.
 
+La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
+
+Appearance riunisce stile, modalità colore e cursore. In Sidebar puoi regolare separatamente Network brackets, Status brackets, Channel separator e Selection lines. Dividers controlla la linea verticale. Nelle barre strette cerca Network [], Status [], Channel / e Selection. Back riapre la pagina precedente.
+
+Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli Activity in Nick order per vedere Activity limit e Activity timeout. Needs Screen indica che la lista integrata richiede GNU Screen. FIFO ha comandi separati. Nicknames contiene My nick colour, allineamento e destinazione WHOIS.
+
 ## Menu
 
 - **PERSONALISATION**
-    - Appearance
-        - Style · classic / neon / ice / amber / pink / violet / white / dark / minimal
-        - Colours · auto / 16 / 256
-        - **CLOCK**
-            - Format · on / off
-            - Colour
-        - **INFO BAR**
-            - Colour
+    - [Appearance](user-guide-it.md#menu-appearance)
+        - Style · Classic / Neon / Ice / Amber / Pink / Violet / White / Dark / Minimal
+        - Colour mode · **Auto** / ANSI 16 / 256 Colours
         - **CURSOR**
-            - Shape · block / underscore
-    - Colour settings
-        - **THEME**
-            - Style · classic / neon / ice / amber / pink / violet / white / dark / minimal
-            - Colour mode · auto / 16 / 256
-        - **CHAT**
-            - Messages
-                - My nick
-                - My messages
-                - Messages
-                - Mentions
-                - Private messages
-                - Actions
-            - Events · [Eventi della chat](user-guide-it.md#ch-19)
-                - **EVENT COLOURS**
-                    - Join
-                    - Part
-                    - Quit
-                    - Nick changes
-                    - Topic
-                    - Modes
-                    - Kick / Ban
-                    - New messages
-                - **EVENT DETAILS**
-                    - Nickname
-                    - Ident@Host
-                    - JOIN Ident@Host
-                    - PART Ident@Host
-                    - QUIT Ident@Host
-                    - Brackets
-                    - Reason
-            - Nick colours
-            - Clock
-        - **PANELS**
-            - Sidebar · [Impostazioni dei colori](user-guide-it.md#ch-18)
-                - **NETWORKS**
-                    - Network
-                    - Status
-                - **CHANNELS**
-                    - Active channel
-                    - Active arrow
-                    - Channel names
-                    - Channel numbers
-                - **ACTIVITY**
-                    - Unread
-                    - Mentions
-                    - Private messages
-                    - Blink colour
-                - **PANEL**
-                    - Controls
-                    - Dividers
-                    - Menu
-                    - Privacy
-            - Nicklist
-                - Colours
-                - Rank colours
-                    - @ Operator
-                    - Halfop
-                    - + Voice
-                    - Normal
-                - Activity
-                - My nick
-            - Info bar
-                - Bar colour
-                - **DETAILS**
-                    - Network
-                    - Channel
-                    - PM
-                    - Mentions
-                    - Last
-            - Cursor & Input
-                - Cursor
-                - Prompt
-                - Input text
-                - Typing FX
-        - **EFFECTS**
-            - Rain
-            - Stars
-            - Windows
-            - Typing FX
-    - Sidebar · [Mouse](user-guide-it.md#ch-07)
-        - Colours · [Impostazioni dei colori](user-guide-it.md#ch-18)
-            - **NETWORKS**
-                - Network
-                - Status
-            - **CHANNELS**
-                - Active channel
-                - Active arrow
-                - Channel names
-                - Channel numbers
-            - **ACTIVITY**
-                - Unread
-                - Mentions
-                - Private messages
-                - Blink colour
-            - **PANEL**
-                - Controls
-                - Dividers
-                - Menu
-                - Privacy
-        - Controls · full / off
-        - Accents · on / off
-        - Blink numbers · on / off
-        - Confirm close · on / off
-    - Nicknames · [Lista utenti](user-guide-it.md#ch-14)
-        - Nick colours
-        - Nick align · left / right
-        - WHOIS · status / active
-    - Nicklist · [Lista utenti](user-guide-it.md#ch-14)
-        - Colours
-        - Rank colours
-            - @ Operator
-            - Halfop
-            - + Voice
-            - Normal
-        - Nick order · rank / activity
-        - Activity limit · 5 / 10 / 15 / 20
-        - Activity timeout · 5 / 10 / 15 / 30 / 60
+            - Shape · Block / Underscore
+            - Colour
+    - [Sidebar](user-guide-it.md#menu-sidebar)
+        - Controls · Full / Off
+        - Accents · On / Off
+        - Blink numbers · On / Off
+        - Confirm close · On / Off
+        - **NETWORKS**
+            - Network
+            - Network brackets
+            - Status
+            - Status brackets
+            - Channel separator
+        - **CHANNELS**
+            - Active channel
+            - Active arrow
+            - Channel names
+            - Channel numbers
+        - **ACTIVITY**
+            - Unread
+            - Mentions
+            - Private messages
+            - Blink colour
+        - **PANEL**
+            - Controls colour
+            - Dividers
+            - Selection lines
+            - Menu
+            - Privacy
+    - [Nicklist](user-guide-it.md#menu-list-options)
+        - Display · Screen / Off / Needs Screen / FIFO
+        - Nick order · Rank / Activity
+        - **ACTIVITY**
+            - Activity limit · 5 / 10 / 15 / 20
+            - Activity timeout · 5 / 10 / 15 / 30 / 60 min
         - **WIDTH**
-            - Auto width · on / off
+            - Auto width · On / Off
             - Minimum / Fixed width · 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32
             - Maximum · 11 / 14 / 16 / 18 / 20 / 24 / 28 / 32 / 40 / 48 / 64 / 80
-    - Effects · [Stili ed effetti](user-guide-it.md#ch-21)
-        - **ANIMATION**
-            - Motion · on / off
-            - Channel FX · [Stili ed effetti](user-guide-it.md#ch-21)
-                - Mode · rain / stars / off
-                - Rain
-                    - Colour
-                    - Speed · slow / normal / fast
-                    - Density · light / normal / heavy
-                - Stars
-                    - Colour
-                    - Brightness · normal / soft / bright
-                    - Frequency · normal / rare / often
-                    - Twinkle speed · normal / slow / fast
-                    - Star density · normal / light / heavy
-            - Privacy FX · rain / stars / off
-        - **WINDOWS**
-            - Transitions · window / join / off
+        - **COLOURS**
+            - Nick colours
+            - Activity
+            - My nick
+        - **RANK COLOURS**
+            - @ Operator
+            - % Halfop
+            - + Voice
+            - Normal
+    - [Nicknames](user-guide-it.md#menu-nicknames)
+        - Nick colours
+        - My nick colour
+        - Nick align · Left / Right
+        - WHOIS · Status / Active
+    - [Effects](user-guide-it.md#menu-effects)
+        - Motion · On / Off
+        - **CHANNEL EFFECTS**
+            - Mode · Rain / Stars / Off
+            - Rain → Colour / Speed / Density
+            - Stars → Colour / Brightness / Frequency / Twinkle speed / Star density
+        - **WINDOW TRANSITIONS**
+            - Mode · Window / Join / Off
             - Colour
-            - Duration · 180 / 250 / 360 / 500 / 700 / 900
-        - **KEYBOARD**
-            - Typing FX · on / off
+            - Duration · 180 / 250 / 360 / 500 / 700 / 900 ms
+        - **TYPING EFFECTS**
+            - Enabled · On / Off
             - Colour
-            - Flash time · 20 / 35 / 50 / 80 / 100 / 120
+            - Flash time · 20 / 35 / 50 / 80 / 100 / 120 ms
+        - GNU Screen → Transitions / Typing FX
+    - [Colour settings](user-guide-it.md#menu-colour-settings)
+        - **CLOCK**
+            - Format · HH:MM:SS / HH:MM
+            - Colour
+        - **INFO BAR**
+            - Bar colour
+            - Network / Channel / PM / Mentions / Last
+        - **CHAT**
+            - [Messages](user-guide-it.md#menu-chat-colours) → My messages / Messages / Mentions / Private messages / Actions
+            - [Events](user-guide-it.md#menu-chat-events) → Join / Part / Quit / Nick changes / Topic / Modes / Kick / Ban / New messages
+            - [Event details](user-guide-it.md#menu-chat-details) → Nickname / Ident@Host / JOIN Ident@Host / PART Ident@Host / QUIT Ident@Host / Brackets / Reason
+        - **INPUT**
+            - Prompt
+            - Input text
 - **MESSAGES**
     - Inbox · [Inbox e notifiche](user-guide-it.md#ch-16)
         - PM
@@ -184,7 +119,7 @@ Le intestazioni raggruppano le opzioni. Seleziona le righe sottostanti. La dispo
         - Time
         - Save note
         - Cancel
-        - Zone
+        - Zone · Local / UTC / Europe/London
         - Alert colour
         - Close
     - Event Visibility · [Visibilità degli eventi](user-guide-it.md#ch-20)
@@ -193,22 +128,26 @@ Le intestazioni raggruppano le opzioni. Seleziona le righe sottostanti. La dispo
         - Show QUIT
         - Show Netsplit
         - Reset to global
-    - Close read PMs · cancel / close
-    - Close all PMs · cancel / close
     - Msg Guard · [Protezione messaggi](user-guide-it.md#ch-25)
         - Protection
         - CTCP mode
         - Status
         - Unlock
         - Purge PMs
+    - Close read PMs · cancel / close
+    - Close all PMs · cancel / close
 - **AUTOMATION**
-    - Privacy · [Automazione](user-guide-it.md#ch-24)
+    - [Privacy](user-guide-it.md#menu-privacy-options) · [Automazione](user-guide-it.md#ch-24)
         - **PRIVACY**
             - Privacy
             - Effect · rain / stars / off
         - **AUTOMATION**
             - Privacy Timer · off / 5 / 10 / 15 / 30 / 60
             - Auto Privacy · off / 5 / 10 / 15 / 30 / 60
+        - **APPEARANCE**
+            - Rain → Colour / Speed / Density
+            - Stars → Colour / Brightness / Frequency / Twinkle speed / Star density
+            - Clock → Format / Colour / Date colour
         - **STATUS**
             - Timer left
             - Idle time
@@ -231,6 +170,9 @@ Le intestazioni raggruppano le opzioni. Seleziona le righe sottostanti. La dispo
         - Alone, no op · on / off
         - Delay · 2 / 3 / 5 / 10 / 15 / 30 / 60
 - **SYSTEM**
+    - GNU Screen · [GNU Screen](user-guide-it.md#ch-28)
+        - Transitions · on / off
+        - Typing FX · on / off
     - Logs · [Registrazione](user-guide-it.md#ch-26)
         - Logging
         - Channels
@@ -241,10 +183,6 @@ Le intestazioni raggruppano le opzioni. Seleziona le righe sottostanti. La dispo
         - Rotation
         - Retention
         - Log details
-    - GNU Screen · [GNU Screen](user-guide-it.md#ch-28)
-        - Nicklist · screen / off
-        - Transitions · on / off
-        - Typing FX · on / off
     - Help · [Comandi](user-guide-it.md#ch-29)
 - **PROFILES**
     - Save Matrix

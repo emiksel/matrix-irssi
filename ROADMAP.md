@@ -1,6 +1,19 @@
 # MATRIX development roadmap
 
-[5.4.0 FINAL](docs/release-5.4.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 27 December 2026
+[5.5.0 FINAL](docs/release-5.5.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 28 December 2026
+
+[EN](docs/roadmap.md) · [PL](docs/roadmap-pl.md) · [IT](docs/roadmap-it.md) · [DE](docs/roadmap-de.md)
+
+## Released in 5.5.0
+
+- [x] **Two colour palettes.** Auto selects 256 Colours when the terminal entry advertises 256, direct or truecolor support. Otherwise it selects ANSI 16. Switch to ANSI 16 for a terminal’s basic and bright colours. Each palette keeps its own style, nickname colours and reminder colour. Saved profiles keep their mode, including Auto.
+- [x] **Menu and sidebar.** Set network brackets, Status brackets, the channel separator and selection lines separately. The six Personalisation entries now group related controls. Back remembers the parent page. Activity options appear when that sort order is selected.
+- [x] **Privacy.** Set Rain, Stars and the clock independently of the conversation. Restore the reading position after wrapping, resizing or `/clear`. Selecting a channel just after unlocking starts its Window transition in the same redraw.
+- [x] **Notes.** New notebooks follow the Irssi process time zone. Switching between Local, UTC and Europe/London preserves reminder deadlines. Alert colours are shared across profiles within each palette.
+- [x] **Message protection.** Recognised server NOTICE messages, including connection messages and server CTCP replies, no longer count towards user flood limits. User limits and Irssi ignore rules remain in effect. Log filtering also recognises sensitive commands separated by tabs.
+- [x] **Navigation and display.** A channel drag or undo schedules a single save after 1.1 seconds of inactivity. The GNU Screen nicklist recovers faster after resizing. Switching palettes cancels incomplete clicks and refreshes the colours of existing Status lines.
+
+[Menu map](docs/menu-map.md) · [Source map](docs/source-map.md) · [Regression report](docs/testing-5.5.0.md)
 
 ## Released in 5.4.0
 

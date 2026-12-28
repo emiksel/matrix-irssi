@@ -1,4 +1,4 @@
-# Explore MATRIX 5.4.0
+# Explore MATRIX 5.5.0
 
 [Documentation](README.md) · [Setup](setup.md) · [Menu map](menu-map.md)
 
@@ -18,7 +18,7 @@ The 2 minute 20 second tour loops through eleven scenes. Pause, choose a chapter
 4. Choose Menu → Notes. Save a note or use Preview a reminder to skip the wait. Click REMINDER and OK.
 5. Turn Privacy on, then use Privacy ON to uncover the conversation. Use Restart to reset the demo.
 
-## Real Irssi panels
+## Real Irssi panels from 5.4.0
 
 These images render terminal cells captured from Irssi in an isolated test session. The messages and identities are synthetic. Font metrics, colours and the visible area depend on your terminal.
 
