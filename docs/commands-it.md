@@ -1,9 +1,8 @@
-# MATRIX 5.5.0 FINAL · Comandi
+# MATRIX 5.6.0 FINAL · Comandi
 
 [EN](commands.md) · [PL](commands-pl.md) · **IT** · [DE](commands-de.md)
 
-[Guida utente](user-guide-it.md) · [Mappa dei menu](menu-map-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.5.0-it.md)
-
+[Guida utente](user-guide-it.md) · [Mappa dei menu](menu-map-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.6.0-it.md)
 
 La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
 
@@ -60,3 +59,31 @@ Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`,
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Elenca, salva e carica profili |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rinomina e imposta Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Anteprima importazione o ripristino profilo predefinito. Salva prima una copia |
+
+## Interfaccia mobile e SSH
+
+**Mobile Auto · Touch On** · MATRIX adatta la vista ai terminali stretti, anche nelle sessioni SSH da telefono. Controlla dimensioni e modalità con `/matrix mobile status`. Desktop conserva il menu completo. Mobile lascia più spazio alla chat nascondendo la barra laterale e sospendendo la lista dei nick di Screen e le animazioni.
+
+La scorciatoia `/mm` funziona solo in Mobile, se libera. Se un altro script la usa, digita `/matrix mobile menu` o sostituisci `/mm` con `/matrix mobile` negli esempi. La modalità vale per la sessione dello script. Al successivo caricamento si riparte da Auto.
+
+| Comando | Azione |
+| --- | --- |
+| `/matrix mobile status` | Controlla dimensioni, modalità e stato del tocco |
+| `/matrix mobile auto` · `/matrix mobile on` · `/matrix mobile off` | Adatta automaticamente, forza Mobile o resta in Desktop |
+| `/matrix mobile touch on` · `/matrix mobile touch off` · `/matrix mobile touch status` | Attiva, disattiva o controlla il tocco |
+| `/mm` · `/mm menu` · `/mm x` | Apri o chiudi il pannello mobile |
+| `/mm c` · `/mm n` · `/mm a` | Elenca conversazioni, nick o avvisi |
+| `/mm +` · `/mm -` | Pagina successiva o precedente |
+| `/mm go 2` · `/mm go 2.1` | Seleziona la finestra o una voce nella finestra condivisa |
+| `/mm net` · `/mm next` | Rete successiva o prossima conversazione non letta |
+| `/mm up` · `/mm down` · `/mm live` | Torna indietro di dieci righe, avanza di dieci o torna alla chat in diretta |
+| `/mm notes` · `/mm read 1` | Elenca le note o leggine una per ID |
+| `/mm new` · `/mm remind 30` | Scrivi una nota o imposta un promemoria in minuti |
+| `/mm r` · `/mm ack 1` | Mostra i promemoria scaduti o conferma l’ID indicato |
+| `/matrix cursor status` · `/matrix cursor block` · `/matrix cursor underscore` | Controlla o cambia la forma del cursore |
+
+Dopo `/mm remind 30` scrivi la nota, premi Invio per rileggerla e premi di nuovo Invio alla richiesta di conferma. I 30 minuti decorrono dal salvataggio. Esc o `/cancel` annulla la modifica. La conferma di un promemoria conserva la nota.
+
+Auto Privacy si sospende in Mobile. Restano disponibili il timer singolo e la maschera manuale. Un cambio di dimensioni non sblocca lo schermo. Per sbloccarlo usa `/matrix privacy off`. Privacy nasconde la vista mentre traffico IRC e registrazione attiva possono proseguire.
+
+[Mobile · SSH](user-guide-it.md#mobile) · [Typing Effects](user-guide-it.md#menu-typing-options) · [Divider](user-guide-it.md#menu-nicklist-divider)

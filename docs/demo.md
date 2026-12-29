@@ -1,4 +1,6 @@
-# Explore MATRIX 5.5.0
+# Explore MATRIX 5.6.0
+
+The browser demo and older screenshots illustrate the desktop workflow. For the current controls use the [5.6.0 menu map](menu-map.md) and [Mobile guide](user-guide.md#mobile).
 
 [Documentation](README.md) · [Setup](setup.md) · [Menu map](menu-map.md)
 

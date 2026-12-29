@@ -1,9 +1,8 @@
-# MATRIX 5.5.0 FINAL · Commands
+# MATRIX 5.6.0 FINAL · Commands
 
 **EN** · [PL](commands-pl.md) · [IT](commands-it.md) · [DE](commands-de.md)
 
-[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.5.0.md)
-
+[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.6.0.md)
 
 MATRIX starts in **Auto** unless a profile specifies a mode. Auto selects **256 Colours** when `TERM` contains `256`, `direct` or `truecolor`. Otherwise it selects **ANSI 16**. If shades look wrong in PuTTY or KiTTY, choose **Menu → Personalisation → Appearance → Colour mode → ANSI 16** or type `/matrix colours 16`. The change takes effect immediately, without restarting Irssi or reconnecting to IRC.
 
@@ -60,3 +59,31 @@ Run commands in Irssi. Replace example targets. `/matrixhelp`, `/matrix help` an
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | List, save and load profiles |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rename and control Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Preview import or reset the default profile. Save a copy first |
+
+## Mobile layout and SSH
+
+**Mobile Auto · Touch On** · MATRIX adapts to a narrow terminal, including an SSH session on a phone. Check the current size and layout with `/matrix mobile status`. Desktop keeps the full settings menu. Mobile gives the chat more room by hiding the sidebar, pausing the Screen nicklist and stopping decorative motion.
+
+The shortcut `/mm` is active only in Mobile and only when free. If another script owns it, use `/matrix mobile menu` or replace `/mm` with `/matrix mobile` in the examples. The layout choice applies to the current script session. Loading the script again starts in Auto.
+
+| Command | Action |
+| --- | --- |
+| `/matrix mobile status` | Check size, layout and touch state |
+| `/matrix mobile auto` · `/matrix mobile on` · `/matrix mobile off` | Adapt automatically, force mobile or stay on desktop |
+| `/matrix mobile touch on` · `/matrix mobile touch off` · `/matrix mobile touch status` | Enable, disable or check touch |
+| `/mm` · `/mm menu` · `/mm x` | Open or close the mobile panel |
+| `/mm c` · `/mm n` · `/mm a` | List conversations, names or alerts |
+| `/mm +` · `/mm -` | Next or previous page |
+| `/mm go 2` · `/mm go 2.1` | Select the displayed window or item in a shared window |
+| `/mm net` · `/mm next` | Next network or next unread conversation |
+| `/mm up` · `/mm down` · `/mm live` | Move ten lines back, ten forward or return to live chat |
+| `/mm notes` · `/mm read 1` | List notes or read a note by ID |
+| `/mm new` · `/mm remind 30` | Write a note or set a reminder in minutes |
+| `/mm r` · `/mm ack 1` | Show due reminders or acknowledge the displayed ID |
+| `/matrix cursor status` · `/matrix cursor block` · `/matrix cursor underscore` | Check or change the cursor shape |
+
+With `/mm remind 30`, type the note, press Enter to review and press Enter again when prompted. The 30 minutes start when you save. Use Esc or `/cancel` to discard the edit. Acknowledging a due reminder keeps the note.
+
+Auto Privacy pauses in Mobile. The one-shot timer and manual mask remain available. Resizing cannot unlock a masked screen. Use `/matrix privacy off` to unlock. Privacy hides the view while IRC traffic and enabled logging can continue.
+
+[Mobile · SSH](user-guide.md#mobile) · [Typing Effects](user-guide.md#menu-typing-options) · [Divider](user-guide.md#menu-nicklist-divider)

@@ -2,7 +2,19 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · **IT** · [DE](roadmap-de.md)
 
-[Note di rilascio](release-5.5.0-it.md) · [Mappa dei menu](menu-map-it.md) · [Mappa dello script](source-map-it.md) · [CHANGELOG](../CHANGELOG.md)
+[Note di rilascio](release-5.6.0-it.md) · [Mappa dei menu](menu-map-it.md) · [Mappa dello script](source-map-it.md) · [CHANGELOG](../CHANGELOG.md)
+
+## Pubblicato in 5.6.0 FINAL · 2026-12-29
+
+- [x] **Mobile · SSH** MATRIX adatta la vista ai terminali stretti, anche nelle sessioni SSH da telefono. Controlla dimensioni e modalità con `/matrix mobile status`. Desktop conserva il menu completo. Mobile lascia più spazio alla chat nascondendo la barra laterale e sospendendo la lista dei nick di Screen e le animazioni.
+- [x] **Touch · `/mm`** Tocca **[#]** per aprire le conversazioni raggruppate per rete. **PM** e **@** mostrano gli avvisi. **R** indica i promemoria scaduti. Il terminale deve trasmettere gli eventi del mouse. Per selezionare il testo, chiudi il pannello e prova `/matrix mobile touch off`. Il mouse su Desktop ha impostazioni indipendenti.
+- [x] **Notes · Reminder** Dopo `/mm remind 30` scrivi la nota, premi Invio per rileggerla e premi di nuovo Invio alla richiesta di conferma. I 30 minuti decorrono dal salvataggio. Esc o `/cancel` annulla la modifica. La conferma di un promemoria conserva la nota.
+- [x] **Privacy** Auto Privacy si sospende in Mobile. Restano disponibili il timer singolo e la maschera manuale. Un cambio di dimensioni non sblocca lo schermo. Per sbloccarlo usa `/matrix privacy off`. Privacy nasconde la vista mentre traffico IRC e registrazione attiva possono proseguire.
+- [x] **Sidebar → Channels** Con **Active indicator** imposti insieme **Active arrow** e **Selection lines**. Entrambe restano regolabili separatamente. **Mixed** segnala scelte diverse e non è selezionabile. **Default** ripristina i due valori iniziali, **Style** segue il colore del tema. Active channel ha un colore proprio. Selection lines si sposta da Panel a Channels e continua a valere per i messaggi privati. Il divisore verticale, la barra del canale e le parentesi della rete hanno controlli separati. Nei pannelli stretti puoi vedere Indicator, Selection e Typing FX.
+- [x] **Effects → Typing Effects** **Typing Effects** riunisce Enabled, Colour e Flash time con **Cursor** (Shape, Colour) e **Input** (Prompt, Input text). Anche con i lampi disattivati puoi impostare cursore e testo. Le voci spostate da Appearance e Colour settings mantengono i valori salvati.
+- [x] **Nicklist → Colours → Divider** **Follow Sidebar** usa il colore di Panel → Dividers anche con la barra sinistra nascosta. **Default** ripristina il prefisso precedente, **Style** segue il tema e **Off** nasconde la linea aggiunta. Il colore scelto nella tavolozza è indipendente. La linea occupa la colonna del prefisso fino all’ultima riga disponibile. Il testo di un prefisso personalizzato ha la precedenza.
+- [x] **Irssi · `/reload`** Con `/reload` il bordo predefinito delle finestre di Irssi rimane scuro. La barra blu accanto al pannello è stata eliminata. I temi personalizzati conservano i loro bordi. Quando scarichi lo script dalla memoria, Irssi ripristina il suo aspetto.
+- [x] **IRC · PageUp** Durante i passaggi rapidi tra reti MATRIX controlla meglio la conversazione di destinazione. Il ridimensionamento conserva bozza e cursore. Dopo lo sblocco di Privacy vengono ripristinati la posizione nella cronologia, il funzionamento di PageUp e i pannelli. La protezione dell’incolla rimane attiva.
 
 ## Pubblicato in 5.5.0 FINAL · 2026-12-28
 
@@ -34,8 +46,6 @@
 
 ## Prossimi passi · SSH
 
-Il supporto per i client SSH mobili è in esame. Prima di scegliere una vista compatta occorre provare schermi stretti, rotazione, comandi tattili, tastiera virtuale, selezione e incolla su iOS e Android. Nessuna data è stata fissata.
-
-- [ ] Mantenere la disposizione desktop e i profili esistenti.
+- [ ] Restano da verificare rotazione, tastiera, tocco, scorrimento, selezione e incolla via SSH su dispositivi iOS e Android reali. Annota il client, le dimensioni del terminale e lo stato di Mobile.
 
 [GitHub Issues](https://github.com/emiksel/matrix-irssi/issues/new/choose) · Indica terminale, sistema, dimensioni e passaggi per riprodurre il problema. Rimuovi i dati privati.

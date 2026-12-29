@@ -1,9 +1,8 @@
-# MATRIX 5.5.0 FINAL · Polecenia
+# MATRIX 5.6.0 FINAL · Polecenia
 
 [EN](commands.md) · **PL** · [IT](commands-it.md) · [DE](commands-de.md)
 
-[Instrukcja obsługi](user-guide-pl.md) · [Mapa Menu](menu-map-pl.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Plan rozwoju](roadmap-pl.md) · [Mapa skryptu](source-map-pl.md) · [Opis wydania](release-5.5.0-pl.md)
-
+[Instrukcja obsługi](user-guide-pl.md) · [Mapa Menu](menu-map-pl.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Plan rozwoju](roadmap-pl.md) · [Mapa skryptu](source-map-pl.md) · [Opis wydania](release-5.6.0-pl.md)
 
 Domyślny tryb to **Auto**, chyba że profil ma zapisany inny wybór. Auto włącza **256 Colours**, gdy `TERM` zawiera `256`, `direct` lub `truecolor`. W pozostałych przypadkach wybiera **ANSI 16**. Jeśli odcienie w PuTTY lub KiTTY wyglądają nieprawidłowo, wybierz **Menu → Personalisation → Appearance → Colour mode → ANSI 16** albo wpisz `/matrix colours 16`. Zmiana działa od razu, bez restartu Irssi i ponownego łączenia z IRC.
 
@@ -60,3 +59,31 @@ Polecenia wydawaj w Irssi. Zastąp przykładowe cele własnymi. `/matrixhelp`, `
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Lista, zapis i odczyt profili |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Zmień nazwę i ustaw Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Podgląd importu lub reset profilu domyślnego. Najpierw zapisz kopię |
+
+## Tryb mobilny i SSH
+
+**Mobile Auto · Touch On** · MATRIX dostosowuje widok do wąskiego terminala, także w sesji SSH na telefonie. Wpisz `/matrix mobile status`, aby sprawdzić wymiary i układ. Desktop zachowuje pełne menu ustawień. W trybie Mobile rozmowa zajmuje więcej miejsca, bo znikają lewy panel i nicklista Screen, a animacje zostają wstrzymane.
+
+Skrót `/mm` działa w trybie Mobile, jeśli jest wolny. Gdy używa go inny skrypt, wpisz `/matrix mobile menu` lub zamień `/mm` na `/matrix mobile` w przykładach. Tryb obowiązuje do końca sesji skryptu. Po ponownym załadowaniu skrypt zaczyna od Auto.
+
+| Polecenie | Działanie |
+| --- | --- |
+| `/matrix mobile status` | Sprawdź wymiary, układ i stan dotyku |
+| `/matrix mobile auto` · `/matrix mobile on` · `/matrix mobile off` | Dostosuj automatycznie, wymuś Mobile lub pozostań na pulpicie |
+| `/matrix mobile touch on` · `/matrix mobile touch off` · `/matrix mobile touch status` | Włącz, wyłącz lub sprawdź obsługę dotyku |
+| `/mm` · `/mm menu` · `/mm x` | Otwórz lub zamknij panel mobilny |
+| `/mm c` · `/mm n` · `/mm a` | Pokaż rozmowy, nicki lub alerty |
+| `/mm +` · `/mm -` | Następna lub poprzednia strona |
+| `/mm go 2` · `/mm go 2.1` | Wybierz numer okna lub pozycję we wspólnym oknie |
+| `/mm net` · `/mm next` | Następna sieć lub kolejna nieprzeczytana rozmowa |
+| `/mm up` · `/mm down` · `/mm live` | Cofnij lub przewiń o dziesięć wierszy albo wróć do bieżących wiadomości |
+| `/mm notes` · `/mm read 1` | Pokaż notatki lub przeczytaj notatkę według ID |
+| `/mm new` · `/mm remind 30` | Dodaj notatkę lub ustaw przypomnienie za podaną liczbę minut |
+| `/mm r` · `/mm ack 1` | Pokaż aktywne przypomnienia lub potwierdź podane ID |
+| `/matrix cursor status` · `/matrix cursor block` · `/matrix cursor underscore` | Sprawdź lub zmień kształt kursora |
+
+Po `/mm remind 30` wpisz treść notatki. Naciśnij Enter, sprawdź tekst i po wyświetleniu prośby potwierdź ponownie Enterem. Odliczanie 30 minut zaczyna się przy zapisie. Esc lub `/cancel` anuluje edycję. Potwierdzenie przypomnienia zachowuje notatkę.
+
+W Mobile automatyczna blokada po bezczynności jest wstrzymana. Nadal działają jednorazowy timer i ręczne włączenie Privacy. Zmiana rozmiaru nie zdejmie maski. Aby ją wyłączyć, wpisz `/matrix privacy off`. Privacy zasłania widok, a ruch IRC i włączone logowanie mogą trwać.
+
+[Mobile · SSH](user-guide-pl.md#mobile) · [Typing Effects](user-guide-pl.md#menu-typing-options) · [Divider](user-guide-pl.md#menu-nicklist-divider)

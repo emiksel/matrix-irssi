@@ -1,5 +1,23 @@
 # Changelog
 
+## [5.6.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.6.0) · 29 December 2026
+
+- **Mobile SSH.** Auto switches to Compact or Safe on narrow terminals. Tap **[#]** to find conversations by network, or use `/mm` for windows, names, alerts, history, notes and reminders.
+- **Sidebar → Channels.** Active indicator changes the arrow and selection lines together. Set either separately to mix colours. Mixed displays the difference. Selection lines also apply to private messages.
+- **Effects → Typing Effects.** Set flashes, cursor shape and colour, prompt and input text in one place. Cursor and text controls remain available with flashes off.
+- **Nicklist → Colours → Divider.** The line beside the GNU Screen nicklist follows Sidebar → Panel → Dividers by default. Choose Style, an independent colour, Default for the previous look or Off.
+- **Reload and navigation.** Fixed the extra blue border after `/reload` with the default theme. Improved conversation targeting, paste handling and restoration of the draft, cursor, scrollback and desktop panels across resizing and Privacy.
+
+Auto leaves Desktop below 90 columns or 21 rows. It returns at 100 columns **and** 24 rows. Mobile uses Compact from 40 × 14 and Safe below either limit. These different thresholds prevent rapid switching when a keyboard opens. Finish any local edit or pending channel change before switching layouts.
+
+The shortcut `/mm` is active only in Mobile and only when free. If another script owns it, use `/matrix mobile menu` or replace `/mm` with `/matrix mobile` in the examples. The layout choice applies to the current script session. Loading the script again starts in Auto.
+
+Auto Privacy pauses in Mobile. The one-shot timer and manual mask remain available. Resizing cannot unlock a masked screen. Use `/matrix privacy off` to unlock. Privacy hides the view while IRC traffic and enabled logging can continue.
+
+Older profiles retain their colour choices. Divider starts at Follow Sidebar when absent. Use Save As for a new profile. Test with one active MATRIX copy.
+
+[Full release notes](docs/release-5.6.0.md) · [Test report](docs/testing-5.6.0.md) · [Source map](docs/source-map.md) · [Compare 5.5.0 and 5.6.0](https://github.com/emiksel/matrix-irssi/compare/v5.5.0...v5.6.0)
+
 ## [5.5.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.5.0) · 28 December 2026
 
 - **Two colour palettes.** Auto selects 256 Colours when the terminal entry advertises 256, direct or truecolor support. Otherwise it selects ANSI 16. Switch to ANSI 16 for a terminal’s basic and bright colours. Each palette keeps its own style, nickname colours and reminder colour. Saved profiles keep their mode, including Auto.

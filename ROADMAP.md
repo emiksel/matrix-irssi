@@ -1,8 +1,18 @@
 # MATRIX development roadmap
 
-[5.5.0 FINAL](docs/release-5.5.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 28 December 2026
+[5.6.0 FINAL](docs/release-5.6.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 29 December 2026
 
 [EN](docs/roadmap.md) · [PL](docs/roadmap-pl.md) · [IT](docs/roadmap-it.md) · [DE](docs/roadmap-de.md)
+
+## Released in 5.6.0
+
+- [x] **Mobile SSH.** Auto switches to Compact or Safe on narrow terminals. Tap **[#]** to find conversations by network, or use `/mm` for windows, names, alerts, history, notes and reminders.
+- [x] **Sidebar → Channels.** Active indicator changes the arrow and selection lines together. Set either separately to mix colours. Mixed displays the difference. Selection lines also apply to private messages.
+- [x] **Effects → Typing Effects.** Set flashes, cursor shape and colour, prompt and input text in one place. Cursor and text controls remain available with flashes off.
+- [x] **Nicklist → Colours → Divider.** The line beside the GNU Screen nicklist follows Sidebar → Panel → Dividers by default. Choose Style, an independent colour, Default for the previous look or Off.
+- [x] **Reload and navigation.** Fixed the extra blue border after `/reload` with the default theme. Improved conversation targeting, paste handling and restoration of the draft, cursor, scrollback and desktop panels across resizing and Privacy.
+
+[Full release notes](docs/release-5.6.0.md) · [Test report](docs/testing-5.6.0.md) · [Source map](docs/source-map.md)
 
 ## Released in 5.5.0
 
@@ -46,12 +56,8 @@ The five phases below describe the shipped interface. During testing, reminders 
 - [x] Handle reminders during Privacy and restore interaction after exit.
 - [x] Check small views, scrolling panels, sidebar recovery, network changes and saved profiles.
 
-## Under consideration
+## Next steps · SSH
 
-### Mobile SSH terminals
+- [ ] Physical iOS and Android clients still need checks for rotation, keyboards, touch, scroll, selection and paste over SSH. Record the client name, terminal dimensions and Mobile status.
 
-- [ ] Reproduce reports on iOS and Android using narrow terminals, orientation changes and on-screen keyboards.
-- [ ] Test touch, scrolling, selection and paste when mouse reporting differs across terminals.
-- [ ] Evaluate an opt-in compact layout and keyboard alternatives. Keep desktop behaviour and existing profiles intact.
-
-This is an investigation. Scope, version and release date remain open. [Share a reproducible example](https://issues.matrixirc.org) with the terminal name, operating system, dimensions and steps. Remove private data first.
+[Share a reproducible example](https://issues.matrixirc.org) with private text and account details removed.

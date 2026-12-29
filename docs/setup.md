@@ -6,17 +6,33 @@
 
 1. Install Irssi with Perl support and a terminal that supports mouse reporting. GNU Screen provides the embedded right-hand nicklist. The sidebar works independently.
 2. Follow the [verified installation steps](../README.md#install). If you already have this repository, you can instead install the root script directly using the commands below.
-3. Start Irssi in GNU Screen, run `/script load matrix-5.5.0.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
+3. Start Irssi in GNU Screen, run `/script load matrix-5.6.0.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
 4. Connect to a network using your usual Irssi setup, then join a channel. Open `/matrix menu` or select **Menu** at the top of the sidebar.
 
 From the repository root, for a new installation with Irssi's default configuration directory, run the following in a shell.
 
 ```sh
-sha256sum -c website/assets/matrix-5.5.0.pl.sha256 &&
-install -Dm644 matrix-5.5.0.pl "$HOME/.irssi/scripts/matrix-5.5.0.pl"
+sha256sum -c SHA256SUMS &&
+install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
 ```
 
 If you use Irssi's `--home` option, substitute your scripts directory throughout. Keep the script on disk. Its loader reopens the same file to compile the embedded Perl code.
+
+## Mobile layout and SSH
+
+MATRIX adapts to a narrow terminal, including an SSH session on a phone. Check the current size and layout with `/matrix mobile status`. Desktop keeps the full settings menu. Mobile gives the chat more room by hiding the sidebar, pausing the Screen nicklist and stopping decorative motion.
+
+Auto leaves Desktop below 90 columns or 21 rows. It returns at 100 columns **and** 24 rows. Mobile uses Compact from 40 × 14 and Safe below either limit. These different thresholds prevent rapid switching when a keyboard opens. Finish any local edit or pending channel change before switching layouts.
+
+Tap **[#]** to open conversations grouped by network. **PM** and **@** show alerts. **R** marks due reminders. Touch needs mouse reporting from the terminal. For native selection, close the panel and try `/matrix mobile touch off`. Desktop mouse settings are independent.
+
+The shortcut `/mm` is active only in Mobile and only when free. If another script owns it, use `/matrix mobile menu` or replace `/mm` with `/matrix mobile` in the examples. The layout choice applies to the current script session. Loading the script again starts in Auto.
+
+With `/mm remind 30`, type the note, press Enter to review and press Enter again when prompted. The 30 minutes start when you save. Use Esc or `/cancel` to discard the edit. Acknowledging a due reminder keeps the note.
+
+Auto Privacy pauses in Mobile. The one-shot timer and manual mask remain available. Resizing cannot unlock a masked screen. Use `/matrix privacy off` to unlock. Privacy hides the view while IRC traffic and enabled logging can continue.
+
+[Mobile commands](commands.md#mobile-layout-and-ssh) · [Desktop menu](menu-map.md)
 
 ## Terminal colours
 
@@ -38,7 +54,7 @@ Stop other sessions that share your configuration and back up the entire `~/.irs
 
 If MATRIX reports a conflict, reload the newer profile or save your changes under a new name. If a colour record is missing, stop saving and restore the matching files from the same backup. Keep `profiles.json`, `profile-colours.json`, `profile-ansi16.json`, `notes-ansi16.json`, `channel-confirm.json`, `notes.json` and `privacy.json` together when present. Keep a second private copy of any newer notes when rolling back.
 
-Run `/script list` and unload the previous MATRIX script by its displayed name. For a 5.4.0 script listed as `matrix_5_4_0`, use `/script unload matrix_5_4_0`. Remove any older MATRIX autorun link before adding a new one. Check for a separate nicklist script or other scripts that also control the sidebar, mouse or status bars.
+Run `/script list` and unload the previous MATRIX script by its displayed name. For a 5.5.0 script listed as `matrix_5_5_0`, use `/script unload matrix_5_5_0`. Remove any older MATRIX autorun link before adding a new one. Check for a separate nicklist script or other scripts that also control the sidebar, mouse or status bars.
 
 Install the verified file, load it once, and check `/matrix doctor`. Test resizing the terminal, switching channels and opening a private chat before enabling autorun.
 
@@ -50,7 +66,7 @@ Once the manual load works, run this once in your shell.
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.5.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.5.0.pl"
+ln -s ../matrix-5.6.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0.pl"
 ```
 
 To stop automatic loading, remove only that link. To unload the running copy, use `/script list` and `/script unload matrix_5_5_0`. Your saved profiles remain on disk.
@@ -90,6 +106,8 @@ Set **Nicklist → Nick order → Activity**, then select the number of names an
 | Symptom | What to check |
 | --- | --- |
 | Irssi does not recognise `/script` | Check that your Irssi installation includes the Perl module. Try `/load perl` and then `/script list`. |
+| Need the full desktop menu | Use `/matrix mobile off` and enlarge the terminal. Restore `/matrix mobile auto` afterwards. |
+| No divider on the right | Black on black can make the line invisible. Try Style or a bright colour. In a busy GNU Screen session the extra column can increase terminal output. Choose Off to reduce it. |
 | No right-hand list | Run Irssi inside GNU Screen, join a channel and enter `/nicklist screen`. MATRIX looks for Screen in `/usr/bin/screen` or `/bin/screen`. |
 | Columns are displaced after resizing | Check `/matrix doctor`, then try `/nicklist screensize` and `/nicklist update` inside Screen. |
 | Selection or paste triggers a click | Hold **Left Shift** for native terminal selection. Use `/matrixmouse off` to pause mouse handling and `/matrixmouse on` to restore it. |

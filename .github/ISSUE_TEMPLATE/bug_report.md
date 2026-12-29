@@ -20,10 +20,11 @@ Give the menu path, command or mouse sequence. For sidebar problems include the 
 
 ## Environment
 
-- MATRIX version (e.g. 5.5.0 FINAL), previous working version and Irssi version:
+- MATRIX version (e.g. 5.6.0 FINAL), previous working version and Irssi version:
 - OS and terminal emulator:
 - GNU Screen version, if used:
 - Terminal size, `TERM` and output of `/matrix colours`:
+- For a small screen, include the SSH client, before/after dimensions, rotation or keyboard state, and `/matrix mobile status` output.
 - Other interface scripts:
 - Relevant output from `/matrix doctor`:
 

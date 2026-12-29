@@ -1,10 +1,8 @@
-# MATRIX 5.5.0 FINAL · Guida utente
+# MATRIX 5.6.0 FINAL · Guida utente
 
 [EN](user-guide.md) · [PL](user-guide-pl.md) · **IT** · [DE](user-guide-de.md)
 
-[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.5.0-it.md)
-
-
+[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.6.0-it.md)
 
 Indice
 
@@ -41,7 +39,7 @@ Indice
 31. [Domande frequenti](#ch-31)
 32. [Novità](#ch-32)
 
-[Indice delle opzioni](#menu-home)
+[Indice delle opzioni](#menu-home) · [Interfaccia mobile e SSH](#mobile) · [Typing Effects](#menu-typing-options) · [Divider](#menu-nicklist-divider)
 
 <a name="ch-01"></a>
 
@@ -62,15 +60,15 @@ Usa Irssi con Perl e un terminale UTF-8 che trasmetta gli eventi del mouse. GNU 
 Esegui i comandi della shell in una cartella vuota. Verifica la somma prima di installare. Carica lo script in Irssi e controlla la diagnostica. Attiva l’avvio automatico dopo una prova manuale riuscita.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.5.0/matrix-5.5.0.pl &&
-printf '%s\n' '371ac395b3483f121de9f19b8ee3f536d85c5d3b44352d5980da12a22051e10d  matrix-5.5.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.5.0.pl "$HOME/.irssi/scripts/matrix-5.5.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0/matrix-5.6.0.pl &&
+printf '%s\n' '5ab365c10eae83ba3186a71980f36c5d15034611c18260d215af8c2810e3a5db  matrix-5.6.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.5.0.pl
+/script load matrix-5.6.0.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -79,7 +77,7 @@ install -Dm644 matrix-5.5.0.pl "$HOME/.irssi/scripts/matrix-5.5.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.5.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.5.0.pl"
+ln -s ../matrix-5.6.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0.pl"
 ```
 
 <a name="ch-04"></a>
@@ -90,11 +88,15 @@ Crea una copia privata della configurazione, degli script e di `~/.irssi/matrix/
 
 Salva tutta la directory `~/.irssi/matrix/`, inclusi `profile-ansi16.json` e `notes-ansi16.json` se presenti. Le modalità colore salvate restano attive. I profili precedenti ereditano le impostazioni Privacy mancanti dagli effetti esistenti. Prova un nuovo profilo prima di sostituire quello abituale.
 
+I vecchi profili conservano i colori. Se Divider è assente, usa Follow Sidebar. Crea un profilo con Save As. Mantieni attiva una sola copia di MATRIX.
+
 <a name="ch-05"></a>
 
 ## 5. Prima sessione
 
-Connettiti come al solito, entra in un canale di prova e apri Menu o digita `/matrix menu`. Scegli Appearance → Style, salva con Save As e chiudi con [x] o `/matrix menu off`.
+**Mobile Auto · Touch On** · MATRIX adatta la vista ai terminali stretti, anche nelle sessioni SSH da telefono. Controlla dimensioni e modalità con `/matrix mobile status`. Desktop conserva il menu completo. Mobile lascia più spazio alla chat nascondendo la barra laterale e sospendendo la lista dei nick di Screen e le animazioni. [Mobile](#mobile)
+
+**Desktop** · Connettiti come al solito, entra in un canale di prova e apri Menu o digita `/matrix menu`. Scegli Appearance → Style, salva con Save As e chiudi con [x] o `/matrix menu off`.
 
 La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
 
@@ -184,15 +186,15 @@ In [i] Hide nasconde nome e argomento, Park fissa il canale e Mute silenzia gli 
 
 ## 18. Impostazioni dei colori
 
-Scegli prima Style, poi personalizza. Menu → Sidebar → Active arrow modifica solo la freccia. Active channel usa un colore separato. Default annulla una scelta manuale. Salva il risultato con Save As.
+**Menu → Sidebar → Channels** · Con **Active indicator** imposti insieme **Active arrow** e **Selection lines**. Entrambe restano regolabili separatamente. **Mixed** segnala scelte diverse e non è selezionabile. **Default** ripristina i due valori iniziali, **Style** segue il colore del tema. Active channel ha un colore proprio.
 
 Controlla la modalità con `/matrix colours`. `/matrix colours 256` ripristina la tavolozza estesa. `/matrix colours auto` si basa sul valore di `TERM` visto da Irssi, anche in GNU Screen. La scelta vale per tutta la sessione. ANSI 16 usa i colori del terminale, quindi le tonalità dipendono dalla sua configurazione.
 
 Al primo passaggio ad ANSI 16, MATRIX sceglie i colori di base o luminosi più vicini. Ogni tavolozza conserva stile e colori propri. Nelle barre strette cerca Mode. Il segno `[x]` indica la scelta attiva. Usa **Save As** per creare un profilo, poi **Save Matrix** o **Auto Save** per le modifiche. Il solo `/save` di Irssi non salva il profilo MATRIX.
 
-Appearance riunisce stile, modalità colore e cursore. In Sidebar puoi regolare separatamente Network brackets, Status brackets, Channel separator e Selection lines. Dividers controlla la linea verticale. Nelle barre strette cerca Network [], Status [], Channel / e Selection. Back riapre la pagina precedente.
+Selection lines si sposta da Panel a Channels e continua a valere per i messaggi privati. Il divisore verticale, la barra del canale e le parentesi della rete hanno controlli separati. Nei pannelli stretti puoi vedere Indicator, Selection e Typing FX.
 
-In Colour settings, CLOCK → Colour cambia il colore degli orari nei canali e nelle conversazioni private. INFO BAR, Messages, Events, Event details e INPUT hanno controlli dedicati. L’indice mostra le scelte per 256 colori. ANSI 16 offre da `c0` a `c15` e le opzioni automatiche o ereditate disponibili.
+L’indice mostra le scelte di 256 Colours. ANSI 16 usa i colori del terminale e le opzioni di ereditarietà disponibili. CLOCK → Colour modifica il colore degli orari in chat. Orologio, barra informativa, messaggi ed eventi. Prompt e Input text si trovano in Effects → Typing Effects.
 
 <a name="ch-19"></a>
 
@@ -214,6 +216,8 @@ Per nascondere JOIN ovunque tranne in una stanza, disattiva Show JOIN a livello 
 
 Scegli fra Classic, Neon, Ice, Amber, Pink, Violet, White, Dark e Minimal. Riselezionare uno stile azzera i colori personalizzati della tavolozza. Effects → CHANNEL EFFECTS → Mode offre Rain, Stars e Off. Minimal sospende le animazioni. `/matrix motion off` ferma il movimento e mantiene l’interfaccia.
 
+[Effects → Typing Effects](#menu-typing-options) · **Typing Effects** riunisce Enabled, Colour e Flash time con **Cursor** (Shape, Colour) e **Input** (Prompt, Input text). Anche con i lampi disattivati puoi impostare cursore e testo. Le voci spostate da Appearance e Colour settings mantengono i valori salvati.
+
 <a name="ch-22"></a>
 
 ## 22. Note e promemoria
@@ -230,7 +234,9 @@ I nuovi blocchi note usano **Local**, il fuso orario del processo Irssi. Zone sc
 
 ## 23. Privacy
 
-Clicca Privacy OFF per coprire lo schermo e Privacy ON per tornare. L’invio è bloccato. Testo digitato, orologio e totali di rete possono restare visibili. I log attivi continuano. Gli avvisi attendono lo sblocco. Blocca anche la sessione quando lasci il dispositivo.
+**Desktop** · Clicca Privacy OFF per coprire lo schermo e Privacy ON per tornare. L’invio è bloccato. Testo digitato, orologio e totali di rete possono restare visibili. I log attivi continuano. Gli avvisi attendono lo sblocco. Blocca anche la sessione quando lasci il dispositivo.
+
+**Mobile** · Auto Privacy si sospende in Mobile. Restano disponibili il timer singolo e la maschera manuale. Un cambio di dimensioni non sblocca lo schermo. Per sbloccarlo usa `/matrix privacy off`. Privacy nasconde la vista mentre traffico IRC e registrazione attiva possono proseguire.
 
 **Menu → Automation → Privacy** offre impostazioni separate per Rain, Stars e Clock. Velocità, densità, luminosità e frequenza dei bagliori sono indipendenti dagli effetti della chat. Scegli il formato dell’ora e colori distinti per ora e data. Con Effect Off la conversazione resta coperta.
 
@@ -326,9 +332,43 @@ Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`,
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rinomina e imposta Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Anteprima importazione o ripristino profilo predefinito. Salva prima una copia |
 
+<a name="mobile"></a>
+
+### Interfaccia mobile e SSH
+
+**Mobile Auto · Touch On** · MATRIX adatta la vista ai terminali stretti, anche nelle sessioni SSH da telefono. Controlla dimensioni e modalità con `/matrix mobile status`. Desktop conserva il menu completo. Mobile lascia più spazio alla chat nascondendo la barra laterale e sospendendo la lista dei nick di Screen e le animazioni.
+
+Auto esce da Desktop sotto le 90 colonne o le 21 righe. Per tornare servono 100 colonne **e** 24 righe. Mobile usa Compact a partire da 40 × 14 e Safe al di sotto di una delle due soglie. Le soglie distinte evitano continui cambi di vista quando appare la tastiera. Concludi la modifica locale o conferma o annulla le modifiche al canale prima di cambiare vista.
+
+Tocca **[#]** per aprire le conversazioni raggruppate per rete. **PM** e **@** mostrano gli avvisi. **R** indica i promemoria scaduti. Il terminale deve trasmettere gli eventi del mouse. Per selezionare il testo, chiudi il pannello e prova `/matrix mobile touch off`. Il mouse su Desktop ha impostazioni indipendenti.
+
+La scorciatoia `/mm` funziona solo in Mobile, se libera. Se un altro script la usa, digita `/matrix mobile menu` o sostituisci `/mm` con `/matrix mobile` negli esempi. La modalità vale per la sessione dello script. Al successivo caricamento si riparte da Auto.
+
+| Comando | Azione |
+| --- | --- |
+| `/matrix mobile status` | Controlla dimensioni, modalità e stato del tocco |
+| `/matrix mobile auto` · `/matrix mobile on` · `/matrix mobile off` | Adatta automaticamente, forza Mobile o resta in Desktop |
+| `/matrix mobile touch on` · `/matrix mobile touch off` · `/matrix mobile touch status` | Attiva, disattiva o controlla il tocco |
+| `/mm` · `/mm menu` · `/mm x` | Apri o chiudi il pannello mobile |
+| `/mm c` · `/mm n` · `/mm a` | Elenca conversazioni, nick o avvisi |
+| `/mm +` · `/mm -` | Pagina successiva o precedente |
+| `/mm go 2` · `/mm go 2.1` | Seleziona la finestra o una voce nella finestra condivisa |
+| `/mm net` · `/mm next` | Rete successiva o prossima conversazione non letta |
+| `/mm up` · `/mm down` · `/mm live` | Torna indietro di dieci righe, avanza di dieci o torna alla chat in diretta |
+| `/mm notes` · `/mm read 1` | Elenca le note o leggine una per ID |
+| `/mm new` · `/mm remind 30` | Scrivi una nota o imposta un promemoria in minuti |
+| `/mm r` · `/mm ack 1` | Mostra i promemoria scaduti o conferma l’ID indicato |
+| `/matrix cursor status` · `/matrix cursor block` · `/matrix cursor underscore` | Controlla o cambia la forma del cursore |
+
+Dopo `/mm remind 30` scrivi la nota, premi Invio per rileggerla e premi di nuovo Invio alla richiesta di conferma. I 30 minuti decorrono dal salvataggio. Esc o `/cancel` annulla la modifica. La conferma di un promemoria conserva la nota.
+
+Auto Privacy si sospende in Mobile. Restano disponibili il timer singolo e la maschera manuale. Un cambio di dimensioni non sblocca lo schermo. Per sbloccarlo usa `/matrix privacy off`. Privacy nasconde la vista mentre traffico IRC e registrazione attiva possono proseguire.
+
 <a name="ch-30"></a>
 
 ## 30. Risoluzione dei problemi
+
+Dopo molti ridimensionamenti estremi la barra può scomparire brevemente. Carica MATRIX prima di dividere manualmente la finestra a destra. Se vedi solo una parte di una bozza lunga, Ctrl+A e Ctrl+E portano il cursore alle estremità. Verifica il destinatario prima di inviare.
 
 Pannello assente? Allarga il terminale ed esegui `/matrix doctor` e `/netbars refresh`. Escludi script doppi prima di `/netbars rebuild`. Per clic imprecisi verifica `/matrixmouse status`. Indica versioni, dimensioni e passaggi. Elimina messaggi, indirizzi e chiavi.
 
@@ -350,11 +390,17 @@ Se una conversazione sostituisce la barra laterale, annota rete, canale, numeri 
 
 ## 32. Novità
 
-La chat e Privacy hanno effetti indipendenti. MATRIX conserva due tavolozze, ripristina la posizione nella cronologia dopo Privacy ed esclude i NOTICE riconosciuti del server dai contatori antispam.
+MATRIX adatta la vista ai terminali stretti, anche nelle sessioni SSH da telefono. Controlla dimensioni e modalità con `/matrix mobile status`. Desktop conserva il menu completo. Mobile lascia più spazio alla chat nascondendo la barra laterale e sospendendo la lista dei nick di Screen e le animazioni. Durante i passaggi rapidi tra reti MATRIX controlla meglio la conversazione di destinazione. Il ridimensionamento conserva bozza e cursore. Dopo lo sblocco di Privacy vengono ripristinati la posizione nella cronologia, il funzionamento di PageUp e i pannelli. La protezione dell’incolla rimane attiva.
 
-La lista dei nick si ripristina più rapidamente dopo un ridimensionamento in GNU Screen. Le aree cliccabili restano allineate anche in elenchi di canali larghi. Il cambio di tavolozza annulla un gesto del mouse incompleto. Il filtro dei log riconosce anche comandi sensibili separati da tabulazioni.
+**Menu → Sidebar → Channels** · Selection lines si sposta da Panel a Channels e continua a valere per i messaggi privati. Il divisore verticale, la barra del canale e le parentesi della rete hanno controlli separati. Nei pannelli stretti puoi vedere Indicator, Selection e Typing FX.
 
-[CHANGELOG](../CHANGELOG.md) · [5.5.0 FINAL](release-5.5.0-it.md)
+**Menu → Effects → Typing Effects** · **Typing Effects** riunisce Enabled, Colour e Flash time con **Cursor** (Shape, Colour) e **Input** (Prompt, Input text). Anche con i lampi disattivati puoi impostare cursore e testo. Le voci spostate da Appearance e Colour settings mantengono i valori salvati.
+
+**Follow Sidebar** usa il colore di Panel → Dividers anche con la barra sinistra nascosta. **Default** ripristina il prefisso precedente, **Style** segue il tema e **Off** nasconde la linea aggiunta. Il colore scelto nella tavolozza è indipendente. La linea occupa la colonna del prefisso fino all’ultima riga disponibile. Il testo di un prefisso personalizzato ha la precedenza.
+
+Con `/reload` il bordo predefinito delle finestre di Irssi rimane scuro. La barra blu accanto al pannello è stata eliminata. I temi personalizzati conservano i loro bordi. Quando scarichi lo script dalla memoria, Irssi ripristina il suo aspetto.
+
+[CHANGELOG](../CHANGELOG.md) · [5.6.0 FINAL](release-5.6.0-it.md)
 
 ## Indice delle opzioni
 
@@ -368,12 +414,12 @@ La lista dei nick si ripristina più rapidamente dopo un ridimensionamento in GN
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| [Appearance](#menu-appearance) | Apre il sottomenu | Scegli stile, modalità colore e cursore. |
+| [Appearance](#menu-appearance) | Apre il sottomenu | Stile e modalità colore. |
 | [Sidebar](#menu-sidebar) | Apre il sottomenu | Configura a sinistra l'elenco delle conversazioni. |
 | [Nicklist](#menu-list-options) | Apre il sottomenu | Configura a destra l'elenco dei membri del canale. |
 | [Nicknames](#menu-nicknames) | Apre il sottomenu | Modifica i colori dei nick in chat, l'allineamento e la destinazione di WHOIS. |
-| [Effects](#menu-effects) | Apre il sottomenu | Configura effetti della chat, transizioni e digitazione. |
-| [Colour settings](#menu-colour-settings) | Apre il sottomenu | Regola orologio, barra informativa, chat e campo di scrittura. |
+| [Effects](#menu-effects) | Apre il sottomenu | Motion · Channel Effects · Window Transitions · [Typing Effects](#menu-typing-options) · GNU Screen |
+| [Colour settings](#menu-colour-settings) | Apre il sottomenu | Orologio, barra informativa, messaggi ed eventi. Prompt e Input text si trovano in Effects → Typing Effects. |
 
 #### MESSAGES
 
@@ -423,19 +469,12 @@ La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TER
 | Style | Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal · **Classic** | Scegli lo stile visivo principale. Selezionare o riselezionare uno stile ripristina i colori manuali dei ruoli e sospende le personalizzazioni individuali dei nick. Minimal sospende le animazioni. |
 | Colour mode | **Auto** / ANSI 16 / 256 Colours | `/matrix colours` · `/matrix colours 16` · `/matrix colours 256` · `/matrix colours auto` |
 
-#### CURSOR
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Shape | Block / Underscore · **Underscore** | Scegli un blocco pieno o un trattino basso come cursore di input. L'aspetto effettivo dipende dal terminale. |
-| Colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Imposta il colore del cursore se il terminale lo supporta. |
-
 <a name="menu-sidebar"></a>
 <a name="menu-side-colours"></a>
 
 ### Sidebar
 
-Appearance riunisce stile, modalità colore e cursore. In Sidebar puoi regolare separatamente Network brackets, Status brackets, Channel separator e Selection lines. Dividers controlla la linea verticale. Nelle barre strette cerca Network [], Status [], Channel / e Selection. Back riapre la pagina precedente.
+Selection lines si sposta da Panel a Channels e continua a valere per i messaggi privati. Il divisore verticale, la barra del canale e le parentesi della rete hanno controlli separati. Nei pannelli stretti puoi vedere Indicator, Selection e Typing FX.
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
@@ -459,7 +498,9 @@ Appearance riunisce stile, modalità colore e cursore. In Sidebar puoi regolare 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Active channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Canale attualmente selezionato. |
+| [Active indicator](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Imposta entrambi gli indicatori. Mixed segnala scelte diverse. |
 | [Active arrow](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Solo freccia |
+| Selection lines | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Linee di selezione per canali e messaggi privati. |
 | Channel names | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Nomi degli altri canali. |
 | Channel numbers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Numeri delle finestre accanto ai canali. |
 
@@ -478,7 +519,6 @@ Appearance riunisce stile, modalità colore e cursore. In Sidebar puoi regolare 
 | --- | --- | --- |
 | Controls colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Simboli di controllo della barra laterale. |
 | Dividers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | `│` |
-| Selection lines | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | `───` |
 | Menu | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Pulsante di apertura del menu. |
 | Privacy | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Pulsante Privacy. |
 
@@ -517,6 +557,15 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
 | Nick colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Scegli i colori della nicklist a destra. Follow chat segue i colori dei nick in chat (usa il tema se sono disattivati senza eccezioni). Default usa le tonalità dei ruoli predefinite. Mixed assegna colori ai nick. By rank usa Rank colours. una palette con nome o numero assegna a tutti la tonalità scelta. |
 | Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore dei nick nel gruppo dei partecipanti recenti. La lista completa mantiene i colori normali. il tuo nick usa My nick se configurato. |
 | My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del tuo nick nella lista. |
+| [Divider](#menu-nicklist-divider) | **Follow Sidebar** / Default / Style / Off / ANSI 16 / 256 Colours | Separatore destro della lista dei nick in GNU Screen. |
+
+<a name="menu-nicklist-divider"></a>
+
+##### Nicklist → Colours → Divider
+
+**Follow Sidebar** usa il colore di Panel → Dividers anche con la barra sinistra nascosta. **Default** ripristina il prefisso precedente, **Style** segue il tema e **Off** nasconde la linea aggiunta. Il colore scelto nella tavolozza è indipendente. La linea occupa la colonna del prefisso fino all’ultima riga disponibile. Il testo di un prefisso personalizzato ha la precedenza.
+
+Una linea nera su sfondo nero è invisibile. Prova Style o un colore chiaro. In GNU Screen con molto traffico la colonna aggiuntiva può aumentare i dati inviati al terminale. Scegli Off per ridurli.
 
 #### RANK COLOURS
 
@@ -563,6 +612,17 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
 | Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore dell'animazione di transizione tra finestre. |
 | Duration | 180 / 250 / 360 / 500 / 700 / 900 ms · **360 ms** | Durata della transizione tra finestre. Può apparire anche una durata personalizzata esistente valida nell'intervallo. |
 
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| [Typing Effects](#menu-typing-options) | Apre il sottomenu | Enabled · Colour · Flash time · Cursor · Input |
+| [GNU Screen](#menu-screen-settings) | Apre il sottomenu | Configura le funzioni specifiche di Screen (visibili solo in GNU Screen). |
+
+<a name="menu-typing-options"></a>
+
+### Effects → Typing Effects
+
+**Typing Effects** riunisce Enabled, Colour e Flash time con **Cursor** (Shape, Colour) e **Input** (Prompt, Input text). Anche con i lampi disattivati puoi impostare cursore e testo. Le voci spostate da Appearance e Colour settings mantengono i valori salvati.
+
 #### TYPING EFFECTS
 
 | Opzione | Valori / predefinito | Descrizione |
@@ -571,9 +631,19 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
 | Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Colore del lampeggio durante la digitazione. |
 | Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms · **35 ms** | Durata del lampeggio di digitazione. Può apparire anche una durata personalizzata valida nell'intervallo. |
 
+#### CURSOR
+
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| [GNU Screen](#menu-screen-settings) | Apre il sottomenu | Configura le funzioni specifiche di Screen (visibili solo in GNU Screen). |
+| Shape | Block / Underscore · **Underscore** | Scegli un blocco pieno o un trattino basso come cursore di input. L'aspetto effettivo dipende dal terminale. |
+| Colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Imposta il colore del cursore se il terminale lo supporta. |
+
+#### INPUT
+
+| Opzione | Valori / predefinito | Descrizione |
+| --- | --- | --- |
+| Prompt | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del prompt di input. |
+| Input text | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del testo digitato. |
 
 <a name="menu-rain-options"></a>
 
@@ -603,7 +673,7 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
 
 ### Colour settings
 
-In Colour settings, CLOCK → Colour cambia il colore degli orari nei canali e nelle conversazioni private. INFO BAR, Messages, Events, Event details e INPUT hanno controlli dedicati. L’indice mostra le scelte per 256 colori. ANSI 16 offre da `c0` a `c15` e le opzioni automatiche o ereditate disponibili.
+L’indice mostra le scelte di 256 Colours. ANSI 16 usa i colori del terminale e le opzioni di ereditarietà disponibili. CLOCK → Colour modifica il colore degli orari in chat. Orologio, barra informativa, messaggi ed eventi. Prompt e Input text si trovano in Effects → Typing Effects.
 
 #### CLOCK
 
@@ -630,13 +700,6 @@ In Colour settings, CLOCK → Colour cambia il colore degli orari nei canali e n
 | [Messages](#menu-chat-colours) | Apre il sottomenu | Scegli i colori per i diversi tipi di testo in chat. |
 | [Events](#menu-chat-events) | Apre il sottomenu | Scegli i colori per gli eventi della chat. |
 | [Event details](#menu-chat-details) | Apre il sottomenu | Nickname · Ident@Host · Brackets · Reason |
-
-#### INPUT
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Prompt | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del prompt di input. |
-| Input text | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Colore del testo digitato. |
 
 <a name="menu-chat-colours"></a>
 

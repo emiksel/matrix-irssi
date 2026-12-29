@@ -2,7 +2,19 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · **DE**
 
-[Versionshinweise](release-5.5.0-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+[Versionshinweise](release-5.6.0-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+
+## Veröffentlicht in 5.6.0 FINAL · 2026-12-29
+
+- [x] **Mobile · SSH** MATRIX passt sich an schmale Terminals an, auch bei SSH auf dem Smartphone. Mit `/matrix mobile status` prüfst du Größe und Ansicht. Desktop bietet das vollständige Menü. Mobile schafft mehr Platz für den Chat, blendet die Seitenleiste aus und pausiert die Screen-Nickliste und die Animationen.
+- [x] **Touch · `/mm`** Tippe auf **[#]**, um die nach Netzwerk gruppierten Gespräche zu öffnen. **PM** und **@** zeigen Hinweise an, **R** fällige Erinnerungen. Das Terminal muss Mausereignisse übertragen. Zur Textauswahl schließe die Ansicht und probiere `/matrix mobile touch off`. Die Desktop-Maus bleibt separat einstellbar.
+- [x] **Notes · Reminder** Gib nach `/mm remind 30` den Text ein. Drücke die Eingabetaste zum Prüfen und nach Aufforderung erneut zum Speichern. Die 30 Minuten beginnen beim Speichern. Esc oder `/cancel` verwirft die Eingabe. Beim Bestätigen einer Erinnerung bleibt die Notiz erhalten.
+- [x] **Privacy** Auto Privacy pausiert in Mobile. Der einmalige Timer und die manuelle Sperre bleiben verfügbar. Eine Größenänderung hebt die Sperre nicht auf. Mit `/matrix privacy off` entsperrst du die Ansicht. IRC-Verkehr und aktivierte Protokollierung können im Hintergrund weiterlaufen.
+- [x] **Sidebar → Channels** Mit **Active indicator** stellst du **Active arrow** und **Selection lines** gemeinsam ein. Beide lassen sich weiterhin einzeln ändern. **Mixed** zeigt abweichende Werte an und ist keine wählbare Farbe. **Default** setzt beide zurück, **Style** übernimmt den Akzent des Stils. Active channel hat eine eigene Farbe. Selection lines ist von Panel zu Channels gewandert und gilt weiterhin für private Nachrichten. Die senkrechte Trennlinie, der Schrägstrich am Kanal und die Netzwerkklammern bleiben getrennt einstellbar. Bei wenig Platz erscheinen Indicator, Selection und Typing FX.
+- [x] **Effects → Typing Effects** **Typing Effects** enthält Enabled, Colour und Flash time sowie **Cursor** (Shape, Colour) und **Input** (Prompt, Input text). Cursor und Text bleiben bei deaktiviertem Blitzeffekt einstellbar. Die Einträge aus Appearance und Colour settings behalten ihre gespeicherten Werte.
+- [x] **Nicklist → Colours → Divider** **Follow Sidebar** verwendet die Farbe von Panel → Dividers auch bei ausgeblendeter Seitenleiste. **Default** stellt das bisherige Präfix wieder her, **Style** folgt der Akzentfarbe und **Off** blendet die zusätzliche Linie aus. Eine gewählte Palettenfarbe bleibt unabhängig. Die Linie nutzt die vorhandene Präfixspalte bis zur letzten verfügbaren Zeile. Eigener Präfixtext hat Vorrang.
+- [x] **Irssi · `/reload`** Nach `/reload` bleibt der normale Irssi-Fensterrand dunkel. Der zusätzliche blaue Balken neben der Seitenleiste entfällt. Eigene Themes behalten ihren Rand. Beim Entladen stellt Irssi das ursprüngliche Erscheinungsbild wieder her.
+- [x] **IRC · PageUp** Beim schnellen Netzwerkwechsel prüft MATRIX das Zielgespräch genauer. Größenänderungen erhalten Entwurf und Cursorposition. Nach dem Entsperren von Privacy werden Leseposition, PageUp-Verhalten und Desktop-Leisten wiederhergestellt. Der Einfügeschutz bleibt aktiv.
 
 ## Veröffentlicht in 5.5.0 FINAL · 2026-12-28
 
@@ -34,8 +46,6 @@
 
 ## Nächste Schritte · SSH
 
-Mobile SSH-Clients werden noch untersucht. Vor der Entscheidung über eine kompakte Ansicht stehen Tests mit schmalen Displays, Drehung, Touchbedienung, Bildschirmtastatur, Auswahl und Einfügen unter iOS und Android an. Ein Termin steht noch nicht fest.
-
-- [ ] Desktop-Ansicht und bestehende Profile beibehalten.
+- [ ] Drehung, Tastatur, Berührung, Scrollen, Auswahl und Einfügen über SSH müssen noch auf echten iOS- und Android-Geräten geprüft werden. Notiere Client, Terminalgröße und Mobile-Status.
 
 [GitHub Issues](https://github.com/emiksel/matrix-irssi/issues/new/choose) · Nenne Terminal, Betriebssystem, Fenstergröße und Schritte zum Nachstellen. Entferne vorher persönliche Daten.

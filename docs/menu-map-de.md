@@ -1,16 +1,24 @@
-# MATRIX 5.5.0 FINAL · Menüübersicht
+# MATRIX 5.6.0 FINAL · Menüübersicht
 
 [EN](menu-map.md) · [PL](menu-map-pl.md) · [IT](menu-map-it.md) · **DE**
 
 [Benutzerhandbuch](user-guide-de.md) · [Befehle](commands-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md)
 
-Der Pfeil markiert das aktive Fenster. [i] gehört zum Kanal, Menu enthält die allgemeinen Einstellungen. Unten in der Leiste steht REMINDER links, Privacy rechts. Nutze Prev und Next bei wenig Platz. Verbreitere das Terminal, wenn die Leiste verschwindet.
+**Desktop** · Der Pfeil markiert das aktive Fenster. [i] gehört zum Kanal, Menu enthält die allgemeinen Einstellungen. Unten in der Leiste steht REMINDER links, Privacy rechts. Nutze Prev und Next bei wenig Platz. Verbreitere das Terminal, wenn die Leiste verschwindet.
+
+[Mobile · SSH](user-guide-de.md#mobile) · [Typing Effects](user-guide-de.md#menu-typing-options) · [Divider](user-guide-de.md#menu-nicklist-divider)
 
 Überschriften gruppieren die Optionen. Klicke die Einträge darunter an. Verfügbarkeit hängt von Netz, Rechten und Terminalgröße ab.
 
 Die Voreinstellung ist **Auto**, sofern das Profil keinen anderen Modus vorgibt. Enthält `TERM` den Wert `256`, `direct` oder `truecolor`, wählt Auto **256 Colours**. Andernfalls gilt **ANSI 16**. Falls die Farben in PuTTY oder KiTTY anders als erwartet aussehen, wähle **Menu → Personalisation → Appearance → Colour mode → ANSI 16** oder gib `/matrix colours 16` ein. Die Änderung wirkt sofort, ohne Irssi neu zu starten oder die IRC-Verbindung zu trennen.
 
-Appearance enthält Stil, Farbmodus und Cursor. In Sidebar lassen sich Network brackets, Status brackets, Channel separator und Selection lines getrennt einstellen. Dividers steuert die senkrechte Linie. Bei wenig Platz heißen die Einträge Network [], Status [], Channel / und Selection. Back kehrt zur vorherigen Menüseite zurück.
+**Menu → Sidebar → Channels** · Selection lines ist von Panel zu Channels gewandert und gilt weiterhin für private Nachrichten. Die senkrechte Trennlinie, der Schrägstrich am Kanal und die Netzwerkklammern bleiben getrennt einstellbar. Bei wenig Platz erscheinen Indicator, Selection und Typing FX.
+
+**Menu → Effects → Typing Effects** · **Typing Effects** enthält Enabled, Colour und Flash time sowie **Cursor** (Shape, Colour) und **Input** (Prompt, Input text). Cursor und Text bleiben bei deaktiviertem Blitzeffekt einstellbar. Die Einträge aus Appearance und Colour settings behalten ihre gespeicherten Werte.
+
+Mit **Active indicator** stellst du **Active arrow** und **Selection lines** gemeinsam ein. Beide lassen sich weiterhin einzeln ändern. **Mixed** zeigt abweichende Werte an und ist keine wählbare Farbe. **Default** setzt beide zurück, **Style** übernimmt den Akzent des Stils. Active channel hat eine eigene Farbe.
+
+**Follow Sidebar** verwendet die Farbe von Panel → Dividers auch bei ausgeblendeter Seitenleiste. **Default** stellt das bisherige Präfix wieder her, **Style** folgt der Akzentfarbe und **Off** blendet die zusätzliche Linie aus. Eine gewählte Palettenfarbe bleibt unabhängig. Die Linie nutzt die vorhandene Präfixspalte bis zur letzten verfügbaren Zeile. Eigener Präfixtext hat Vorrang.
 
 Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity unter Nick order, um Activity limit und Activity timeout zu sehen. Needs Screen weist auf das erforderliche GNU Screen hin. FIFO wird getrennt gesteuert. Unter Nicknames findest du My nick colour, Ausrichtung und WHOIS-Ziel.
 
@@ -20,9 +28,6 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
     - [Appearance](user-guide-de.md#menu-appearance)
         - Style · Classic / Neon / Ice / Amber / Pink / Violet / White / Dark / Minimal
         - Colour mode · **Auto** / ANSI 16 / 256 Colours
-        - **CURSOR**
-            - Shape · Block / Underscore
-            - Colour
     - [Sidebar](user-guide-de.md#menu-sidebar)
         - Controls · Full / Off
         - Accents · On / Off
@@ -36,7 +41,9 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
             - Channel separator
         - **CHANNELS**
             - Active channel
+            - [Active indicator](user-guide-de.md#ch-18) · Default / Style / ANSI 16 / 256 Colours
             - Active arrow
+            - Selection lines
             - Channel names
             - Channel numbers
         - **ACTIVITY**
@@ -47,7 +54,6 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
         - **PANEL**
             - Controls colour
             - Dividers
-            - Selection lines
             - Menu
             - Privacy
     - [Nicklist](user-guide-de.md#menu-list-options)
@@ -64,6 +70,7 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
             - Nick colours
             - Activity
             - My nick
+            - [Divider](user-guide-de.md#menu-nicklist-divider) · **Follow Sidebar** / Default / Style / Off / ANSI 16 / 256 Colours
         - **RANK COLOURS**
             - @ Operator
             - % Halfop
@@ -84,10 +91,17 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
             - Mode · Window / Join / Off
             - Colour
             - Duration · 180 / 250 / 360 / 500 / 700 / 900 ms
-        - **TYPING EFFECTS**
-            - Enabled · On / Off
-            - Colour
-            - Flash time · 20 / 35 / 50 / 80 / 100 / 120 ms
+        - [Typing Effects](user-guide-de.md#menu-typing-options)
+            - **TYPING EFFECTS**
+                - Enabled · On / Off
+                - Colour
+                - Flash time · 20 / 35 / 50 / 80 / 100 / 120 ms
+            - **CURSOR**
+                - Shape · Block / Underscore
+                - Colour
+            - **INPUT**
+                - Prompt
+                - Input text
         - GNU Screen → Transitions / Typing FX
     - [Colour settings](user-guide-de.md#menu-colour-settings)
         - **CLOCK**
@@ -100,9 +114,6 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
             - [Messages](user-guide-de.md#menu-chat-colours) → My messages / Messages / Mentions / Private messages / Actions
             - [Events](user-guide-de.md#menu-chat-events) → Join / Part / Quit / Nick changes / Topic / Modes / Kick / Ban / New messages
             - [Event details](user-guide-de.md#menu-chat-details) → Nickname / Ident@Host / JOIN Ident@Host / PART Ident@Host / QUIT Ident@Host / Brackets / Reason
-        - **INPUT**
-            - Prompt
-            - Input text
 - **MESSAGES**
     - Inbox · [Inbox und Benachrichtigungen](user-guide-de.md#ch-16)
         - PM
@@ -227,3 +238,27 @@ Wähle Menu → Messages → Inbox oder `/inbox`. Klicke eine Vorschau für den 
 Klicke Privacy OFF zum Abdecken und Privacy ON zur Rückkehr. Senden ist blockiert. Eingabe, Uhr und Netzsummen können sichtbar bleiben. Aktive Protokollierung läuft weiter. Hinweise warten bis zur Rückkehr. Sperre beim Verlassen des Geräts auch die Sitzung.
 
 [Optionsverzeichnis](user-guide-de.md#menu-home)
+
+## Mobile Ansicht und SSH
+
+**Mobile Auto · Touch On** · MATRIX passt sich an schmale Terminals an, auch bei SSH auf dem Smartphone. Mit `/matrix mobile status` prüfst du Größe und Ansicht. Desktop bietet das vollständige Menü. Mobile schafft mehr Platz für den Chat, blendet die Seitenleiste aus und pausiert die Screen-Nickliste und die Animationen.
+
+Tippe auf **[#]**, um die nach Netzwerk gruppierten Gespräche zu öffnen. **PM** und **@** zeigen Hinweise an, **R** fällige Erinnerungen. Das Terminal muss Mausereignisse übertragen. Zur Textauswahl schließe die Ansicht und probiere `/matrix mobile touch off`. Die Desktop-Maus bleibt separat einstellbar.
+
+Das Kürzel `/mm` gilt nur in Mobile und nur, wenn es frei ist. Ist es belegt, nutze `/matrix mobile menu` oder ersetze `/mm` in den Beispielen durch `/matrix mobile`. Die Ansicht gilt für die laufende Skriptsitzung. Nach erneutem Laden startet Auto.
+
+| Befehl | Funktion |
+| --- | --- |
+| `/matrix mobile status` | Größe, Ansicht und Touch-Status prüfen |
+| `/matrix mobile auto` · `/matrix mobile on` · `/matrix mobile off` | Automatisch wechseln, Mobile erzwingen oder auf Desktop bleiben |
+| `/matrix mobile touch on` · `/matrix mobile touch off` · `/matrix mobile touch status` | Touch einschalten, ausschalten oder prüfen |
+| `/mm` · `/mm menu` · `/mm x` | Mobile Ansicht öffnen oder schließen |
+| `/mm c` · `/mm n` · `/mm a` | Gespräche, Namen oder Hinweise anzeigen |
+| `/mm +` · `/mm -` | Nächste oder vorherige Seite |
+| `/mm go 2` · `/mm go 2.1` | Fenster oder Eintrag in einem gemeinsam genutzten Fenster auswählen |
+| `/mm net` · `/mm next` | Nächstes Netzwerk oder nächstes ungelesenes Gespräch |
+| `/mm up` · `/mm down` · `/mm live` | Zehn Zeilen zurück, zehn vor oder zum aktuellen Chat |
+| `/mm notes` · `/mm read 1` | Notizen anzeigen oder nach ID lesen |
+| `/mm new` · `/mm remind 30` | Notiz schreiben oder Erinnerung in Minuten einstellen |
+| `/mm r` · `/mm ack 1` | Fällige Erinnerungen anzeigen oder angegebene ID bestätigen |
+| `/matrix cursor status` · `/matrix cursor block` · `/matrix cursor underscore` | Cursorform prüfen oder ändern |

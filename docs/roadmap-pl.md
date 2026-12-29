@@ -2,7 +2,19 @@
 
 [EN](roadmap.md) · **PL** · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Opis wydania](release-5.5.0-pl.md) · [Mapa menu](menu-map-pl.md) · [Mapa skryptu](source-map-pl.md) · [CHANGELOG](../CHANGELOG.md)
+[Opis wydania](release-5.6.0-pl.md) · [Mapa menu](menu-map-pl.md) · [Mapa skryptu](source-map-pl.md) · [CHANGELOG](../CHANGELOG.md)
+
+## Wydano w 5.6.0 FINAL · 2026-12-29
+
+- [x] **Mobile · SSH** MATRIX dostosowuje widok do wąskiego terminala, także w sesji SSH na telefonie. Wpisz `/matrix mobile status`, aby sprawdzić wymiary i układ. Desktop zachowuje pełne menu ustawień. W trybie Mobile rozmowa zajmuje więcej miejsca, bo znikają lewy panel i nicklista Screen, a animacje zostają wstrzymane.
+- [x] **Touch · `/mm`** Dotknij **[#]**, aby otworzyć rozmowy pogrupowane według sieci. **PM** i **@** pokazują alerty. **R** oznacza aktywne przypomnienia. Dotyk wymaga obsługi zdarzeń myszy w terminalu. Aby zaznaczyć tekst, zamknij panel i wypróbuj `/matrix mobile touch off`. Ustawienia myszy na pulpicie są niezależne.
+- [x] **Notes · Reminder** Po `/mm remind 30` wpisz treść notatki. Naciśnij Enter, sprawdź tekst i po wyświetleniu prośby potwierdź ponownie Enterem. Odliczanie 30 minut zaczyna się przy zapisie. Esc lub `/cancel` anuluje edycję. Potwierdzenie przypomnienia zachowuje notatkę.
+- [x] **Privacy** W Mobile automatyczna blokada po bezczynności jest wstrzymana. Nadal działają jednorazowy timer i ręczne włączenie Privacy. Zmiana rozmiaru nie zdejmie maski. Aby ją wyłączyć, wpisz `/matrix privacy off`. Privacy zasłania widok, a ruch IRC i włączone logowanie mogą trwać.
+- [x] **Sidebar → Channels** Wybierz **Active indicator**, aby ustawić razem **Active arrow** i **Selection lines**. Oba ustawienia nadal działają niezależnie. **Mixed** informuje o różnych zapisanych wartościach i nie jest dostępne do wyboru. **Default** przywraca oba ustawienia domyślne, **Style** używa akcentu stylu. Active channel ma własny kolor. Selection lines przeniesiono z Panel do Channels. Linie nadal obejmują wiadomości prywatne. Pionowy separator, ukośnik przy kanale i nawiasy sieci mają osobne ustawienia. Wąski panel może pokazać skróty Indicator, Selection i Typing FX.
+- [x] **Effects → Typing Effects** W **Typing Effects** znajdziesz Enabled, Colour i Flash time oraz sekcje **Cursor** (Shape, Colour) i **Input** (Prompt, Input text). Po wyłączeniu rozbłysków nadal możesz ustawić kursor i kolory tekstu. Przeniesiono tu opcje z Appearance i Colour settings, zachowując zapisane wartości.
+- [x] **Nicklist → Colours → Divider** **Follow Sidebar** przejmuje kolor z lewego Panel → Dividers, także gdy panel jest ukryty. **Default** przywraca wcześniejszy prefiks, **Style** używa akcentu stylu, a **Off** wyłącza dodatkową linię. Kolor wybrany z palety jest niezależny. Linia zajmuje istniejącą kolumnę prefiksu do ostatniego dostępnego wiersza. Własny tekst prefiksu ma pierwszeństwo.
+- [x] **Irssi · `/reload`** Po `/reload` domyślna granica okien Irssi pozostaje ciemna. Usunięto dodatkową niebieską belkę obok panelu. Własne motywy zachowują swoje obramowanie. Po wyładowaniu wraca wygląd Irssi.
+- [x] **IRC · PageUp** Przy szybkim przełączaniu sieci skrypt dokładniej sprawdza docelową rozmowę. Zmiana rozmiaru zachowuje szkic i kursor. Po wyjściu z Privacy wracają pozycja w historii, obsługa PageUp i panele pulpitu. Ochrona wklejania pozostaje aktywna.
 
 ## Wydano w 5.5.0 FINAL · 2026-12-28
 
@@ -34,8 +46,6 @@
 
 ## Dalsze plany · SSH
 
-Obsługa mobilnych klientów SSH pozostaje otwartym tematem. Przed wyborem układu kompaktowego trzeba sprawdzić wąskie ekrany, obracanie telefonu, dotyk, klawiaturę ekranową, zaznaczanie i wklejanie w iOS i Androidzie. Termin wydania pozostaje otwarty.
-
-- [ ] Zachować dotychczasowy układ na komputerze i istniejące profile.
+- [ ] Na fizycznych urządzeniach z iOS i Androidem pozostają do sprawdzenia obrót ekranu, klawiatura, dotyk, przewijanie, zaznaczanie i wklejanie przez SSH. Zapisz nazwę klienta, rozmiar terminala i wynik sprawdzenia trybu Mobile.
 
 [GitHub Issues](https://github.com/emiksel/matrix-irssi/issues/new/choose) · Do zgłoszenia dołącz nazwę terminala, system, wymiary okna i kroki odtworzenia. Najpierw usuń prywatne dane.

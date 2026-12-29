@@ -2,7 +2,19 @@
 
 **EN** · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Release notes](release-5.5.0.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+[Release notes](release-5.6.0.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+
+## Shipped in 5.6.0 FINAL · 2026-12-29
+
+- [x] **Mobile · SSH** MATRIX adapts to a narrow terminal, including an SSH session on a phone. Check the current size and layout with `/matrix mobile status`. Desktop keeps the full settings menu. Mobile gives the chat more room by hiding the sidebar, pausing the Screen nicklist and stopping decorative motion.
+- [x] **Touch · `/mm`** Tap **[#]** to open conversations grouped by network. **PM** and **@** show alerts. **R** marks due reminders. Touch needs mouse reporting from the terminal. For native selection, close the panel and try `/matrix mobile touch off`. Desktop mouse settings are independent.
+- [x] **Notes · Reminder** With `/mm remind 30`, type the note, press Enter to review and press Enter again when prompted. The 30 minutes start when you save. Use Esc or `/cancel` to discard the edit. Acknowledging a due reminder keeps the note.
+- [x] **Privacy** Auto Privacy pauses in Mobile. The one-shot timer and manual mask remain available. Resizing cannot unlock a masked screen. Use `/matrix privacy off` to unlock. Privacy hides the view while IRC traffic and enabled logging can continue.
+- [x] **Sidebar → Channels** Choose **Active indicator** to set **Active arrow** and **Selection lines** together. Each still works independently. **Mixed** appears when their stored choices differ and cannot be selected. **Default** resets both, **Style** follows the current accent. Active channel has its own colour. Selection lines moved from Panel to Channels and still apply to private messages. The vertical divider, channel separator and network brackets retain separate controls. Narrow panels can show Indicator, Selection and Typing FX.
+- [x] **Effects → Typing Effects** **Typing Effects** groups Enabled, Colour and Flash time with **Cursor** (Shape, Colour) and **Input** (Prompt, Input text). Turning off typing flashes leaves cursor and text settings available. The old entries in Appearance and Colour settings have moved here. Existing values are retained.
+- [x] **Nicklist → Colours → Divider** **Follow Sidebar** uses the left Panel → Dividers colour, even when the sidebar is hidden. **Default** restores the previous prefix, **Style** follows the accent and **Off** hides the added line. A palette colour stays independent. The line uses the existing prefix column down to the last available row. A custom text prefix takes priority.
+- [x] **Irssi · `/reload`** Reloading Irssi with `/reload` now keeps the default window border dark. The extra blue stripe beside the sidebar no longer appears. Custom themes keep their own border. Unloading restores Irssi’s native appearance.
+- [x] **IRC · PageUp** Rapid switches between networks now check the intended conversation more carefully. Changing size preserves the draft and cursor. Returning from Privacy restores the reading position, PageUp behaviour and desktop panels. Paste protection remains enabled.
 
 ## Shipped in 5.5.0 FINAL · 2026-12-28
 
@@ -34,8 +46,6 @@
 
 ## Next steps · SSH
 
-Proposals for mobile SSH clients remain open. Test narrow screens, rotation, touch input, the on-screen keyboard, selection and paste on iOS and Android before choosing a compact layout. No release date has been set.
-
-- [ ] Keep the desktop layout and existing profiles intact.
+- [ ] Physical iOS and Android clients still need checks for rotation, keyboards, touch, scroll, selection and paste over SSH. Record the client name, terminal dimensions and Mobile status.
 
 [GitHub Issues](https://github.com/emiksel/matrix-irssi/issues/new/choose) · Share a reproducible example with the terminal, OS, dimensions and steps. Remove private data first.

@@ -1,8 +1,12 @@
-# MATRIX 5.5.0 FINAL for Irssi
+# MATRIX 5.6.0 FINAL for Irssi
 
 [Website](https://matrixirc.org) · [Guides](https://docs.matrixirc.org) · [GitHub](https://github.matrixirc.org) · [Downloads](https://download.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
 
 ## English
+
+**Mobile Auto · Touch On** · MATRIX adapts to a narrow terminal, including an SSH session on a phone. Check the current size and layout with `/matrix mobile status`. Desktop keeps the full settings menu. Mobile gives the chat more room by hiding the sidebar, pausing the Screen nicklist and stopping decorative motion.
+
+[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/docs/user-guide.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/docs/menu-map.md)
 
 MATRIX starts in **Auto** unless a profile specifies a mode. Auto selects **256 Colours** when `TERM` contains `256`, `direct` or `truecolor`. Otherwise it selects **ANSI 16**. If shades look wrong in PuTTY or KiTTY, choose **Menu → Personalisation → Appearance → Colour mode → ANSI 16** or type `/matrix colours 16`. The change takes effect immediately, without restarting Irssi or reconnecting to IRC.
 
@@ -10,17 +14,29 @@ Use a UTF-8 terminal and Irssi with Perl support. GNU Screen adds the right-hand
 
 ## Polski
 
+**Mobile Auto · Touch On** · MATRIX dostosowuje widok do wąskiego terminala, także w sesji SSH na telefonie. Wpisz `/matrix mobile status`, aby sprawdzić wymiary i układ. Desktop zachowuje pełne menu ustawień. W trybie Mobile rozmowa zajmuje więcej miejsca, bo znikają lewy panel i nicklista Screen, a animacje zostają wstrzymane.
+
+[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/docs/user-guide-pl.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/docs/menu-map-pl.md)
+
 Domyślny tryb to **Auto**, chyba że profil ma zapisany inny wybór. Auto włącza **256 Colours**, gdy `TERM` zawiera `256`, `direct` lub `truecolor`. W pozostałych przypadkach wybiera **ANSI 16**. Jeśli odcienie w PuTTY lub KiTTY wyglądają nieprawidłowo, wybierz **Menu → Personalisation → Appearance → Colour mode → ANSI 16** albo wpisz `/matrix colours 16`. Zmiana działa od razu, bez restartu Irssi i ponownego łączenia z IRC.
 
 Użyj terminala UTF-8 oraz Irssi z obsługą Perla. GNU Screen pozwala wyświetlić nicklistę po prawej. Przed aktualizacją zrób kopię konfiguracji, skryptów i `~/.irssi/matrix/`. Sprawdź `/script list` i wyładuj poprzedni skrypt po nazwie. Usuń tylko jego stary link z autorun. Rozpakuj ZIP. W tym katalogu wykonaj blok 1, po zgodnej sumie kontrolnej wykonaj blok 2 w Irssi. Po poprawnym uruchomieniu możesz włączyć autostart blokiem 3. Jeśli korzystasz z `--home`, dostosuj ścieżki.
 
 ## Italiano
 
+**Mobile Auto · Touch On** · MATRIX adatta la vista ai terminali stretti, anche nelle sessioni SSH da telefono. Controlla dimensioni e modalità con `/matrix mobile status`. Desktop conserva il menu completo. Mobile lascia più spazio alla chat nascondendo la barra laterale e sospendendo la lista dei nick di Screen e le animazioni.
+
+[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/docs/user-guide-it.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/docs/menu-map-it.md)
+
 La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
 
 Usa un terminale UTF-8 e Irssi con il supporto Perl. GNU Screen consente di visualizzare l’elenco dei nick a destra. Prima di aggiornare, salva una copia della configurazione, degli script e di `~/.irssi/matrix/`. Controlla `/script list`, scarica il vecchio script dalla memoria e rimuovi il suo collegamento da autorun. Estrai lo ZIP ed esegui il blocco 1 nella directory estratta. Se la verifica riesce, esegui il blocco 2 in Irssi. Dopo l’avvio manuale puoi abilitare l’avvio automatico con il blocco 3. Adatta i percorsi per `--home`.
 
 ## Deutsch
+
+**Mobile Auto · Touch On** · MATRIX passt sich an schmale Terminals an, auch bei SSH auf dem Smartphone. Mit `/matrix mobile status` prüfst du Größe und Ansicht. Desktop bietet das vollständige Menü. Mobile schafft mehr Platz für den Chat, blendet die Seitenleiste aus und pausiert die Screen-Nickliste und die Animationen.
+
+[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/docs/user-guide-de.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/docs/menu-map-de.md)
 
 Die Voreinstellung ist **Auto**, sofern das Profil keinen anderen Modus vorgibt. Enthält `TERM` den Wert `256`, `direct` oder `truecolor`, wählt Auto **256 Colours**. Andernfalls gilt **ANSI 16**. Falls die Farben in PuTTY oder KiTTY anders als erwartet aussehen, wähle **Menu → Personalisation → Appearance → Colour mode → ANSI 16** oder gib `/matrix colours 16` ein. Die Änderung wirkt sofort, ohne Irssi neu zu starten oder die IRC-Verbindung zu trennen.
 
@@ -30,13 +46,13 @@ Nutze ein UTF-8-Terminal und Irssi mit Perl-Unterstützung. GNU Screen ermöglic
 
 ```sh
 sha256sum -c SHA256SUMS &&
-install -Dm644 matrix-5.5.0.pl "$HOME/.irssi/scripts/matrix-5.5.0.pl"
+install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
 ```
 
 ## 2 · Irssi
 
 ```text
-/script load matrix-5.5.0.pl
+/script load matrix-5.6.0.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -45,7 +61,7 @@ install -Dm644 matrix-5.5.0.pl "$HOME/.irssi/scripts/matrix-5.5.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.5.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.5.0.pl"
+ln -s ../matrix-5.6.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0.pl"
 ```
 
 MATRIX by [mxl](https://github.com/emiksel). GNU GPL v2. See LICENSE.
