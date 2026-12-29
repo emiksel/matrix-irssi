@@ -1,8 +1,10 @@
-# MATRIX 5.6.0 FINAL · Guida utente
+# MATRIX 5.6.0 HOTFIX · Guida utente
 
 [EN](user-guide.md) · [PL](user-guide-pl.md) · **IT** · [DE](user-guide-de.md)
 
-[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.6.0-it.md)
+[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.6.0-hotfix-it.md)
+
+**[5.6.0 HOTFIX](release-5.6.0-hotfix-it.md)** · Se avevi scelto Slow per il problema dei link, puoi tornare a `/rain speed normal` o `/rain speed fast`. Colori predefiniti, profili e menu restano invariati.
 
 Indice
 
@@ -60,15 +62,15 @@ Usa Irssi con Perl e un terminale UTF-8 che trasmetta gli eventi del mouse. GNU 
 Esegui i comandi della shell in una cartella vuota. Verifica la somma prima di installare. Carica lo script in Irssi e controlla la diagnostica. Attiva l’avvio automatico dopo una prova manuale riuscita.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0/matrix-5.6.0.pl &&
-printf '%s\n' '5ab365c10eae83ba3186a71980f36c5d15034611c18260d215af8c2810e3a5db  matrix-5.6.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0-hotfix/matrix-5.6.0-hotfix.pl &&
+printf '%s\n' 'dd40aec6f7d3f200b2b89ddca5980720f1a10cc5f378173f463b1f1118a846b9  matrix-5.6.0-hotfix.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/matrix-5.6.0-hotfix.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.6.0.pl
+/script load matrix-5.6.0-hotfix.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -77,7 +79,7 @@ install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.6.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0.pl"
+ln -s ../matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0-hotfix.pl"
 ```
 
 <a name="ch-04"></a>
@@ -234,7 +236,9 @@ I nuovi blocchi note usano **Local**, il fuso orario del processo Irssi. Zone sc
 
 ## 23. Privacy
 
-**Desktop** · Clicca Privacy OFF per coprire lo schermo e Privacy ON per tornare. L’invio è bloccato. Testo digitato, orologio e totali di rete possono restare visibili. I log attivi continuano. Gli avvisi attendono lo sblocco. Blocca anche la sessione quando lasci il dispositivo.
+La schermata Privacy non mostra più il comando di sblocco e il suggerimento Ctrl+U. Digita `/matrix privacy off` e premi Invio per tornare alla chat. Se sbagli, Ctrl+U cancella il comando in corso. Le impostazioni salvate restano invariate.
+
+**Desktop** · Clicca Privacy OFF per coprire lo schermo e Privacy ON per tornare. L’invio è bloccato. Orologio e totali di rete possono restare visibili. I log attivi continuano. Gli avvisi attendono lo sblocco. Blocca anche la sessione quando lasci il dispositivo.
 
 **Mobile** · Auto Privacy si sospende in Mobile. Restano disponibili il timer singolo e la maschera manuale. Un cambio di dimensioni non sblocca lo schermo. Per sbloccarlo usa `/matrix privacy off`. Privacy nasconde la vista mentre traffico IRC e registrazione attiva possono proseguire.
 
@@ -400,7 +404,7 @@ MATRIX adatta la vista ai terminali stretti, anche nelle sessioni SSH da telefon
 
 Con `/reload` il bordo predefinito delle finestre di Irssi rimane scuro. La barra blu accanto al pannello è stata eliminata. I temi personalizzati conservano i loro bordi. Quando scarichi lo script dalla memoria, Irssi ripristina il suo aspetto.
 
-[CHANGELOG](../CHANGELOG.md) · [5.6.0 FINAL](release-5.6.0-it.md)
+[CHANGELOG](../CHANGELOG.md) · [5.6.0 HOTFIX](release-5.6.0-hotfix-it.md)
 
 ## Indice delle opzioni
 

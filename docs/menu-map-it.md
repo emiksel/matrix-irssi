@@ -1,4 +1,4 @@
-# MATRIX 5.6.0 FINAL · Mappa dei menu
+# MATRIX 5.6.0 HOTFIX · Mappa dei menu
 
 [EN](menu-map.md) · [PL](menu-map-pl.md) · **IT** · [DE](menu-map-de.md)
 
@@ -235,7 +235,9 @@ Apri Menu → Messages → Inbox o `/inbox`. Seleziona un’anteprima per aprire
 
 Apri Menu → Messages → Notes → + Add note. Scrivi in basso dopo Note >. Lascia Reminder OFF per il solo testo o attivalo, controlla Zone e imposta Date (GG/MM/AAAA) e Time (OO:MM). Scegli Save note. Clicca la riga salvata per vedere Edit e Delete. Delete note conferma la rimozione. Alert colour cambia il colore in basso a sinistra. Clicca REMINDER e OK per conservare la nota e fermare l’avviso. Le note sono locali e condivise dalle reti nella stessa cartella Irssi. Un avviso scaduto durante l’assenza appare al prossimo avvio.
 
-Clicca Privacy OFF per coprire lo schermo e Privacy ON per tornare. L’invio è bloccato. Testo digitato, orologio e totali di rete possono restare visibili. I log attivi continuano. Gli avvisi attendono lo sblocco. Blocca anche la sessione quando lasci il dispositivo.
+La schermata Privacy non mostra più il comando di sblocco e il suggerimento Ctrl+U. Digita `/matrix privacy off` e premi Invio per tornare alla chat. Se sbagli, Ctrl+U cancella il comando in corso. Le impostazioni salvate restano invariate.
+
+Clicca Privacy OFF per coprire lo schermo e Privacy ON per tornare. L’invio è bloccato. Orologio e totali di rete possono restare visibili. I log attivi continuano. Gli avvisi attendono lo sblocco. Blocca anche la sessione quando lasci il dispositivo.
 
 [Indice delle opzioni](user-guide-it.md#menu-home)
 

@@ -2,7 +2,13 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · **IT** · [DE](roadmap-de.md)
 
-[Note di rilascio](release-5.6.0-it.md) · [Mappa dei menu](menu-map-it.md) · [Mappa dello script](source-map-it.md) · [CHANGELOG](../CHANGELOG.md)
+[Note di rilascio](release-5.6.0-hotfix-it.md) · [Mappa dei menu](menu-map-it.md) · [Mappa dello script](source-map-it.md) · [CHANGELOG](../CHANGELOG.md)
+
+## 5.6.0 HOTFIX · 2026-12-29
+
+**Windows Terminal** · Quando un link breve sostituiva uno più lungo, Windows Terminal poteva sottolineare gli spazi successivi o mostrare “Invalid URI”. Quando un link appare, si sposta o scompare, MATRIX sospende per 200 ms il disegno di Rain e Stars per consentire al terminale di riconoscere i link. Normal e Fast mantengono le velocità originali. Puoi continuare a scrivere e ricevere messaggi.
+
+**Privacy** · La schermata Privacy non mostra più il comando di sblocco e il suggerimento Ctrl+U. Digita `/matrix privacy off` e premi Invio per tornare alla chat. Se sbagli, Ctrl+U cancella il comando in corso. Le impostazioni salvate restano invariate.
 
 ## Pubblicato in 5.6.0 FINAL · 2026-12-29
 

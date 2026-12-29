@@ -2,7 +2,13 @@
 
 [EN](roadmap.md) · **PL** · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Opis wydania](release-5.6.0-pl.md) · [Mapa menu](menu-map-pl.md) · [Mapa skryptu](source-map-pl.md) · [CHANGELOG](../CHANGELOG.md)
+[Opis wydania](release-5.6.0-hotfix-pl.md) · [Mapa menu](menu-map-pl.md) · [Mapa skryptu](source-map-pl.md) · [CHANGELOG](../CHANGELOG.md)
+
+## 5.6.0 HOTFIX · 2026-12-29
+
+**Windows Terminal** · Windows Terminal czasem podkreślał puste miejsce za adresem lub zgłaszał „Invalid URI”, gdy krótszy link zastępował dłuższy. Gdy widoczny link pojawia się, przesuwa lub znika, MATRIX na 200 ms wstrzymuje rysowanie Rain i Stars, aby terminal mógł ponownie rozpoznać adresy. Tryby Normal i Fast zachowują dotychczasowe prędkości. Podczas tej przerwy można pisać i odbierać wiadomości.
+
+**Privacy** · Z ekranu Privacy zniknęła podpowiedź z komendą i skrótem Ctrl+U. Aby wrócić do rozmowy, wpisz `/matrix privacy off` i naciśnij Enter. W razie pomyłki Ctrl+U czyści wpisywaną komendę. Zapisane ustawienia pozostają bez zmian.
 
 ## Wydano w 5.6.0 FINAL · 2026-12-29
 

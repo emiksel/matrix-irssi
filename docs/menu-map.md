@@ -1,4 +1,4 @@
-# MATRIX 5.6.0 FINAL · Menu map
+# MATRIX 5.6.0 HOTFIX · Menu map
 
 **EN** · [PL](menu-map-pl.md) · [IT](menu-map-it.md) · [DE](menu-map-de.md)
 
@@ -235,7 +235,9 @@ Select Menu → Messages → Inbox or `/inbox`. Click a preview to go to the rig
 
 Open Menu → Messages → Notes → + Add note. Type at Note > on the bottom line. Leave Reminder OFF for plain text or turn it ON, check Zone and fill Date (DD/MM/YYYY) and Time (HH:MM). Choose Save note. Select a saved row to reveal Edit and Delete. Delete note confirms removal. Alert colour changes the bottom-left reminder. Click REMINDER and OK to keep the note and stop the alert. Notes are local and shared across networks in this Irssi directory. A deadline missed while offline appears on the next load.
 
-Click Privacy OFF to mask the view. Click Privacy ON to restore it. While masked, submissions are blocked. Input, the clock and network totals can remain visible. Enabled logging continues. Reminders wait until unlock. Use a session lock as well when leaving a device unattended.
+The Privacy screen no longer shows the unlock command or the Ctrl+U hint. Type `/matrix privacy off` and press Enter to return. If you mistype, press Ctrl+U to clear the pending command and start again. Your saved settings stay intact.
+
+Click Privacy OFF to mask the view. Click Privacy ON to restore it. While masked, submissions are blocked. The clock and network totals can remain visible. Enabled logging continues. Reminders wait until unlock. Use a session lock as well when leaving a device unattended.
 
 [Option index](user-guide.md#menu-home)
 

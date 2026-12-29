@@ -1,8 +1,10 @@
-# MATRIX 5.6.0 FINAL · User guide
+# MATRIX 5.6.0 HOTFIX · User guide
 
 **EN** · [PL](user-guide-pl.md) · [IT](user-guide-it.md) · [DE](user-guide-de.md)
 
-[Menu map](menu-map.md) · [Commands](commands.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.6.0.md)
+[Menu map](menu-map.md) · [Commands](commands.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.6.0-hotfix.md)
+
+**[5.6.0 HOTFIX](release-5.6.0-hotfix.md)** · If you switched to Slow as a workaround, run `/rain speed normal` or `/rain speed fast`. No colour, profile or menu defaults have changed.
 
 Contents
 
@@ -60,15 +62,15 @@ Use Irssi with Perl support and a UTF-8 terminal that reports mouse events. GNU 
 Run the shell commands below in a fresh directory. Compare the checksum before installing. In Irssi load the script and check the diagnostic output. Enable autoload only after a successful manual start.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0/matrix-5.6.0.pl &&
-printf '%s\n' '5ab365c10eae83ba3186a71980f36c5d15034611c18260d215af8c2810e3a5db  matrix-5.6.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0-hotfix/matrix-5.6.0-hotfix.pl &&
+printf '%s\n' 'dd40aec6f7d3f200b2b89ddca5980720f1a10cc5f378173f463b1f1118a846b9  matrix-5.6.0-hotfix.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/matrix-5.6.0-hotfix.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.6.0.pl
+/script load matrix-5.6.0-hotfix.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -77,7 +79,7 @@ install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.6.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0.pl"
+ln -s ../matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0-hotfix.pl"
 ```
 
 <a name="ch-04"></a>
@@ -234,7 +236,9 @@ New notebooks start in **Local**, the time zone of the Irssi process. Zone cycle
 
 ## 23. Privacy
 
-**Desktop** · Click Privacy OFF to mask the view. Click Privacy ON to restore it. While masked, submissions are blocked. Input, the clock and network totals can remain visible. Enabled logging continues. Reminders wait until unlock. Use a session lock as well when leaving a device unattended.
+The Privacy screen no longer shows the unlock command or the Ctrl+U hint. Type `/matrix privacy off` and press Enter to return. If you mistype, press Ctrl+U to clear the pending command and start again. Your saved settings stay intact.
+
+**Desktop** · Click Privacy OFF to mask the view. Click Privacy ON to restore it. While masked, submissions are blocked. The clock and network totals can remain visible. Enabled logging continues. Reminders wait until unlock. Use a session lock as well when leaving a device unattended.
 
 **Mobile** · Auto Privacy pauses in Mobile. The one-shot timer and manual mask remain available. Resizing cannot unlock a masked screen. Use `/matrix privacy off` to unlock. Privacy hides the view while IRC traffic and enabled logging can continue.
 
@@ -400,7 +404,7 @@ MATRIX adapts to a narrow terminal, including an SSH session on a phone. Check t
 
 Reloading Irssi with `/reload` now keeps the default window border dark. The extra blue stripe beside the sidebar no longer appears. Custom themes keep their own border. Unloading restores Irssi’s native appearance.
 
-[CHANGELOG](../CHANGELOG.md) · [5.6.0 FINAL](release-5.6.0.md)
+[CHANGELOG](../CHANGELOG.md) · [5.6.0 HOTFIX](release-5.6.0-hotfix.md)
 
 ## Option index
 

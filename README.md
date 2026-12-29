@@ -1,6 +1,6 @@
 # MATRIX for Irssi
 
-**5.6.0 FINAL** · [Download the script](https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0/matrix-5.6.0.pl) · [Download the ZIP](https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0/MATRIX-5.6.0-FINAL.zip) · [SHA256SUMS](https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0/SHA256SUMS) · [Release notes](https://github.com/emiksel/matrix-irssi/releases/tag/v5.6.0) · [Website](https://matrixirc.org) · [Documentation](https://docs.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
+**5.6.0 HOTFIX** · [Download the script](https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0-hotfix/matrix-5.6.0-hotfix.pl) · [Download the ZIP](https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0-hotfix/MATRIX-5.6.0-HOTFIX.zip) · [SHA256SUMS](https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0-hotfix/SHA256SUMS) · [Release notes](https://github.com/emiksel/matrix-irssi/releases/tag/v5.6.0-hotfix) · [Website](https://matrixirc.org) · [Documentation](https://docs.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
 
 MATRIX brings your networks, channels, private messages and reminders into one Irssi sidebar. Click a conversation to switch windows, open `[i]` to manage the current channel or use the Inbox to find a mention across networks.
 
@@ -9,6 +9,14 @@ MATRIX brings your networks, channels, private messages and reminders into one I
 [Watch the guided tour](https://matrixirc.org/#demo) · [Try it in your browser](https://matrixirc.org/#interactive) · [See the Irssi panels](docs/demo.md)
 
 The browser examples use fictional traffic. The [website source](website/README.md) runs locally without a build step.
+
+## [5.6.0 HOTFIX](https://github.com/emiksel/matrix-irssi/releases/tag/v5.6.0-hotfix) · 29 December 2026
+
+Windows Terminal could underline empty space after a URL or report “Invalid URI” when a shorter link replaced a longer one. When a visible link appears, moves or disappears, MATRIX briefly pauses Rain and Stars for 200 ms so the terminal can refresh its links. Normal and Fast keep their original speeds. Chat and typing continue during the pause.
+
+The Privacy screen no longer shows the unlock command or the Ctrl+U hint. Type `/matrix privacy off` and press Enter to return. If you mistype, press Ctrl+U to clear the pending command and start again. Your saved settings stay intact.
+
+If you switched to Slow as a workaround, run `/rain speed normal` or `/rain speed fast`. No colour, profile or menu defaults have changed.
 
 ## On a phone or a narrow terminal
 
@@ -35,15 +43,15 @@ Use Irssi with Perl support and a UTF-8 terminal. For the right-hand nicklist, s
 Run the first block in a fresh directory in your shell. Verify the script before loading it. If you use `irssi --home`, adjust the configuration paths. Enable autorun only after a successful manual load.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0/matrix-5.6.0.pl &&
-printf '%s\n' '5ab365c10eae83ba3186a71980f36c5d15034611c18260d215af8c2810e3a5db  matrix-5.6.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0-hotfix/matrix-5.6.0-hotfix.pl &&
+printf '%s\n' 'dd40aec6f7d3f200b2b89ddca5980720f1a10cc5f378173f463b1f1118a846b9  matrix-5.6.0-hotfix.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/matrix-5.6.0-hotfix.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.6.0.pl
+/script load matrix-5.6.0-hotfix.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -52,10 +60,10 @@ install -Dm644 matrix-5.6.0.pl "$HOME/.irssi/scripts/matrix-5.6.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.6.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0.pl"
+ln -s ../matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0-hotfix.pl"
 ```
 
-## What changed since 5.5.0
+## Other changes since 5.5.0
 
 - **Mobile SSH.** Auto switches to Compact or Safe on narrow terminals. Tap **[#]** to find conversations by network, or use `/mm` for windows, names, alerts, history, notes and reminders.
 - **Sidebar → Channels.** Active indicator changes the arrow and selection lines together. Set either separately to mix colours. Mixed displays the difference. Selection lines also apply to private messages.
@@ -63,16 +71,16 @@ ln -s ../matrix-5.6.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0.pl"
 - **Nicklist → Colours → Divider.** The line beside the GNU Screen nicklist follows Sidebar → Panel → Dividers by default. Choose Style, an independent colour, Default for the previous look or Off.
 - **Reload and navigation.** Fixed the extra blue border after `/reload` with the default theme. Improved conversation targeting, paste handling and restoration of the draft, cursor, scrollback and desktop panels across resizing and Privacy.
 
-[Full release notes](docs/release-5.6.0.md) · [Test report](docs/testing-5.6.0.md) · [Source map](docs/source-map.md)
+[Full release notes](docs/release-5.6.0-hotfix.md) · [Test report](docs/testing-5.6.0-hotfix.md) · [Source map](docs/source-map.md)
 
 ## Documentation
 
 | Language | Guide | Navigation | Commands | Code | Release | Roadmap |
 | --- | --- | --- | --- | --- | --- | --- |
-| English | [User guide](docs/user-guide.md) | [Menu map](docs/menu-map.md) | [Commands](docs/commands.md) | [Source map](docs/source-map.md) | [Release notes](docs/release-5.6.0.md) | [Roadmap](docs/roadmap.md) |
-| Polski | [Instrukcja obsługi](docs/user-guide-pl.md) | [Mapa Menu](docs/menu-map-pl.md) | [Polecenia](docs/commands-pl.md) | [Mapa skryptu](docs/source-map-pl.md) | [Opis wydania](docs/release-5.6.0-pl.md) | [Plan rozwoju](docs/roadmap-pl.md) |
-| Italiano | [Guida utente](docs/user-guide-it.md) | [Mappa dei menu](docs/menu-map-it.md) | [Comandi](docs/commands-it.md) | [Mappa dello script](docs/source-map-it.md) | [Note di rilascio](docs/release-5.6.0-it.md) | [Piano di sviluppo](docs/roadmap-it.md) |
-| Deutsch | [Benutzerhandbuch](docs/user-guide-de.md) | [Menüübersicht](docs/menu-map-de.md) | [Befehle](docs/commands-de.md) | [Skriptübersicht](docs/source-map-de.md) | [Versionshinweise](docs/release-5.6.0-de.md) | [Entwicklungsplan](docs/roadmap-de.md) |
+| English | [User guide](docs/user-guide.md) | [Menu map](docs/menu-map.md) | [Commands](docs/commands.md) | [Source map](docs/source-map.md) | [Release notes](docs/release-5.6.0-hotfix.md) | [Roadmap](docs/roadmap.md) |
+| Polski | [Instrukcja obsługi](docs/user-guide-pl.md) | [Mapa Menu](docs/menu-map-pl.md) | [Polecenia](docs/commands-pl.md) | [Mapa skryptu](docs/source-map-pl.md) | [Opis wydania](docs/release-5.6.0-hotfix-pl.md) | [Plan rozwoju](docs/roadmap-pl.md) |
+| Italiano | [Guida utente](docs/user-guide-it.md) | [Mappa dei menu](docs/menu-map-it.md) | [Comandi](docs/commands-it.md) | [Mappa dello script](docs/source-map-it.md) | [Note di rilascio](docs/release-5.6.0-hotfix-it.md) | [Piano di sviluppo](docs/roadmap-it.md) |
+| Deutsch | [Benutzerhandbuch](docs/user-guide-de.md) | [Menüübersicht](docs/menu-map-de.md) | [Befehle](docs/commands-de.md) | [Skriptübersicht](docs/source-map-de.md) | [Versionshinweise](docs/release-5.6.0-hotfix-de.md) | [Entwicklungsplan](docs/roadmap-de.md) |
 
 Menu section headings group the items below them. The text of controls is preserved in English to match Irssi. For project links, type `/matrixhelp` or `/matrix help`.
 

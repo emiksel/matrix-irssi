@@ -2,7 +2,13 @@
 
 **EN** · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Release notes](release-5.6.0.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+[Release notes](release-5.6.0-hotfix.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+
+## 5.6.0 HOTFIX · 2026-12-29
+
+**Windows Terminal** · Windows Terminal could underline empty space after a URL or report “Invalid URI” when a shorter link replaced a longer one. When a visible link appears, moves or disappears, MATRIX briefly pauses Rain and Stars for 200 ms so the terminal can refresh its links. Normal and Fast keep their original speeds. Chat and typing continue during the pause.
+
+**Privacy** · The Privacy screen no longer shows the unlock command or the Ctrl+U hint. Type `/matrix privacy off` and press Enter to return. If you mistype, press Ctrl+U to clear the pending command and start again. Your saved settings stay intact.
 
 ## Shipped in 5.6.0 FINAL · 2026-12-29
 

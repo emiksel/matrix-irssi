@@ -1,4 +1,4 @@
-# MATRIX 5.6.0 FINAL · Menüübersicht
+# MATRIX 5.6.0 HOTFIX · Menüübersicht
 
 [EN](menu-map.md) · [PL](menu-map-pl.md) · [IT](menu-map-it.md) · **DE**
 
@@ -235,7 +235,9 @@ Wähle Menu → Messages → Inbox oder `/inbox`. Klicke eine Vorschau für den 
 
 Öffne Menu → Messages → Notes → + Add note. Schreibe unten bei Note >. Lasse Reminder OFF für reinen Text oder aktiviere ON, prüfe Zone und fülle Date (TT/MM/JJJJ) und Time (HH:MM) aus. Wähle Save note. Ein Klick auf eine gespeicherte Zeile zeigt Edit und Delete. Delete note bestätigt das Löschen. Alert colour bestimmt die Farbe links unten. Klicke REMINDER und OK, um die Notiz zu behalten und die Meldung zu quittieren. Die Notizen gelten lokal für alle Netze im selben Irssi-Verzeichnis. Verpasste Erinnerungen erscheinen beim nächsten Laden.
 
-Klicke Privacy OFF zum Abdecken und Privacy ON zur Rückkehr. Senden ist blockiert. Eingabe, Uhr und Netzsummen können sichtbar bleiben. Aktive Protokollierung läuft weiter. Hinweise warten bis zur Rückkehr. Sperre beim Verlassen des Geräts auch die Sitzung.
+Der Hinweis zum Entsperren und zu Ctrl+U entfällt in der Privacy-Ansicht. Gib `/matrix privacy off` ein und drücke die Eingabetaste, um zum Chat zurückzukehren. Bei einem Tippfehler löscht Ctrl+U den angefangenen Befehl. Gespeicherte Einstellungen bleiben erhalten.
+
+Klicke Privacy OFF zum Abdecken und Privacy ON zur Rückkehr. Senden ist blockiert. Uhr und Netzsummen können sichtbar bleiben. Aktive Protokollierung läuft weiter. Hinweise warten bis zur Rückkehr. Sperre beim Verlassen des Geräts auch die Sitzung.
 
 [Optionsverzeichnis](user-guide-de.md#menu-home)
 

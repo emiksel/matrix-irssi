@@ -1,8 +1,15 @@
 # MATRIX development roadmap
 
-[5.6.0 FINAL](docs/release-5.6.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 29 December 2026
+[5.6.0 HOTFIX](docs/release-5.6.0-hotfix.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 29 December 2026
 
 [EN](docs/roadmap.md) · [PL](docs/roadmap-pl.md) · [IT](docs/roadmap-it.md) · [DE](docs/roadmap-de.md)
+
+## Released in 5.6.0 HOTFIX
+
+- [x] Give Windows Terminal time to refresh links when channel text moves.
+- [x] Hide the Privacy hint and retain keyboard controls.
+
+[Release notes](docs/release-5.6.0-hotfix.md) · [Test report](docs/testing-5.6.0-hotfix.md)
 
 ## Released in 5.6.0
 

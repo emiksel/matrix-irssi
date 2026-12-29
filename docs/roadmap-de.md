@@ -2,7 +2,13 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · **DE**
 
-[Versionshinweise](release-5.6.0-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+[Versionshinweise](release-5.6.0-hotfix-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+
+## 5.6.0 HOTFIX · 2026-12-29
+
+**Windows Terminal** · Wenn ein kurzer Link einen längeren ersetzte, unterstrich Windows Terminal mitunter auch Leerstellen oder meldete „Invalid URI“. Sobald ein Link erscheint, seine Position wechselt oder verschwindet, pausiert MATRIX die Anzeige von Rain und Stars für 200 ms. So kann das Terminal die Links neu erkennen. Normal und Fast behalten ihre Geschwindigkeit. Du kannst weiterhin schreiben und Nachrichten empfangen.
+
+**Privacy** · Der Hinweis zum Entsperren und zu Ctrl+U entfällt in der Privacy-Ansicht. Gib `/matrix privacy off` ein und drücke die Eingabetaste, um zum Chat zurückzukehren. Bei einem Tippfehler löscht Ctrl+U den angefangenen Befehl. Gespeicherte Einstellungen bleiben erhalten.
 
 ## Veröffentlicht in 5.6.0 FINAL · 2026-12-29
 
