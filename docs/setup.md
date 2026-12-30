@@ -6,25 +6,31 @@
 
 1. Install Irssi with Perl support and a terminal that supports mouse reporting. GNU Screen provides the embedded right-hand nicklist. The sidebar works independently.
 2. Follow the [verified installation steps](../README.md#install). If you already have this repository, you can instead install the root script directly using the commands below.
-3. Start Irssi in GNU Screen, run `/script load matrix-5.6.0-hotfix.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
+3. Start Irssi in GNU Screen, run `/script load matrix-5.7.0.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
 4. Connect to a network using your usual Irssi setup, then join a channel. Open `/matrix menu` or select **Menu** at the top of the sidebar.
 
 From the repository root, for a new installation with Irssi's default configuration directory, run the following in a shell.
 
 ```sh
 sha256sum -c SHA256SUMS &&
-install -Dm644 matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/matrix-5.6.0-hotfix.pl"
+install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 ```
 
 If you use Irssi's `--home` option, substitute your scripts directory throughout. Keep the script on disk. Its loader reopens the same file to compile the embedded Perl code.
 
-## [5.6.0 HOTFIX](https://github.com/emiksel/matrix-irssi/releases/tag/v5.6.0-hotfix) · 29 December 2026
+## [5.7.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.0) · 30 December 2026
 
-Windows Terminal could underline empty space after a URL or report “Invalid URI” when a shorter link replaced a longer one. When a visible link appears, moves or disappears, MATRIX briefly pauses Rain and Stars for 200 ms so the terminal can refresh its links. Normal and Fast keep their original speeds. Chat and typing continue during the pause.
+Press **Ctrl+R** in a channel or private conversation to use the full width of Irssi. Messages keep arriving while you read, select text or type. **Ctrl+B** or **Ctrl+R** brings the panels back.
 
-The Privacy screen no longer shows the unlock command or the Ctrl+U hint. Type `/matrix privacy off` and press Enter to return. If you mistype, press Ctrl+U to clear the pending command and start again. Your saved settings stay intact.
+Select the conversation with the left mouse button, without Shift or Alt. Leave status bars outside the selection.
 
-If you switched to Slow as a workaround, run `/rain speed normal` or `/rain speed fast`. No colour, profile or menu defaults have changed.
+- **Windows Terminal, manual** · With the text still highlighted, right-click once in empty space. If a menu opens, select Copy. **Shift + right-click** can join rows with spaces, producing two apparent columns.
+- **Windows Terminal, automatic** · Enable Settings → Interaction → Automatically copy selection to clipboard (`"copyOnSelect": true`). Release the left button to copy. Right-clicking again can paste.
+- **PuTTY and KiTTY for Windows** · Drag and release. Check Window → Selection → Auto-copy selected text to system clipboard if needed. With default mouse settings, right-click pastes.
+- **Check the result** · Paste three short messages into a text editor with word wrap off. The terminal and GNU Screen determine line breaks. MATRIX does not reconstruct long messages from wrapped screen rows.
+- **Back in Irssi** · Check the target. Use Ctrl+Shift+V in Windows Terminal or Shift+Insert in PuTTY/KiTTY with their usual bindings. At Irssi’s multiline prompt, Ctrl+P previews, Ctrl+C cancels and Ctrl+K sends.
+
+Use **Save As** to back up your setup first. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` for both palettes. Auto Save, MATRIX logging, Privacy Timer and Auto Privacy switch off. Log filters and note options return to factory values. Other named profiles, existing logs, notes and reminder times are preserved. Irssi’s own logging is independent. **`/matrix profile reset` applies immediately.**
 
 ## Mobile layout and SSH
 
@@ -48,7 +54,21 @@ MATRIX starts in **Auto** unless a profile specifies a mode. Auto selects **256 
 
 Use `/matrix colours` to check the current mode. `/matrix colours 256` restores the extended palette. `/matrix colours auto` follows `TERM` as seen by Irssi, including inside GNU Screen. The setting affects the whole Irssi session. ANSI 16 uses the terminal’s own palette, so exact shades depend on the terminal settings.
 
-The first switch to ANSI 16 maps existing colours to their closest basic or bright equivalents. Each palette keeps its own style and colour choices. On a narrow sidebar look for Mode. The mark `[x]` shows the active choice. Select **Save As** for a new profile, then **Save Matrix** or **Auto Save** to keep changes. Irssi’s `/save` alone does not save a MATRIX profile.
+| Control | 256 Colours | ANSI 16 |
+| --- | --- | --- |
+| Appearance → Style | Classic | Classic |
+| Nicklist → Nick order | Activity · 20 · 10 min | Activity · 20 · 10 min |
+| Nicklist → Nick colours / Activity / Divider | Classic / Lime / Default | Bright Green / Bright Cyan / Default |
+| Nicknames → Nick colours / WHOIS | White / Active window | Bright White / Active window |
+| Sidebar → Active arrow / Selection lines | Classic / Classic | Bright Green / Green |
+| Sidebar → Menu | Neon | Bright Green |
+| Effects → Typing Effects | On · Style · 35 ms | On · Style · 80 ms |
+| Colour settings → Clock / Info Bar | Neon / Silver | Bright Green / White |
+| Colour settings → Info Bar → Mentions | Classic | Green (ANSI 2) |
+| Events → Quit / Event details → Brackets | Neon / Classic | Bright Green / Bright Green |
+| Event details → JOIN / PART / QUIT Ident@Host | White / Minimal / Dark | Bright White / White / White |
+| Event details → Reason | #40 | Bright Green |
+| Logging / Privacy Timer / Auto Privacy / Auto Save | Off | Off |
 
 ## Detaching from GNU Screen
 
@@ -74,7 +94,7 @@ Once the manual load works, run this once in your shell.
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0-hotfix.pl"
+ln -s ../matrix-5.7.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.0.pl"
 ```
 
 To stop automatic loading, remove only that link. To unload the running copy, use `/script list` and `/script unload matrix_5_5_0`. Your saved profiles remain on disk.
@@ -118,9 +138,9 @@ Set **Nicklist → Nick order → Activity**, then select the number of names an
 | No divider on the right | Black on black can make the line invisible. Try Style or a bright colour. In a busy GNU Screen session the extra column can increase terminal output. Choose Off to reduce it. |
 | No right-hand list | Run Irssi inside GNU Screen, join a channel and enter `/nicklist screen`. MATRIX looks for Screen in `/usr/bin/screen` or `/bin/screen`. |
 | Columns are displaced after resizing | Check `/matrix doctor`, then try `/nicklist screensize` and `/nicklist update` inside Screen. |
-| Selection or paste triggers a click | Hold **Left Shift** for native terminal selection. Use `/matrixmouse off` to pause mouse handling and `/matrixmouse on` to restore it. |
+| Selection includes a panel | Use Ctrl+R, then select in the native window. See [copy and paste](user-guide.md#red-pill). |
 | Right-click selects a PM without closing it | With **Confirm close** enabled, right-click the same PM twice within 1.5 seconds. Check `/alias WC` in custom setups. |
-| WHOIS replies appear in Status | Status is the default. Run `/matrix whois active` to route local replies to the requesting window. |
+| WHOIS replies appear in Status | Check your saved profile. The factory setting is now Active window. Use `/matrix whois active`. |
 | The terminal shows the wrong colours | Try `/matrix colours 16`. Use `/matrix colours auto` to return to terminal detection. |
 
 For a reproducible problem, [open an issue](https://github.com/emiksel/matrix-irssi/issues/new/choose). Include your Irssi version, terminal, Screen usage and sanitised diagnostic output. Remove real messages, credentials, hostnames and personal details before posting.

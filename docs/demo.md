@@ -1,24 +1,24 @@
-# Explore MATRIX 5.6.0 HOTFIX
+# Explore MATRIX 5.7.0 FINAL
 
-The browser demo and older screenshots illustrate the desktop workflow. For the current controls use the [5.6.0 HOTFIX menu map](menu-map.md) and [Mobile guide](user-guide.md#mobile).
+The browser demo and older screenshots illustrate the desktop workflow. For the current controls use the [5.7.0 FINAL menu map](menu-map.md) and [Mobile guide](user-guide.md#mobile).
 
 [Documentation](README.md) · [Setup](setup.md) · [Menu map](menu-map.md)
 
-The two browser modes run on the [project site](https://matrixirc.org/#demo). To try this repository snapshot locally, open `website/index.html`.
+[Download the website](https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/MATRIX-5.7.0-Website.zip), extract it and open `index.html`. The project copy is in `website/index.html`. The simulator uses fictional networks and keeps changes in the current tab.
 
 ## Guided tour
 
-The 2 minute 20 second tour loops through eleven scenes. Pause, choose a chapter, use the timeline or enter full screen. The demonstration uses fictional events. No video player or IRC connection is required.
+Explore the desktop with the 256-colour factory settings. Try changing channels, opening a private conversation and viewing the sidebar and nicklist. No IRC connection is required.
 
 ## Interactive demo
 
 [Open the sandbox](https://matrixirc.org/#interactive). The simulation covers selected controls. It keeps temporary state in this tab. Reloading the page clears that state.
 
 1. Choose a channel. On a small screen, use the Menu button to reveal the sidebar.
-2. Select `[i]`, try Park and change up to three channel modes. Review the pending changes and select Confirm.
-3. Scroll to People, choose a nickname and open a private conversation. Send a test line. Enter `/inbox` to read other alerts.
-4. Choose Menu → Notes. Save a note or use Preview a reminder to skip the wait. Click REMINDER and OK.
-5. Turn Privacy on, then use Privacy ON to uncover the conversation. Use Restart to reset the demo.
+2. Open `[i]` for channel settings, then return to Menu → Nicklist and try a different sort order.
+3. Open a private conversation. Send a local test message. Try `/inbox`.
+4. Select Menu → System → Take the Red Pill. Use the Blue Pill hint to return.
+5. Compare ANSI 16 and 256 Colours under Appearance. Reload to restore the initial simulation.
 
 ## Real Irssi panels from 5.4.0
 

@@ -2,7 +2,17 @@
 
 **EN** · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Release notes](release-5.6.0-hotfix.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+[Release notes](release-5.7.0.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+
+## 5.7.0 FINAL · 2026-12-30
+
+Press **Ctrl+R** in a channel or private conversation to use the full width of Irssi. Messages keep arriving while you read, select text or type. **Ctrl+B** or **Ctrl+R** brings the panels back.
+
+On Desktop, **Profiles** now precedes **System**. The last item is **Menu → System → Take the Red Pill** (Ctrl+R), just below Help. A narrow sidebar may show **Red Pill**. GNU Screen appears only inside Screen. Mobile keeps its previous order and has no Red Pill entry.
+
+Pressing **Esc** just before a mouse click could insert a raw SGR mouse report into the input line. MATRIX now handles this sequence, including split reports. Bracketed Paste keeps pasted control characters from switching views. Irssi still handles multiline confirmation. Save As and Rename check the whole pasted name and require a separate confirmation. Unloading restores native bars, clock and theme.
+
+[Release notes](release-5.7.0.md) · [Tests](testing-5.7.0.md)
 
 ## 5.6.0 HOTFIX · 2026-12-29
 

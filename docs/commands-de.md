@@ -1,27 +1,30 @@
-# MATRIX 5.6.0 HOTFIX · Befehle
+# MATRIX 5.7.0 FINAL · Befehle
 
 [EN](commands.md) · [PL](commands-pl.md) · [IT](commands-it.md) · **DE**
 
-[Benutzerhandbuch](user-guide-de.md) · [Menüübersicht](menu-map-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md) · [Versionshinweise](release-5.6.0-hotfix-de.md)
+[Benutzerhandbuch](user-guide-de.md) · [Menüübersicht](menu-map-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md) · [Versionshinweise](release-5.7.0-de.md)
 
-**[5.6.0 HOTFIX](release-5.6.0-hotfix-de.md)** · Falls du wegen der Links Slow gewählt hast, kannst du mit `/rain speed normal` oder `/rain speed fast` zurückwechseln. Standardfarben, Profile und Menüaufbau bleiben unverändert. Der Hinweis zum Entsperren und zu Ctrl+U entfällt in der Privacy-Ansicht. Gib `/matrix privacy off` ein und drücke die Eingabetaste, um zum Chat zurückzukehren. Bei einem Tippfehler löscht Ctrl+U den angefangenen Befehl. Gespeicherte Einstellungen bleiben erhalten.
+**[5.7.0 FINAL](release-5.7.0-de.md)** · Mit **Strg+R** nutzt du in einem Kanal oder privaten Gespräch die volle Breite von Irssi. Während du liest, Text markierst oder schreibst, kommen weiterhin Nachrichten an. **Strg+B** oder **Strg+R** bringt die MATRIX-Seitenleisten zurück.
+
+**Alt+← / Alt+→** wechselt in MATRIX zwischen privaten Gesprächen. In Red Pill durchläufst du zyklisch die verbundenen Kanäle nach Fensternummer, ohne Status und private Fenster. Falls das Terminal die Tasten abfängt, verwende `/matrixnavleft` und `/matrixnavright`. Entwürfe und Cursorpositionen bleiben beim jeweiligen Gespräch, auch bei gleichnamigen Kanälen in verschiedenen Netzen.
 
 Die Voreinstellung ist **Auto**, sofern das Profil keinen anderen Modus vorgibt. Enthält `TERM` den Wert `256`, `direct` oder `truecolor`, wählt Auto **256 Colours**. Andernfalls gilt **ANSI 16**. Falls die Farben in PuTTY oder KiTTY anders als erwartet aussehen, wähle **Menu → Personalisation → Appearance → Colour mode → ANSI 16** oder gib `/matrix colours 16` ein. Die Änderung wirkt sofort, ohne Irssi neu zu starten oder die IRC-Verbindung zu trennen.
 
 `/matrix colours` zeigt den aktuellen Modus. `/matrix colours 256` stellt die erweiterte Palette wieder her. `/matrix colours auto` wertet `TERM` aus Sicht von Irssi aus, auch in GNU Screen. Die Wahl gilt für die gesamte Sitzung. ANSI 16 nutzt die Palette des Terminals. Die genauen Farbtöne hängen von dessen Einstellungen ab.
 
-Beim ersten Wechsel zu ANSI 16 wählt MATRIX die nächstliegenden normalen oder hellen Farben. Jede Palette speichert Stil und Farben getrennt. Bei schmaler Seitenleiste heißt die Option Mode. `[x]` kennzeichnet die Auswahl. Erstelle mit **Save As** ein Profil. Nutze danach **Save Matrix** oder **Auto Save**. Der Irssi-Befehl `/save` allein speichert kein MATRIX-Profil.
+Sichere deine Einstellungen zuerst mit **Save As**. **Menu → Manage profiles → Factory reset → Reset default** ersetzt `default` für beide Paletten. Auto Save, MATRIX-Protokollierung, Privacy Timer und Auto Privacy werden ausgeschaltet. Protokollfilter und Notizoptionen werden zurückgesetzt. Andere benannte Profile, bestehende Protokolle, Notizen und Erinnerungstermine bleiben erhalten. Irssi protokolliert unabhängig davon. **`/matrix profile reset` wirkt sofort.**
 
 Führe die Befehle in Irssi mit deinen Zielen aus. `/matrixhelp`, `/matrix help` und Menu → System → Help geben sechs Projektlinks aus. Prüfe bei Bedarf das Statusfenster.
 
 | Befehl | Aktion |
 | --- | --- |
+| `Ctrl+R` · `Ctrl+B` | Irssi in voller Breite ↔ MATRIX (Desktop) |
 | `/matrixhelp` · `/matrix help` | Nur Projektlinks |
 | `/matrix` · `/matrix doctor` | Status und Diagnose |
 | `/matrix menu` · `/matrix menu off` | Menu öffnen oder schließen |
 | `/matrixfind IRCnet/#linux` · `/matrixfind 24` · `/matrixfind ali` | Nach Netz, Nummer oder Text suchen |
 | `/matrixnetnext` · `/matrixnavup` · `/matrixnavdown` | Nächstes Netz und Kanalwechsel |
-| `/matrixnavleft` · `/matrixnavright` | Private Fenster wechseln |
+| `/matrixnavleft` · `/matrixnavright` | Private Fenster in MATRIX, Kanäle in Red Pill |
 | `/collapse IRCnet` · `/expand IRCnet` | Netz ein- oder ausklappen |
 | `/matrix controls full` · `/matrix controls off` | P/M/H ein- oder ausblenden |
 | `/pin 24` · `/unpin 24` | Kanal anheften oder lösen |
@@ -60,7 +63,7 @@ Führe die Befehle in Irssi mit deinen Zielen aus. `/matrixhelp`, `/matrix help`
 | `/matrix logs status` · `/matrix logs on` | Status oder einschalten. Ausschalten über Menu → System → Logs → Logging |
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Profile anzeigen, speichern und laden |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Umbenennen und Auto Save einstellen |
-| `/matrix profile import` · `/matrix profile reset` | Importvorschau oder Standardprofil zurücksetzen. Zuerst eine Kopie sichern |
+| `/matrix profile import` · `/matrix profile reset` | Farbimport oder sofortiges Zurücksetzen. Zuerst mit Save As sichern |
 
 ## Mobile Ansicht und SSH
 

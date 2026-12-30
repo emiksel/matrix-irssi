@@ -1,10 +1,12 @@
-# MATRIX 5.6.0 HOTFIX · Benutzerhandbuch
+# MATRIX 5.7.0 FINAL · Benutzerhandbuch
 
 [EN](user-guide.md) · [PL](user-guide-pl.md) · [IT](user-guide-it.md) · **DE**
 
-[Menüübersicht](menu-map-de.md) · [Befehle](commands-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md) · [Versionshinweise](release-5.6.0-hotfix-de.md)
+[Menüübersicht](menu-map-de.md) · [Befehle](commands-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md) · [Versionshinweise](release-5.7.0-de.md)
 
-**[5.6.0 HOTFIX](release-5.6.0-hotfix-de.md)** · Falls du wegen der Links Slow gewählt hast, kannst du mit `/rain speed normal` oder `/rain speed fast` zurückwechseln. Standardfarben, Profile und Menüaufbau bleiben unverändert.
+**[5.7.0 FINAL](release-5.7.0-de.md)** · Mit **Strg+R** nutzt du in einem Kanal oder privaten Gespräch die volle Breite von Irssi. Während du liest, Text markierst oder schreibst, kommen weiterhin Nachrichten an. **Strg+B** oder **Strg+R** bringt die MATRIX-Seitenleisten zurück.
+
+[Kopieren und Einfügen in Red Pill](#red-pill) · [Werkseinstellungen](#factory57)
 
 Inhalt
 
@@ -62,15 +64,15 @@ Du brauchst Irssi mit Perl und ein UTF-8-Terminal mit Mausunterstützung. Die in
 Führe die Shell-Befehle in einem leeren Verzeichnis aus. Prüfe die Prüfsumme vor der Installation. Lade das Skript in Irssi und prüfe die Diagnose. Aktiviere den Autostart erst nach einem erfolgreichen manuellen Start.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.6.0-hotfix/matrix-5.6.0-hotfix.pl &&
-printf '%s\n' 'dd40aec6f7d3f200b2b89ddca5980720f1a10cc5f378173f463b1f1118a846b9  matrix-5.6.0-hotfix.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/matrix-5.6.0-hotfix.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/matrix-5.7.0.pl &&
+printf '%s\n' 'cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.6.0-hotfix.pl
+/script load matrix-5.7.0.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -79,7 +81,7 @@ install -Dm644 matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/matrix-5.6.0-hotfix.
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.6.0-hotfix.pl "$HOME/.irssi/scripts/autorun/matrix-5.6.0-hotfix.pl"
+ln -s ../matrix-5.7.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.0.pl"
 ```
 
 <a name="ch-04"></a>
@@ -118,7 +120,27 @@ Linksklick wählt den Kanal. Doppel- und Dreifachklick auf den Kanal haben keine
 
 ## 8. Tastenkürzel
 
-Alt+↑ und Alt+↓ wechseln Kanäle, Alt+← und Alt+→ wechseln private Chats. Fängt das Terminal die Tasten ab, nutze die vier matrixnav-Befehle. Ctrl+G beendet die Bearbeitung in Notes und stellt den Chatentwurf wieder her.
+Alt+↑ und Alt+↓ wechseln Kanäle, **MATRIX** · Alt+← und Alt+→ wechseln private Chats. Fängt das Terminal die Tasten ab, nutze die vier matrixnav-Befehle. Ctrl+G beendet die Bearbeitung in Notes und stellt den Chatentwurf wieder her.
+
+<a name="red-pill"></a>
+
+## Kopieren und Einfügen in Red Pill
+
+Mit **Strg+R** nutzt du in einem Kanal oder privaten Gespräch die volle Breite von Irssi. Während du liest, Text markierst oder schreibst, kommen weiterhin Nachrichten an. **Strg+B** oder **Strg+R** bringt die MATRIX-Seitenleisten zurück.
+
+Am Desktop steht **Profiles** jetzt vor **System**. Unter Help schließt **Menu → System → Take the Red Pill** (Strg+R) das Menü ab. Bei wenig Platz steht dort **Red Pill**. GNU Screen erscheint nur in einer Screen-Sitzung. Mobile behält die bisherige Reihenfolge ohne Red Pill.
+
+Red Pill blendet beide Seitenleisten aus und stellt Irssi-Design, Uhr, Statusleisten und Textauswahl wieder her. Rechts in der Themenleiste steht **Take the Blue Pill [Ctrl+B]**. Bei 20–39 Spalten siehst du nur das Kürzel. Unter 20 Spalten oder ohne Themenleiste entfällt der Hinweis. Das Thema auf dem Server bleibt unverändert. Beide Kürzel schalten im Desktop-Chat in beide Richtungen. Schließe vorher offene Editoren und Dialoge.
+
+**Alt+← / Alt+→** wechselt in MATRIX zwischen privaten Gesprächen. In Red Pill durchläufst du zyklisch die verbundenen Kanäle nach Fensternummer, ohne Status und private Fenster. Falls das Terminal die Tasten abfängt, verwende `/matrixnavleft` und `/matrixnavright`. Entwürfe und Cursorpositionen bleiben beim jeweiligen Gespräch, auch bei gleichnamigen Kanälen in verschiedenen Netzen.
+
+Markiere die Unterhaltung mit der linken Maustaste ohne Umschalt oder Alt. Lass die Statusleisten aus.
+
+- **Windows Terminal, manuell** · Klicke bei aktiver Auswahl einmal rechts auf eine freie Stelle. Wähle gegebenenfalls Kopieren. **Umschalt + Rechtsklick** kann Zeilen mit Leerzeichen verbinden, sodass zwei Spalten entstehen.
+- **Windows Terminal, automatisch** · Aktiviere unter Einstellungen → Interaktion das automatische Kopieren (`"copyOnSelect": true`). Lass die linke Taste los. Ein weiterer Rechtsklick kann bereits einfügen.
+- **PuTTY und KiTTY für Windows** · Markiere und lass die Taste los. Prüfe bei Bedarf Window → Selection → Auto-copy selected text to system clipboard. Ein Rechtsklick fügt üblicherweise ein.
+- **Kontrolle** · Füge drei kurze Nachrichten in einen Editor ohne Zeilenumbruch ein. Terminal und GNU Screen bestimmen die Umbrüche. MATRIX setzt umgebrochene Zeilen nicht selbst zusammen.
+- **In Irssi** · Prüfe das Ziel. Üblich sind Strg+Umschalt+V in Windows Terminal und Umschalt+Einfg in PuTTY/KiTTY. Bei der mehrzeiligen Abfrage zeigt Strg+P die Vorschau, Strg+C bricht ab und Strg+K sendet.
 
 <a name="ch-09"></a>
 
@@ -127,6 +149,8 @@ Alt+↑ und Alt+↓ wechseln Kanäle, Alt+← und Alt+→ wechseln private Chats
 Mit [−] klappst du ein Netz ein. [+] zeigt offene Erwähnungen oder PMs. Das Aufklappen lässt sie ungelesen. Unterscheide gleichnamige Kanäle mit `/matrixfind IRCnet/#linux`.
 
 Bei aktivem `matrix_order_autosave` wird die Reihenfolge 1,1 Sekunden nach dem letzten Verschieben oder Rückgängigmachen gespeichert. Privacy und offene Kanal- oder Notizeditoren verzögern den Vorgang. Beim Entladen oder Beenden versucht MATRIX sofort zu speichern. Bei einem erzwungenen Abbruch kann die letzte Änderung verloren gehen.
+
+MATRIX gruppiert normale Kanalfenster nach Netz und ordnet private Fenster dahinter ein. Beim Betreten und Verlassen können sich die Nummern nachfolgender Netze ändern. Der Verlauf leerer Fenster bleibt erhalten. Park (`/pin`) setzt einen Kanal an den Anfang seines Netzes. `/unpin` stellt die frühere Position nach Möglichkeit wieder her. Benannte, fixierte und spezielle Fenster können Nummern belegen. Prüfe dies mit `/window list`.
 
 <a name="ch-10"></a>
 
@@ -192,7 +216,7 @@ In [i] verdeckt Hide Namen und Thema, Park heftet den Kanal an und Mute unterdr�
 
 `/matrix colours` zeigt den aktuellen Modus. `/matrix colours 256` stellt die erweiterte Palette wieder her. `/matrix colours auto` wertet `TERM` aus Sicht von Irssi aus, auch in GNU Screen. Die Wahl gilt für die gesamte Sitzung. ANSI 16 nutzt die Palette des Terminals. Die genauen Farbtöne hängen von dessen Einstellungen ab.
 
-Beim ersten Wechsel zu ANSI 16 wählt MATRIX die nächstliegenden normalen oder hellen Farben. Jede Palette speichert Stil und Farben getrennt. Bei schmaler Seitenleiste heißt die Option Mode. `[x]` kennzeichnet die Auswahl. Erstelle mit **Save As** ein Profil. Nutze danach **Save Matrix** oder **Auto Save**. Der Irssi-Befehl `/save` allein speichert kein MATRIX-Profil.
+Beim ersten Start prüft Auto den Wert von `TERM` in Irssi. Enthält er `256`, `direct` oder `truecolor`, wird die 256-Farben-Vorgabe geladen, sonst ANSI 16. Der Name des Programms, etwa PuTTY, ist nicht entscheidend. Prüfe `/matrix colours`. Mit `/matrix colours 16`, `/matrix colours 256` oder `/matrix colours auto` wechselst du sofort. Gespeicherte Einstellungen haben Vorrang. Save As erstellt ein benanntes Profil. `/save` in Irssi allein speichert es nicht.
 
 Selection lines ist von Panel zu Channels gewandert und gilt weiterhin für private Nachrichten. Die senkrechte Trennlinie, der Schrägstrich am Kanal und die Netzwerkklammern bleiben getrennt einstellbar. Bei wenig Platz erscheinen Indicator, Selection und Typing FX.
 
@@ -274,6 +298,28 @@ Menu → System → Logs → Log details zeigt das Ziel. Protokollierung ist zun
 
 Save As erstellt ein benanntes Profil, Save Matrix speichert im aktiven Profil. Prüfe vor dem Überschreiben Load Matrix. Auto Save gilt für das aktive Profil. Notes und Auto Privacy nutzen eigene Dateien unter matrix/notes.json und matrix/privacy.json. Der einmalige Timer endet beim Neustart.
 
+<a name="factory57"></a>
+
+### Werkseinstellungen
+
+| Option | 256 Colours | ANSI 16 |
+| --- | --- | --- |
+| Appearance → Style | Classic | Classic |
+| Nicklist → Nick order | Activity · 20 · 10 min | Activity · 20 · 10 min |
+| Nicklist → Nick colours / Activity / Divider | Classic / Lime / Default | Bright Green / Bright Cyan / Default |
+| Nicknames → Nick colours / WHOIS | White / Active window | Bright White / Active window |
+| Sidebar → Active arrow / Selection lines | Classic / Classic | Bright Green / Green |
+| Sidebar → Menu | Neon | Bright Green |
+| Effects → Typing Effects | On · Style · 35 ms | On · Style · 80 ms |
+| Colour settings → Clock / Info Bar | Neon / Silver | Bright Green / White |
+| Colour settings → Info Bar → Mentions | Classic | Green (ANSI 2) |
+| Events → Quit / Event details → Brackets | Neon / Classic | Bright Green / Bright Green |
+| Event details → JOIN / PART / QUIT Ident@Host | White / Minimal / Dark | Bright White / White / White |
+| Event details → Reason | #40 | Bright Green |
+| Logging / Privacy Timer / Auto Privacy / Auto Save | Off | Off |
+
+Sichere deine Einstellungen zuerst mit **Save As**. **Menu → Manage profiles → Factory reset → Reset default** ersetzt `default` für beide Paletten. Auto Save, MATRIX-Protokollierung, Privacy Timer und Auto Privacy werden ausgeschaltet. Protokollfilter und Notizoptionen werden zurückgesetzt. Andere benannte Profile, bestehende Protokolle, Notizen und Erinnerungstermine bleiben erhalten. Irssi protokolliert unabhängig davon. **`/matrix profile reset` wirkt sofort.**
+
 <a name="ch-28"></a>
 
 ## 28. GNU Screen
@@ -295,7 +341,7 @@ Führe die Befehle in Irssi mit deinen Zielen aus. `/matrixhelp`, `/matrix help`
 | `/matrix menu` · `/matrix menu off` | Menu öffnen oder schließen |
 | `/matrixfind IRCnet/#linux` · `/matrixfind 24` · `/matrixfind ali` | Nach Netz, Nummer oder Text suchen |
 | `/matrixnetnext` · `/matrixnavup` · `/matrixnavdown` | Nächstes Netz und Kanalwechsel |
-| `/matrixnavleft` · `/matrixnavright` | Private Fenster wechseln |
+| `/matrixnavleft` · `/matrixnavright` | Private Fenster in MATRIX, Kanäle in Red Pill |
 | `/collapse IRCnet` · `/expand IRCnet` | Netz ein- oder ausklappen |
 | `/matrix controls full` · `/matrix controls off` | P/M/H ein- oder ausblenden |
 | `/pin 24` · `/unpin 24` | Kanal anheften oder lösen |
@@ -334,7 +380,7 @@ Führe die Befehle in Irssi mit deinen Zielen aus. `/matrixhelp`, `/matrix help`
 | `/matrix logs status` · `/matrix logs on` | Status oder einschalten. Ausschalten über Menu → System → Logs → Logging |
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Profile anzeigen, speichern und laden |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Umbenennen und Auto Save einstellen |
-| `/matrix profile import` · `/matrix profile reset` | Importvorschau oder Standardprofil zurücksetzen. Zuerst eine Kopie sichern |
+| `/matrix profile import` · `/matrix profile reset` | Farbimport oder sofortiges Zurücksetzen. Zuerst mit Save As sichern |
 
 <a name="mobile"></a>
 
@@ -388,23 +434,24 @@ Falls ein Chat die Seitenleiste ersetzt, notiere Netzwerk, Kanal, Fensternummern
 
 **Warum sind Modi grau?** Prüfe Rechte, Server und Zähler.
 
-**Wie kopiere ich?** Markiere mit Shift oder schalte die Mausfunktion vorübergehend aus.
+**[Kopieren und Einfügen in Red Pill](#red-pill)** · Mit **Strg+R** nutzt du in einem Kanal oder privaten Gespräch die volle Breite von Irssi. Während du liest, Text markierst oder schreibst, kommen weiterhin Nachrichten an. **Strg+B** oder **Strg+R** bringt die MATRIX-Seitenleisten zurück.
 
 <a name="ch-32"></a>
 
 ## 32. Änderungen
 
-MATRIX passt sich an schmale Terminals an, auch bei SSH auf dem Smartphone. Mit `/matrix mobile status` prüfst du Größe und Ansicht. Desktop bietet das vollständige Menü. Mobile schafft mehr Platz für den Chat, blendet die Seitenleiste aus und pausiert die Screen-Nickliste und die Animationen. Beim schnellen Netzwerkwechsel prüft MATRIX das Zielgespräch genauer. Größenänderungen erhalten Entwurf und Cursorposition. Nach dem Entsperren von Privacy werden Leseposition, PageUp-Verhalten und Desktop-Leisten wiederhergestellt. Der Einfügeschutz bleibt aktiv.
+Mit **Strg+R** nutzt du in einem Kanal oder privaten Gespräch die volle Breite von Irssi. Während du liest, Text markierst oder schreibst, kommen weiterhin Nachrichten an. **Strg+B** oder **Strg+R** bringt die MATRIX-Seitenleisten zurück.
 
-**Menu → Sidebar → Channels** · Selection lines ist von Panel zu Channels gewandert und gilt weiterhin für private Nachrichten. Die senkrechte Trennlinie, der Schrägstrich am Kanal und die Netzwerkklammern bleiben getrennt einstellbar. Bei wenig Platz erscheinen Indicator, Selection und Typing FX.
+Am Desktop steht **Profiles** jetzt vor **System**. Unter Help schließt **Menu → System → Take the Red Pill** (Strg+R) das Menü ab. Bei wenig Platz steht dort **Red Pill**. GNU Screen erscheint nur in einer Screen-Sitzung. Mobile behält die bisherige Reihenfolge ohne Red Pill.
 
-**Menu → Effects → Typing Effects** · **Typing Effects** enthält Enabled, Colour und Flash time sowie **Cursor** (Shape, Colour) und **Input** (Prompt, Input text). Cursor und Text bleiben bei deaktiviertem Blitzeffekt einstellbar. Die Einträge aus Appearance und Colour settings behalten ihre gespeicherten Werte.
+Red Pill blendet beide Seitenleisten aus und stellt Irssi-Design, Uhr, Statusleisten und Textauswahl wieder her. Rechts in der Themenleiste steht **Take the Blue Pill [Ctrl+B]**. Bei 20–39 Spalten siehst du nur das Kürzel. Unter 20 Spalten oder ohne Themenleiste entfällt der Hinweis. Das Thema auf dem Server bleibt unverändert. Beide Kürzel schalten im Desktop-Chat in beide Richtungen. Schließe vorher offene Editoren und Dialoge.
 
-**Follow Sidebar** verwendet die Farbe von Panel → Dividers auch bei ausgeblendeter Seitenleiste. **Default** stellt das bisherige Präfix wieder her, **Style** folgt der Akzentfarbe und **Off** blendet die zusätzliche Linie aus. Eine gewählte Palettenfarbe bleibt unabhängig. Die Linie nutzt die vorhandene Präfixspalte bis zur letzten verfügbaren Zeile. Eigener Präfixtext hat Vorrang.
+**Alt+← / Alt+→** wechselt in MATRIX zwischen privaten Gesprächen. In Red Pill durchläufst du zyklisch die verbundenen Kanäle nach Fensternummer, ohne Status und private Fenster. Falls das Terminal die Tasten abfängt, verwende `/matrixnavleft` und `/matrixnavright`. Entwürfe und Cursorpositionen bleiben beim jeweiligen Gespräch, auch bei gleichnamigen Kanälen in verschiedenen Netzen.
 
-Nach `/reload` bleibt der normale Irssi-Fensterrand dunkel. Der zusätzliche blaue Balken neben der Seitenleiste entfällt. Eigene Themes behalten ihren Rand. Beim Entladen stellt Irssi das ursprüngliche Erscheinungsbild wieder her.
+MATRIX gruppiert normale Kanalfenster nach Netz und ordnet private Fenster dahinter ein. Beim Betreten und Verlassen können sich die Nummern nachfolgender Netze ändern. Der Verlauf leerer Fenster bleibt erhalten. Park (`/pin`) setzt einen Kanal an den Anfang seines Netzes. `/unpin` stellt die frühere Position nach Möglichkeit wieder her. Benannte, fixierte und spezielle Fenster können Nummern belegen. Prüfe dies mit `/window list`.
 
-[CHANGELOG](../CHANGELOG.md) · [5.6.0 HOTFIX](release-5.6.0-hotfix-de.md)
+Nach **Esc** und einem Mausklick konnte eine SGR-Maussequenz in der Eingabe landen. MATRIX erkennt diese Meldung auch in mehreren Teilen. Bei Bracketed Paste lösen eingefügte Steuerzeichen keinen Ansichtswechsel aus. Irssi bestätigt weiterhin mehrzeilige Eingaben. Save As und Rename prüfen den ganzen eingefügten Namen und verlangen eine eigene Bestätigung. Beim Entladen kehren die ursprünglichen Leisten, die Uhr und das Design zurück.
+[CHANGELOG](../CHANGELOG.md) · [5.7.0 FINAL](release-5.7.0-de.md)
 
 ## Optionsverzeichnis
 
@@ -440,17 +487,9 @@ Nach `/reload` bleibt der normale Irssi-Fensterrand dunkel. Der zusätzliche bla
 
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
-| [Privacy](#ch-24) | Benutzerhandbuch | Menu → Automation → Privacy bietet 5, 10, 15, 30 oder 60 Minuten |
+| [Privacy](#ch-23) | Benutzerhandbuch | Menu → Automation → Privacy bietet 5, 10, 15, 30 oder 60 Minuten |
 | [Away](#menu-away-options) | Öffnet Untermenü | Automatisch als abwesend markieren und Abwesenheitsantworten verwalten. |
 | [Auto cycle](#menu-cycle-options) | Öffnet Untermenü | In bestimmten Situationen Kanäle automatisch erneut betreten oder verlassen und wieder betreten. |
-
-#### SYSTEM
-
-| Option | Werte / Standard | Funktion |
-| --- | --- | --- |
-| [GNU Screen](#menu-screen-settings) | Öffnet Untermenü | Screen-spezifische Funktionen konfigurieren (nur in GNU Screen sichtbar). |
-| [Logs](#menu-logs) | Öffnet Untermenü | Chats protokollieren und Protokollspeicher verwalten. |
-| Help | Aktion | Sechs Projektlinks |
 
 #### PROFILES
 
@@ -461,6 +500,15 @@ Nach `/reload` bleibt der normale Irssi-Fensterrand dunkel. Der zusätzliche bla
 | [Load Matrix](#menu-profile-load) | Öffnet Untermenü | Ein gespeichertes Profil zum Wiederherstellen auswählen. |
 | Auto Save | On / Off · **Off** | Änderungen automatisch im aktiven Profil speichern. Bei einer neuen Einrichtung wird durch Aktivieren default erstellt. |
 | [Manage profiles](#menu-profiles) | Öffnet Untermenü | Umbenennen, löschen, alte Farben importieren oder das Profil default zurücksetzen. |
+
+#### SYSTEM
+
+| Option | Werte / Standard | Funktion |
+| --- | --- | --- |
+| [GNU Screen](#menu-screen-settings) | Öffnet Untermenü | Screen-spezifische Funktionen konfigurieren (nur in GNU Screen sichtbar). |
+| [Logs](#menu-logs) | Öffnet Untermenü | Chats protokollieren und Protokollspeicher verwalten. |
+| Help | Aktion | Sechs Projektlinks |
+| [Take the Red Pill](#red-pill) | Ctrl+R | Irssi in voller Breite |
 
 <a name="menu-appearance"></a>
 
@@ -502,9 +550,9 @@ Selection lines ist von Panel zu Channels gewandert und gilt weiterhin für priv
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
 | Active channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Aktuell ausgewählter Kanal. |
-| [Active indicator](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Beide Markierungen einstellen. Mixed zeigt unterschiedliche Werte an. |
-| [Active arrow](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Nur Pfeil |
-| Selection lines | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Markierungen für Kanäle und private Nachrichten. |
+| [Active indicator](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Classic / ANSI 16 → Mixed** | Beide Markierungen einstellen. Mixed zeigt unterschiedliche Werte an. |
+| [Active arrow](#ch-18) | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Classic / ANSI 16 → Bright Green** | Nur Pfeil |
+| Selection lines | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Classic / ANSI 16 → Green** | Markierungen für Kanäle und private Nachrichten. |
 | Channel names | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Namen der anderen Kanäle. |
 | Channel numbers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Fensternummern neben den Kanälen. |
 
@@ -523,7 +571,7 @@ Selection lines ist von Panel zu Channels gewandert und gilt weiterhin für priv
 | --- | --- | --- |
 | Controls colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Steuersymbole der Seitenleiste. |
 | Dividers | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | `│` |
-| Menu | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Schaltfläche zum Öffnen des Menüs. |
+| Menu | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Neon / ANSI 16 → Bright Green** | Schaltfläche zum Öffnen des Menüs. |
 | Privacy | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Privacy-Schaltfläche. |
 
 <a name="menu-list-options"></a>
@@ -537,14 +585,14 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
 | Display | Screen / Off · Needs Screen / FIFO | `/nicklist screen` · `/nicklist off` · `/nicklist fifo` |
-| Nick order | Rank / Activity · **Rank** | Rank sortiert zuerst nach Rang, dann nach Nick. Activity stellt der vollständigen nach Rang sortierten Liste eine Gruppe kürzlich aktiver Sprecher voran. |
+| Nick order | Rank / Activity · **Activity** | Rank sortiert zuerst nach Rang, dann nach Nick. Activity stellt der vollständigen nach Rang sortierten Liste eine Gruppe kürzlich aktiver Sprecher voran. |
 
 #### ACTIVITY
 
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
-| Activity limit | 5 / 10 / 15 / 20 · **5** | Maximale Anzahl kürzlich aktiver Sprecher in Activity, nach jüngster Aktivität sortiert. Kurze Bereiche zeigen weniger an, damit die vollständige Liste erreichbar bleibt. |
-| Activity timeout | 5 / 10 / 15 / 30 / 60 min · **15 min** | Jeder kürzlich aktive Sprecher scheidet nach dieser Zeit ohne weitere Nachricht einzeln aus. Der Benutzer bleibt in der vollständigen Liste. |
+| Activity limit | 5 / 10 / 15 / 20 · **20** | Maximale Anzahl kürzlich aktiver Sprecher in Activity, nach jüngster Aktivität sortiert. Kurze Bereiche zeigen weniger an, damit die vollständige Liste erreichbar bleibt. |
+| Activity timeout | 5 / 10 / 15 / 30 / 60 min · **10 min** | Jeder kürzlich aktive Sprecher scheidet nach dieser Zeit ohne weitere Nachricht einzeln aus. Der Benutzer bleibt in der vollständigen Liste. |
 
 #### WIDTH
 
@@ -558,10 +606,10 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
 
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
-| Nick colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow chat** | Farbgebung der rechten Nickliste wählen. Follow chat folgt den Chat-Nickfarben (verwendet das Thema, wenn diese ohne Ausnahmen deaktiviert sind). Default nutzt eingebaute Rangfarben. Mixed vergibt Nickfarben. By rank nutzt Rank colours. eine benannte oder nummerierte Palette gibt allen den gewählten Farbton. |
-| Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Farbe der Nicks in der Gruppe kürzlich aktiver Sprecher. Die vollständige Liste behält normale Farben. dein eigener Nick nutzt My nick, falls eingestellt. |
+| Nick colours | Follow chat, Default, Mixed, By rank, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Classic / ANSI 16 → Bright Green** | Farbgebung der rechten Nickliste wählen. Follow chat folgt den Chat-Nickfarben (verwendet das Thema, wenn diese ohne Ausnahmen deaktiviert sind). Default nutzt eingebaute Rangfarben. Mixed vergibt Nickfarben. By rank nutzt Rank colours. eine benannte oder nummerierte Palette gibt allen den gewählten Farbton. |
+| Activity | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Lime / ANSI 16 → Bright Cyan** | Farbe der Nicks in der Gruppe kürzlich aktiver Sprecher. Die vollständige Liste behält normale Farben. dein eigener Nick nutzt My nick, falls eingestellt. |
 | My nick | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Farbe deines eigenen Nicks in der Liste. |
-| [Divider](#menu-nicklist-divider) | **Follow Sidebar** / Default / Style / Off / ANSI 16 / 256 Colours | Rechte Trennlinie der Nickliste in GNU Screen. |
+| [Divider](#menu-nicklist-divider) | Follow Sidebar / **Default** / Style / Off / ANSI 16 / 256 Colours | Rechte Trennlinie der Nickliste in GNU Screen. |
 
 <a name="menu-nicklist-divider"></a>
 
@@ -575,10 +623,10 @@ Schwarz auf Schwarz bleibt unsichtbar. Probiere Style oder eine helle Farbe aus.
 
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
-| @ Operator | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Red** | Farbe der Kanaloperatoren. |
-| % Halfop | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Yellow** | Farbe der Half-Operatoren, sofern unterstützt. |
-| + Voice | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Green** | Farbe der Mitglieder mit Voice. |
-| Normal | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **Grey** | Farbe der Mitglieder ohne diese Ränge. |
+| @ Operator | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **256 → Red / ANSI 16 → Bright Red** | Farbe der Kanaloperatoren. |
+| % Halfop | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **256 → Yellow / ANSI 16 → Bright Yellow** | Farbe der Half-Operatoren, sofern unterstützt. |
+| + Voice | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **256 → Green / ANSI 16 → Bright Green** | Farbe der Mitglieder mit Voice. |
+| Normal | Red, Green, Yellow, Cyan, Blue, Pink, White, Grey, Dim, Style, Classic, Neon, Ice, Amber, Violet, Dark, Minimal, Orange, Gold, Lime, Purple, Rose, Silver, 256 colours · **256 → Grey / ANSI 16 → White** | Farbe der Mitglieder ohne diese Ränge. |
 
 <a name="menu-nicknames"></a>
 
@@ -586,10 +634,10 @@ Schwarz auf Schwarz bleibt unsichtbar. Probiere Style oder eine helle Farbe aus.
 
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
-| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **Off** | Die Palette für Chat-Nicks auswählen. Mixed vergibt unterschiedliche Farben. Style folgt dem Thema. eine benannte oder nummerierte Farbe vereinheitlicht Nickfarben. Off entfernt die allgemeine Palette. Explizite individuelle Farben sind auch bei Off möglich. Die Auswahl von Off löscht aktive individuelle Ausnahmen. Die native Erwähnungshervorhebung bleibt aktiv. |
+| Nick colours | Mixed, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, Off, 256 colours · **256 → White / ANSI 16 → Bright White** | Die Palette für Chat-Nicks auswählen. Mixed vergibt unterschiedliche Farben. Style folgt dem Thema. eine benannte oder nummerierte Farbe vereinheitlicht Nickfarben. Off entfernt die allgemeine Palette. Explizite individuelle Farben sind auch bei Off möglich. Die Auswahl von Off löscht aktive individuelle Ausnahmen. Die native Erwähnungshervorhebung bleibt aktiv. |
 | My nick colour | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Dein eigener Nick im Chat. |
 | Nick align | Left / Right · **Right** | Nickspalten im Chat links oder rechts ausrichten. |
-| WHOIS | Status / Active window · **Status** | WHOIS-Ausgabe an Status oder das anfragende Fenster senden. Gilt für Nickmenüs und unterstützte WHOIS-Befehle. |
+| WHOIS | Status / Active window · **Active window** | WHOIS-Ausgabe an Status oder das anfragende Fenster senden. Gilt für Nickmenüs und unterstützte WHOIS-Befehle. |
 
 <a name="menu-effects"></a>
 <a name="menu-channel-fx"></a>
@@ -633,7 +681,7 @@ Schwarz auf Schwarz bleibt unsichtbar. Probiere Style oder eine helle Farbe aus.
 | --- | --- | --- |
 | Enabled | On / Off · **On** | Visuelle Tippblitze aktivieren. |
 | Colour | Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Farbe des Tippblitzes. |
-| Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms · **35 ms** | Dauer eines Tippblitzes. Eine gültige vorhandene benutzerdefinierte Dauer im Bereich kann ebenfalls erscheinen. |
+| Flash time | 20 / 35 / 50 / 80 / 100 / 120 ms · **256 → 35 ms / ANSI 16 → 80 ms** | Dauer eines Tippblitzes. Eine gültige vorhandene benutzerdefinierte Dauer im Bereich kann ebenfalls erscheinen. |
 
 #### CURSOR
 
@@ -684,17 +732,17 @@ Der Index zeigt die Auswahl für 256 Colours. ANSI 16 verwendet die Terminalpale
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
 | Format | HH:MM:SS / HH:MM · **HH:MM:SS** | Uhr mit oder ohne Sekunden anzeigen. |
-| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Style** | Farbe der Uhr und Chat-Zeitstempel festlegen. Style folgt dem gewählten Thema. |
+| Colour | Style, Green, Neon, Ice, Amber, Pink, Violet, White, Dark, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Neon / ANSI 16 → Bright Green** | Farbe der Uhr und Chat-Zeitstempel festlegen. Style folgt dem gewählten Thema. |
 
 #### INFO BAR
 
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
-| Bar colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Follow clock** | Gesamtfarbe der Infoleiste festlegen. Follow clock verwendet die Uhrenfarbe. |
+| Bar colour | Follow clock, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Silver / ANSI 16 → White** | Gesamtfarbe der Infoleiste festlegen. Follow clock verwendet die Uhrenfarbe. |
 | Network | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Netzwerkfeld der Infoleiste. |
 | Channel | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Kanalfeld der Infoleiste. |
 | PM | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Privatnachrichtenfeld. |
-| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Erwähnungsfeld. |
+| Mentions | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Classic / ANSI 16 → Green** | Erwähnungsfeld. |
 | Last | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Feld für letzte Aktivität. |
 
 #### CHAT
@@ -725,7 +773,7 @@ Der Index zeigt die Auswahl für 256 Colours. ANSI 16 verwendet die Terminalpale
 | --- | --- | --- |
 | Join | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Wenn jemand einen Kanal betritt. |
 | Part | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Wenn jemand einen Kanal verlässt. |
-| Quit | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Wenn jemand die IRC-Verbindung trennt. |
+| Quit | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Neon / ANSI 16 → Bright Green** | Wenn jemand die IRC-Verbindung trennt. |
 | Nick changes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Wenn jemand den Nick ändert. |
 | Topic | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Topic-Informationen und Änderungen. |
 | Modes | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Änderungen der Kanalmodi. |
@@ -742,11 +790,11 @@ Unter Colour settings → Events bestimmen Join, Part und Quit die Grundfarben. 
 | --- | --- | --- |
 | Nickname | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Nickname |
 | Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ident@Host |
-| JOIN Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ident@Host |
-| PART Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ident@Host |
-| QUIT Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Ident@Host |
-| Brackets | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Brackets |
-| Reason | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **Default** | Reason |
+| JOIN Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → White / ANSI 16 → Bright White** | Ident@Host |
+| PART Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Minimal / ANSI 16 → White** | Ident@Host |
+| QUIT Ident@Host | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Dark / ANSI 16 → White** | Ident@Host |
+| Brackets | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → Classic / ANSI 16 → Bright Green** | Brackets |
+| Reason | Default, Style, Classic, Neon, Ice, Amber, Pink, Violet, White, Dark, Minimal, Red, Orange, Gold, Lime, Blue, Cyan, Purple, Rose, Silver, 256 colours · **256 → #40 / ANSI 16 → Bright Green** | Reason |
 
 <a name="menu-privacy-options"></a>
 
@@ -1261,10 +1309,12 @@ Unter Colour settings → Events bestimmen Join, Part und Quit die Grundfarben. 
 
 - **Pfad:** Menu → Manage profiles → Factory reset
 
+Sichere deine Einstellungen zuerst mit **Save As**. **Menu → Manage profiles → Factory reset → Reset default** ersetzt `default` für beide Paletten. Auto Save, MATRIX-Protokollierung, Privacy Timer und Auto Privacy werden ausgeschaltet. Protokollfilter und Notizoptionen werden zurückgesetzt. Andere benannte Profile, bestehende Protokolle, Notizen und Erinnerungstermine bleiben erhalten. Irssi protokolliert unabhängig davon. **`/matrix profile reset` wirkt sofort.**
+
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
 | Cancel | Aktion | Aktuelle Einstellungen unverändert lassen. |
-| Reset default | Aktion | default auf Werkseinstellungen zurücksetzen und Auto Save ausschalten. Andere gespeicherte Profile bleiben erhalten. |
+| Reset default | Aktion | [Werkseinstellungen](#factory57) · Auto Save, Logging, Privacy Timer, Auto Privacy → Off |
 
 <a name="menu-nick-menu"></a>
 

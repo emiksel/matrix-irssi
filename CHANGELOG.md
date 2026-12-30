@@ -1,5 +1,37 @@
 # Changelog
 
+## [5.7.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.0) · 30 December 2026
+
+Press **Ctrl+R** in a channel or private conversation to use the full width of Irssi. Messages keep arriving while you read, select text or type. **Ctrl+B** or **Ctrl+R** brings the panels back.
+
+On Desktop, **Profiles** now precedes **System**. The last item is **Menu → System → Take the Red Pill** (Ctrl+R), just below Help. A narrow sidebar may show **Red Pill**. GNU Screen appears only inside Screen. Mobile keeps its previous order and has no Red Pill entry.
+
+**Alt+← / Alt+→** cycles through private conversations in MATRIX. In Red Pill it wraps through joined channels in window-number order, skipping Status and PMs. Use `/matrixnavleft` and `/matrixnavright` if your terminal intercepts the keys. Drafts and cursor positions stay with their conversations, even on identically named channels on different networks.
+
+MATRIX groups ordinary channel windows by network and moves private windows after them. Joining or leaving a channel can renumber later networks. Empty buffers are reused or moved without losing history. Park (`/pin`) puts a channel first within its own network. `/unpin` restores its previous position where possible. Fixed, named, sticky or special windows may still reserve numbers. Use `/window list` to check.
+
+Pressing **Esc** just before a mouse click could insert a raw SGR mouse report into the input line. MATRIX now handles this sequence, including split reports. Bracketed Paste keeps pasted control characters from switching views. Irssi still handles multiline confirmation. Save As and Rename check the whole pasted name and require a separate confirmation. Unloading restores native bars, clock and theme.
+
+| Control | 256 Colours | ANSI 16 |
+| --- | --- | --- |
+| Appearance → Style | Classic | Classic |
+| Nicklist → Nick order | Activity · 20 · 10 min | Activity · 20 · 10 min |
+| Nicklist → Nick colours / Activity / Divider | Classic / Lime / Default | Bright Green / Bright Cyan / Default |
+| Nicknames → Nick colours / WHOIS | White / Active window | Bright White / Active window |
+| Sidebar → Active arrow / Selection lines | Classic / Classic | Bright Green / Green |
+| Sidebar → Menu | Neon | Bright Green |
+| Effects → Typing Effects | On · Style · 35 ms | On · Style · 80 ms |
+| Colour settings → Clock / Info Bar | Neon / Silver | Bright Green / White |
+| Colour settings → Info Bar → Mentions | Classic | Green (ANSI 2) |
+| Events → Quit / Event details → Brackets | Neon / Classic | Bright Green / Bright Green |
+| Event details → JOIN / PART / QUIT Ident@Host | White / Minimal / Dark | Bright White / White / White |
+| Event details → Reason | #40 | Bright Green |
+| Logging / Privacy Timer / Auto Privacy / Auto Save | Off | Off |
+
+Use **Save As** to back up your setup first. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` for both palettes. Auto Save, MATRIX logging, Privacy Timer and Auto Privacy switch off. Log filters and note options return to factory values. Other named profiles, existing logs, notes and reminder times are preserved. Irssi’s own logging is independent. **`/matrix profile reset` applies immediately.**
+
+[Full release notes](docs/release-5.7.0.md) · [Regression results](docs/testing-5.7.0.md) · [Menu map](docs/menu-map.md)
+
 ## [5.6.0 HOTFIX](https://github.com/emiksel/matrix-irssi/releases/tag/v5.6.0-hotfix) · 29 December 2026
 
 Windows Terminal could underline empty space after a URL or report “Invalid URI” when a shorter link replaced a longer one. When a visible link appears, moves or disappears, MATRIX briefly pauses Rain and Stars for 200 ms so the terminal can refresh its links. Normal and Fast keep their original speeds. Chat and typing continue during the pause.

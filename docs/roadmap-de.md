@@ -2,7 +2,17 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · **DE**
 
-[Versionshinweise](release-5.6.0-hotfix-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+[Versionshinweise](release-5.7.0-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+
+## 5.7.0 FINAL · 2026-12-30
+
+Mit **Strg+R** nutzt du in einem Kanal oder privaten Gespräch die volle Breite von Irssi. Während du liest, Text markierst oder schreibst, kommen weiterhin Nachrichten an. **Strg+B** oder **Strg+R** bringt die MATRIX-Seitenleisten zurück.
+
+Am Desktop steht **Profiles** jetzt vor **System**. Unter Help schließt **Menu → System → Take the Red Pill** (Strg+R) das Menü ab. Bei wenig Platz steht dort **Red Pill**. GNU Screen erscheint nur in einer Screen-Sitzung. Mobile behält die bisherige Reihenfolge ohne Red Pill.
+
+Nach **Esc** und einem Mausklick konnte eine SGR-Maussequenz in der Eingabe landen. MATRIX erkennt diese Meldung auch in mehreren Teilen. Bei Bracketed Paste lösen eingefügte Steuerzeichen keinen Ansichtswechsel aus. Irssi bestätigt weiterhin mehrzeilige Eingaben. Save As und Rename prüfen den ganzen eingefügten Namen und verlangen eine eigene Bestätigung. Beim Entladen kehren die ursprünglichen Leisten, die Uhr und das Design zurück.
+
+[Versionshinweise](release-5.7.0-de.md) · [Tests](testing-5.7.0.md)
 
 ## 5.6.0 HOTFIX · 2026-12-29
 

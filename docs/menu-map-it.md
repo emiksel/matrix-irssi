@@ -1,4 +1,4 @@
-# MATRIX 5.6.0 HOTFIX · Mappa dei menu
+# MATRIX 5.7.0 FINAL · Mappa dei menu
 
 [EN](menu-map.md) · [PL](menu-map-pl.md) · **IT** · [DE](menu-map-de.md)
 
@@ -8,9 +8,27 @@
 
 [Mobile · SSH](user-guide-it.md#mobile) · [Typing Effects](user-guide-it.md#menu-typing-options) · [Divider](user-guide-it.md#menu-nicklist-divider)
 
+**[5.7.0 FINAL](release-5.7.0-it.md)** · Su desktop **Profiles** precede **System**. L’ultima voce è **Menu → System → Take the Red Pill** (Ctrl+R), subito sotto Help. Con poco spazio può apparire **Red Pill**. La voce GNU Screen compare solo dentro Screen. Mobile conserva l’ordine precedente senza Red Pill.
+
+| Opzione | 256 Colours | ANSI 16 |
+| --- | --- | --- |
+| Appearance → Style | Classic | Classic |
+| Nicklist → Nick order | Activity · 20 · 10 min | Activity · 20 · 10 min |
+| Nicklist → Nick colours / Activity / Divider | Classic / Lime / Default | Bright Green / Bright Cyan / Default |
+| Nicknames → Nick colours / WHOIS | White / Active window | Bright White / Active window |
+| Sidebar → Active arrow / Selection lines | Classic / Classic | Bright Green / Green |
+| Sidebar → Menu | Neon | Bright Green |
+| Effects → Typing Effects | On · Style · 35 ms | On · Style · 80 ms |
+| Colour settings → Clock / Info Bar | Neon / Silver | Bright Green / White |
+| Colour settings → Info Bar → Mentions | Classic | Green (ANSI 2) |
+| Events → Quit / Event details → Brackets | Neon / Classic | Bright Green / Bright Green |
+| Event details → JOIN / PART / QUIT Ident@Host | White / Minimal / Dark | Bright White / White / White |
+| Event details → Reason | #40 | Bright Green |
+| Logging / Privacy Timer / Auto Privacy / Auto Save | Off | Off |
+
 Le intestazioni raggruppano le opzioni. Seleziona le righe sottostanti. La disponibilità dipende da rete, permessi e terminale.
 
-La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
+Al primo avvio Auto legge `TERM` dentro Irssi. Se contiene `256`, `direct` o `truecolor` seleziona il profilo a 256 colori, altrimenti ANSI 16. Il nome del terminale, ad esempio PuTTY, non basta. Controlla `/matrix colours`. Usa `/matrix colours 16`, `/matrix colours 256` o `/matrix colours auto` per cambiare subito. Le preferenze salvate hanno la precedenza. Save As crea un profilo con nome. Il solo `/save` di Irssi non lo salva.
 
 **Menu → Sidebar → Channels** · Selection lines si sposta da Panel a Channels e continua a valere per i messaggi privati. Il divisore verticale, la barra del canale e le parentesi della rete hanno controlli separati. Nei pannelli stretti puoi vedere Indicator, Selection e Typing FX.
 
@@ -58,10 +76,10 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
             - Privacy
     - [Nicklist](user-guide-it.md#menu-list-options)
         - Display · Screen / Off / Needs Screen / FIFO
-        - Nick order · Rank / Activity
+        - Nick order · Rank / **Activity**
         - **ACTIVITY**
-            - Activity limit · 5 / 10 / 15 / 20
-            - Activity timeout · 5 / 10 / 15 / 30 / 60 min
+            - Activity limit · 5 / 10 / 15 / **20**
+            - Activity timeout · 5 / **10** / 15 / 30 / 60 min
         - **WIDTH**
             - Auto width · On / Off
             - Minimum / Fixed width · 8 / 10 / 11 / 12 / 14 / 16 / 18 / 20 / 24 / 28 / 32
@@ -70,7 +88,7 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
             - Nick colours
             - Activity
             - My nick
-            - [Divider](user-guide-it.md#menu-nicklist-divider) · **Follow Sidebar** / Default / Style / Off / ANSI 16 / 256 Colours
+            - [Divider](user-guide-it.md#menu-nicklist-divider) · Follow Sidebar / **Default** / Style / Off / ANSI 16 / 256 Colours
         - **RANK COLOURS**
             - @ Operator
             - % Halfop
@@ -148,7 +166,7 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
     - Close read PMs · cancel / close
     - Close all PMs · cancel / close
 - **AUTOMATION**
-    - [Privacy](user-guide-it.md#menu-privacy-options) · [Automazione](user-guide-it.md#ch-24)
+    - [Privacy](user-guide-it.md#menu-privacy-options) · [Automazione](user-guide-it.md#ch-23)
         - **PRIVACY**
             - Privacy
             - Effect · rain / stars / off
@@ -180,6 +198,19 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
         - Rejoin on kick · on / off
         - Alone, no op · on / off
         - Delay · 2 / 3 / 5 / 10 / 15 / 30 / 60
+- **PROFILES**
+    - Save Matrix
+    - Save As
+    - Load Matrix
+    - Auto Save
+    - Manage profiles · [Profili e impostazioni](user-guide-it.md#ch-27)
+        - Rename profile
+        - Delete profile
+        - Import colours · solo dati precedenti
+        - Factory reset
+            - Auto Save off · Logging off · Privacy timers off
+            - Reset note options · Keep other profiles · Keep notes + logs
+            - Cancel / Reset default
 - **SYSTEM**
     - GNU Screen · [GNU Screen](user-guide-it.md#ch-28)
         - Transitions · on / off
@@ -195,16 +226,9 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
         - Retention
         - Log details
     - Help · [Comandi](user-guide-it.md#ch-29)
-- **PROFILES**
-    - Save Matrix
-    - Save As
-    - Load Matrix
-    - Auto Save
-    - Manage profiles · [Profili e impostazioni](user-guide-it.md#ch-27)
-        - Rename profile
-        - Delete profile
-        - Import colours
-        - Factory reset
+    - [Take the Red Pill](user-guide-it.md#red-pill) · **Ctrl+R**
+
+Prima salva una copia con **Save As**. **Menu → Manage profiles → Factory reset → Reset default** sostituisce `default` per entrambe le tavolozze. Disattiva Auto Save, la registrazione di MATRIX, Privacy Timer e Auto Privacy. Ripristina i filtri dei log e le opzioni delle note. Conserva gli altri profili, i log esistenti, le note e gli orari dei promemoria. I log di Irssi sono indipendenti. **`/matrix profile reset` agisce subito.**
 
 ## [i] · Channel
 

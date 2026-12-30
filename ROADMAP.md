@@ -1,8 +1,17 @@
 # MATRIX development roadmap
 
-[5.6.0 HOTFIX](docs/release-5.6.0-hotfix.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 29 December 2026
+[5.7.0 FINAL](docs/release-5.7.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 29 December 2026
 
 [EN](docs/roadmap.md) · [PL](docs/roadmap-pl.md) · [IT](docs/roadmap-it.md) · [DE](docs/roadmap-de.md)
+
+## Released in 5.7.0 FINAL
+
+- [x] Full-width live Irssi view with terminal text selection and topic-bar return hint.
+- [x] Network-aware window numbering, parked channels and per-conversation drafts.
+- [x] Separate factory palettes, activity-based nicklist, factory reset for logs and privacy.
+- [x] Handle Esc followed by an SGR click and retain Irssi’s paste confirmation.
+
+[Release notes](docs/release-5.7.0.md) · [Test report](docs/testing-5.7.0.md) · [Source map](docs/source-map.md)
 
 ## Released in 5.6.0 HOTFIX
 
