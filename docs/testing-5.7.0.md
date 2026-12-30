@@ -1,47 +1,52 @@
-# MATRIX 5.7.0 FINAL · Regression report
+# MATRIX 5.7.0 FINAL · What we tested
 
-30 December 2026 · [Release notes](release-5.7.0.md) · [Menu map](menu-map.md) · [Source map](source-map.md)
+30 December 2026 · [Release notes](release-5.7.0.md) · [Guide](user-guide.md) · [Source map](source-map.md)
 
-The release script differs from the corrected 5.7.0-rc18 build only in its version strings, heading and source filename. The test runner checked the SHA-256 recorded for each assertion. Results below count individual assertions in completed runs. Several assertions can belong to one interaction.
+We tested the two logging fixes in Irssi 1.4.5 on Debian 13.7, Linux x86-64. A local IRC server supplied synthetic conversations. The 20-minute sessions ran in parallel on RC19. The final script changes four lines of release identification only. We repeated the logging tests, terminal profile checks and reload tests on the file distributed as 5.7.0 FINAL.
 
-| Coverage | Passed | Environment |
-| --- | ---: | --- |
-| Keyboard, native view, navigation, drafts and paste | 130 | 65 directly in Irssi, 65 inside GNU Screen |
-| Esc and fragmented terminal sequences | 169 | 88 direct, 81 Screen |
-| Mouse and panel interactions | 108 | 56 direct, 52 Screen |
-| Factory reset and persistence | 242 | Menu and command, restart, repeated reset, invalid data and concurrent edits |
-| Explicit typing duration | 36 | Saved values and palette changes |
-| GUI checks | 42 | Linux PuTTY over local SSH, with and without Screen, including a reset using the mouse |
-| Presets, profiles and terminal selection | 169 | FINAL, fresh and saved settings, automatic and forced modes |
-| Reference checks | 17 | Earlier profile fixtures in the reference build |
-| **Total** | **913** | **896 on FINAL, 17 reference assertions** |
+## Continuous logging on RC19
 
-## Repeat runs and limits
+| Expected records in each session | Direct Irssi | Irssi in GNU Screen |
+| --- | ---: | ---: |
+| Ordinary channel messages | 1,200 | 1,200 |
+| Actions from a user named `oper` | 172 | 172 |
+| Private messages | 240 | 240 |
+| Encoded target at the 250-byte limit | 120 | 120 |
+| Encoded target above the limit | 400 | 400 |
+| **Records verified in order within each conversation** | **2,132 / 2,132** | **2,132 / 2,132** |
+| Additional test values masked | 60 / 60 | 60 / 60 |
 
-Two initial xterm startup runs did not reach the setup checkpoint when the command stream triggered Irssi’s paste protection. One PuTTY run sampled a blank frame while switching views with a draft. The two terminal cases were repeated with paced input. The GUI case was repeated with a longer redraw interval. All three completed with the same script. The partial attempts are excluded from the counts. The GUI timing observation does not establish a maximum redraw time.
+Both sessions lasted 20 minutes, included terminal resizes and Privacy changes, and exited normally. The comparison checked the sequence of identifiers in each file. No test value appeared in plain text. The local server allowed channel names up to 128 bytes. The threshold applies to the encoded filename component. Many networks impose shorter channel limits.
 
-These were targeted automated checks in isolated Linux sessions with Irssi 1.4.5, GNU Screen and Linux PuTTY. Traffic was synthetic. Native Windows Terminal, Windows builds of PuTTY and KiTTY, real phone clients and public networks were outside this run. No new four-hour soak test was performed on the release file. Clipboard steps describe terminal behaviour and should be checked against local bindings.
+## Targeted checks
 
-## Menu comparison
+| Scope | Result | Build |
+| --- | --- | --- |
+| Log paths, pending writes, reset, rotation, retention, permissions and missing Digest::SHA | 168 checks passed, including 10,000 events across 1,328 destinations | RC19 and FINAL |
+| Filtering and action labels | 1,618 checks passed, plus 28 combined checks | RC19 and FINAL |
+| Conversation view, drafts, paste, logging and colour selection under `xterm` and `xterm-256color` | 74 checks passed and 80 entries verified | RC19 and FINAL |
+| Automatic colours, resize, logs and reload under `putty` and `putty-256color` | 20 checks passed per profile | RC19 and FINAL |
+| Settings, mouse, resets, restart, disconnecting and resuming Screen, and five-minute Privacy timers | 604 checks passed across 13 runs | RC19 |
+| Script load, queue, 250/251-byte names, masking, actions, reload and exit | Passed directly and in Screen with the right-hand nicklist enabled | FINAL |
 
-The same 26 menu views were exported from 5.6.0 HOTFIX and 5.7.0 FINAL in 256-colour mode, then from FINAL in ANSI 16. The export requested Screen-specific menu rows. Three views show different row labels on a fresh setup.
+The clean-install check ran the shell steps from START.md in two temporary home directories. The script checksum matched, the autorun link loaded one copy, and MATRIX logging was off on first launch both directly and in GNU Screen.
 
-| View | Difference |
-| --- | --- |
-| Desktop home | Profiles moves ahead of System. Take the Red Pill appears after Help with Ctrl+R. |
-| Nicklist | Activity limit and Activity timeout appear immediately because Nick order now starts in Activity. Both controls already existed in the earlier release. |
-| Factory reset | The confirmation now spells out changes to logging, timers and note options and names the data retained. |
+These counts describe assertions in completed runs. Some checks cover the same behaviour. The file-level tests used the actual Perl routines with simulated Irssi callbacks. In a comparison with the RC18 Auto build, 28 of 1,588 recorded events changed, all expected action labels. The other 1,560 matched. The interactive tests used real Irssi in local pseudo-terminals. A calibration run used a different TERM value than expected in Screen. The test environment was adjusted and the checks repeated.
 
-These comparisons cover labels and initial values. Context menus, network permissions, terminal width and custom profiles can change what appears. The mobile menu did not gain a Red Pill entry.
+## Scope and limitations
 
-## Colour and storage checks
+- **Logging** · Ordinary log paths are unchanged. Above 250 encoded bytes, MATRIX uses `long.` followed by a SHA-256 digest. If Digest::SHA is unavailable, MATRIX warns once and skips entries requiring a shortened name. Unrelated pending writes stay queued. An action such as `* oper waves` retains its author. Ambiguous message text such as `secret recipe` remains masked. Review [issue #1](https://github.com/emiksel/matrix-irssi/issues/1) for the remaining trade-off.
+- **GNU Screen** · The tests used a local FIFO build of GNU Screen 4.09.01. The timed run covered logging inside Screen. Separate nicklist tests exposed the executable at the usual Linux path in an isolated environment. MATRIX still looks for `/usr/bin/screen` or `/bin/screen`. Additional paths and terminal-size handling are tracked in [issue #2](https://github.com/emiksel/matrix-irssi/issues/2).
+- **PuTTY, KiTTY and Windows Terminal** · The Linux terminal profiles exercise colour selection and input handling. An earlier RC18 Auto run also exercised PuTTY GTK 0.83 on Linux/X11. The Windows versions of PuTTY and KiTTY and native Windows Terminal were outside this run. Clipboard behaviour and physical colours depend on the terminal and its settings.
+- **Other environments** · We did not test macOS, BSD, other processor architectures, physical phones or public IRC networks in this run. No four-hour test was repeated on this build.
 
-All 164 profile fields matched the reference 256-colour setup after first launch and after saving. Two prior saved profiles also matched field for field. Automatic selection used ANSI 16 for `xterm`, `screen`, `linux` and `vt100` and 256 colours for `xterm-256color`, `screen-256color`, `tmux-256color`, `xterm-direct` and `xterm-truecolor`. The last two used controlled terminfo aliases. These are TERM checks, not a guarantee of matching physical palettes.
+## Quick manual check
 
-For a manual retest, use a temporary Irssi configuration. Open a channel and a PM, leave a draft, press Esc and click the empty chat area. Confirm that no mouse sequence enters the draft. Toggle the view, change channels, return and check the draft and cursor. Preview and cancel a multiline paste. Enable MATRIX logs and both timers, reset the default profile, restart and verify that the switches remain off. Check that the existing logs and notes are still present.
+Use a temporary Irssi configuration. Turn on MATRIX logging, open a channel and a private conversation, and leave a draft in each. Press Ctrl+R, switch channels and return with Ctrl+B. Confirm the draft and cursor position. Send a harmless action, then check the local log. Preview and cancel a multiline paste. After a profile reset and restart, verify that logging and both Privacy timers are off and that the existing logs and notes remain.
 
 ## SHA-256
 
 ```text
-cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl
+29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl
+5e3acd0b88f3ffe3f315baeee285b2fbe1b85d5a17d8467bcc6c9aa9f66adc3f  matrix-5.7.0-rc19.pl
 ```

@@ -14,6 +14,12 @@ Pressing **Esc** just before a mouse click could insert a raw SGR mouse report i
 
 [Release notes](release-5.7.0.md) · [Tests](testing-5.7.0.md)
 
+An unusually long network or conversation name no longer stops MATRIX logging or clears pending messages from other conversations. Actions such as `* oper waves` keep the sender’s name. MATRIX still masks sensitive message content and ambiguous phrases such as `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+
+## Planned for 5.7.1
+
+Check additional GNU Screen installation paths and read terminal dimensions using platform-specific constants. Verify resizing, mouse input and reattaching on the target systems. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
 ## 5.6.0 HOTFIX · 2026-12-29
 
 **Windows Terminal** · Windows Terminal could underline empty space after a URL or report “Invalid URI” when a shorter link replaced a longer one. When a visible link appears, moves or disappears, MATRIX briefly pauses Rain and Stars for 200 ms so the terminal can refresh its links. Normal and Fast keep their original speeds. Chat and typing continue during the pause.

@@ -65,7 +65,7 @@ Run the shell commands below in a fresh directory. Compare the checksum before i
 
 ```sh
 curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/matrix-5.7.0.pl &&
-printf '%s\n' 'cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl' | sha256sum -c - &&
+printf '%s\n' '29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl' | sha256sum -c - &&
 install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 ```
 
@@ -150,7 +150,7 @@ Use [−] to fold a network. [+] signals pending mentions or PMs. Expanding alon
 
 With `matrix_order_autosave` enabled, a drag or undo schedules a save 1.1 seconds after the last change. Privacy and open channel or note editors defer it. A normal unload or exit attempts to flush pending changes. A forced exit can lose the last change.
 
-MATRIX groups ordinary channel windows by network and moves private windows after them. Joining or leaving a channel can renumber later networks. Empty buffers are reused or moved without losing history. Park (`/pin`) puts a channel first within its own network. `/unpin` restores its previous position where possible. Fixed, named, sticky or special windows may still reserve numbers. Use `/window list` to check.
+On Desktop, MATRIX groups ordinary channel windows by network and moves private windows after them. Joining or leaving a channel can renumber later networks. Empty buffers are reused or moved without losing history. Park (`/pin`) moves a channel into the pinned group at the top of its network. `/unpin` restores its previous position where possible. Fixed, named, sticky or special windows may still reserve numbers. Use `/window list` to check.
 
 <a name="ch-10"></a>
 
@@ -290,7 +290,13 @@ Recognised server NOTICE messages pass to Irssi before PRV-GUARD updates flood c
 
 ## 26. Logging
 
-Menu → System → Logs → Log details shows the destination. Logging starts disabled. Check private messages and hidden channels separately before enabling it. Choose Rotation and Retention deliberately. Shortening retention can remove old logs.
+**Menu → System → Logs → Log details** shows the current state, counters and storage use. Logs are in `matrix/logs/` under the Irssi configuration directory, normally `~/.irssi/matrix/logs/`. Logging starts disabled. Check private messages and hidden channels separately before enabling it. Choose Rotation and Retention deliberately. Shortening retention can remove old logs.
+
+An unusually long network or conversation name no longer stops MATRIX logging or clears pending messages from other conversations. Actions such as `* oper waves` keep the sender’s name. MATRIX still masks sensitive message content and ambiguous phrases such as `secret recipe`.
+
+The 250-byte limit applies after encoding each directory name. Longer names use `long.` followed by a SHA-256 digest. If Digest::SHA is unavailable, MATRIX warns once per script load and skips only entries requiring a shortened name. Existing paths stay unchanged.
+
+Check `/matrix logs status`. After resolving an error, use `/matrix logs on` to resume. Previously discarded entries cannot be recovered.
 
 <a name="ch-27"></a>
 
@@ -448,7 +454,7 @@ Red Pill hides both sidebars and restores the native Irssi theme, clock, status 
 
 **Alt+← / Alt+→** cycles through private conversations in MATRIX. In Red Pill it wraps through joined channels in window-number order, skipping Status and PMs. Use `/matrixnavleft` and `/matrixnavright` if your terminal intercepts the keys. Drafts and cursor positions stay with their conversations, even on identically named channels on different networks.
 
-MATRIX groups ordinary channel windows by network and moves private windows after them. Joining or leaving a channel can renumber later networks. Empty buffers are reused or moved without losing history. Park (`/pin`) puts a channel first within its own network. `/unpin` restores its previous position where possible. Fixed, named, sticky or special windows may still reserve numbers. Use `/window list` to check.
+On Desktop, MATRIX groups ordinary channel windows by network and moves private windows after them. Joining or leaving a channel can renumber later networks. Empty buffers are reused or moved without losing history. Park (`/pin`) moves a channel into the pinned group at the top of its network. `/unpin` restores its previous position where possible. Fixed, named, sticky or special windows may still reserve numbers. Use `/window list` to check.
 
 Pressing **Esc** just before a mouse click could insert a raw SGR mouse report into the input line. MATRIX now handles this sequence, including split reports. Bracketed Paste keeps pasted control characters from switching views. Irssi still handles multiline confirmation. Save As and Rename check the whole pasted name and require a separate confirmation. Unloading restores native bars, clock and theme.
 [CHANGELOG](../CHANGELOG.md) · [5.7.0 FINAL](release-5.7.0.md)

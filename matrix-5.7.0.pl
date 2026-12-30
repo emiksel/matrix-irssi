@@ -10574,12 +10574,28 @@ sub matrix_log_fail {
     netbar_schedule_refresh() unless $stopped;
     return 0;
 }
+my $log_long_name_warned = 0;
 sub matrix_log_pathpart {
     my ($text)=@_;
     utf8::encode($text) if utf8::is_utf8($text);
+    my $octets=$text;
     $text =~ s/([^A-Za-z0-9_#&!+\-])/sprintf("%%%02X",ord $1)/ge;
-    die "path\n" unless length($text) && length($text)<=250;
-    return $text;
+    die "path\n" unless length($text);
+    return $text if length($text)<=250;
+
+    # A literal dot is always escaped above. This namespace is disjoint
+    # from normal names, and the log scanner already accepts internal dots.
+    my $digest=eval { require Digest::SHA; Digest::SHA::sha256_hex($octets) };
+    return 'long.'.$digest if defined($digest) && $digest =~ /\A[0-9a-f]{64}\z/;
+
+    # One unrepresentable name must never discard other pending entries.
+    ++$log_errors;
+    unless ($log_long_name_warned) {
+        $log_long_name_warned=1;
+        Irssi::print('MATRIX: Cannot shorten log names. Check Digest::SHA. Entries with long names will be skipped.',
+            Irssi::MSGLEVEL_CLIENTERROR());
+    }
+    return undef;
 }
 sub matrix_log_append {
     my ($rel,$buf)=@_;
@@ -10629,7 +10645,7 @@ sub matrix_log_flush {
     return 1;
 }
 sub matrix_log_clean {
-    my ($line)=@_;
+    my ($line,$actor)=@_;
     $line //= '';
     utf8::encode($line) if utf8::is_utf8($line);
     $line =~ s/\x1b\[[0-?]*[ -\/]*[@-~]//g;
@@ -10650,14 +10666,17 @@ sub matrix_log_clean {
         $line=Encode::encode_utf8($text);
     }
     return '[redacted]' if $line =~ $secret;
-    return $line;
+    # Keep the /me actor out of the field matcher. Format only after
+    # the body passes, so a literal "[redacted]" still has its author.
+    return defined($actor) ? '* '.matrix_log_clean($actor).' '.$line : $line;
 }
 sub matrix_log_record {
-    my ($server,$kind,$target,$body,$now)=@_;
+    my ($server,$kind,$target,$body,$now,$actor)=@_;
     return unless matrix_log_ready() && $pref{$kind} && $server;
     my $tag=netbar_network_name_for_server($server);
     return unless length($tag);
     my $dir=matrix_log_pathpart($tag);
+    return unless defined $dir;
     if ($kind eq 'status') { $dir.='/status'; }
     else {
         return unless defined $target && length $target;
@@ -10668,13 +10687,15 @@ sub matrix_log_record {
             return if !$pref{hidden} && exists $matrix_hidden_channels{netbar_channel_key($server,$target)};
             $dir.='/channels/';
         }
-        $dir.=matrix_log_pathpart($target);
+        my $part=matrix_log_pathpart($target);
+        return unless defined $part;
+        $dir.=$part;
     }
     my @tm=localtime($now // time());
     my $daily=$pref{rotation} eq 'daily';
     my $leaf=$pref{rotation} eq 'single' ? 'all.log' : strftime($daily?'%Y-%m-%d.log':'%Y-%m.log',@tm);
     my $file=$dir.'/'.$leaf;
-    my $line=strftime($daily?'[%H:%M:%S] ':'[%Y-%m-%d %H:%M:%S] ',@tm).matrix_log_clean($body)."\n";
+    my $line=strftime($daily?'[%H:%M:%S] ':'[%Y-%m-%d %H:%M:%S] ',@tm).matrix_log_clean($body,$actor)."\n";
     if ($queue_bytes+length($line)>1048576 || (!exists($queue{$file}) && @paths>=256)) {
         return unless matrix_log_flush(8);
     }
@@ -10705,7 +10726,8 @@ sub matrix_log_chat {
         return matrix_log_record($s,'status',undef,"NOTICE $nick $msg");
     }
     return if $kind eq 'pm' && $msg =~ /\A(?:login|auth|register|identify|ghost|recover|release|set\s+password)\s+/i;
-    my $text=$mode =~ /action/ ? "* $nick $msg" : $mode =~ /notice/ ? "-$nick- $msg" : "<$nick> $msg";
+    return matrix_log_record($s,$kind,$target,$msg,undef,$nick) if $mode =~ /action/;
+    my $text=$mode =~ /notice/ ? "-$nick- $msg" : "<$nick> $msg";
     matrix_log_record($s,$kind,$target,$text);
 }
 sub matrix_log_member {

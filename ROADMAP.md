@@ -1,11 +1,17 @@
 # MATRIX development roadmap
 
-[5.7.0 FINAL](docs/release-5.7.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 29 December 2026
+[5.7.0 FINAL](docs/release-5.7.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 30 December 2026
 
 [EN](docs/roadmap.md) · [PL](docs/roadmap-pl.md) · [IT](docs/roadmap-it.md) · [DE](docs/roadmap-de.md)
 
+## Planned for 5.7.1
+
+- [ ] Check additional GNU Screen installation paths and read terminal dimensions using platform-specific constants. Verify resizing, mouse input and reattaching on the target systems. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
 ## Released in 5.7.0 FINAL
 
+- [x] Point website downloads to the latest stable release, refresh the four translations and include the missing checksums. [#3](https://github.com/emiksel/matrix-irssi/issues/3)
+- [x] Keep pending logs when a path component exceeds 250 encoded bytes and handle the sender of a `/me` action separately from its content. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
 - [x] Full-width live Irssi view with terminal text selection and topic-bar return hint.
 - [x] Network-aware window numbering, parked channels and per-conversation drafts.
 - [x] Separate factory palettes, activity-based nicklist, factory reset for logs and privacy.

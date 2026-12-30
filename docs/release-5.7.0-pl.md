@@ -28,9 +28,11 @@ Przeciągnij lewym przyciskiem po rozmowie bez Shift i Alt. Pomiń paski stanu.
 
 ## Rozmowy i numeracja
 
-MATRIX grupuje zwykłe okna kanałów według sieci, a prywatne rozmowy umieszcza za nimi. Wejście na kanał lub wyjście z niego może przesunąć numery następnych sieci. Puste okna mogą zmienić miejsce bez utraty historii. Park (`/pin`) przenosi kanał na początek jego sieci. `/unpin` w miarę możliwości przywraca wcześniejszą pozycję. Nazwane, zablokowane i specjalne okna mogą nadal zajmować numery. Sprawdzisz je przez `/window list`.
+W trybie Desktop MATRIX grupuje zwykłe okna kanałów według sieci, a prywatne rozmowy umieszcza za nimi. Wejście na kanał lub wyjście z niego może przesunąć numery następnych sieci. Puste okna mogą zmienić miejsce bez utraty historii. Park (`/pin`) przenosi kanał do grupy przypiętych kanałów na początku listy danej sieci. `/unpin` w miarę możliwości przywraca wcześniejszą pozycję. Nazwane, zablokowane i specjalne okna mogą nadal zajmować numery. Sprawdzisz je przez `/window list`.
 
 ## Poprawki
+
+**Lokalne logi** · Bardzo długa nazwa sieci lub rozmowy nie zatrzymuje już logowania MATRIX ani nie usuwa oczekujących wpisów z innych rozmów. W akcjach takich jak `* oper waves` widać nick autora. MATRIX nadal maskuje poufne dane w treści oraz niejednoznaczne zwroty, np. `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
 
 Po **Esc** i kliknięciu myszą do pola tekstowego mogła trafić surowa sekwencja SGR. MATRIX rozpoznaje teraz taki raport myszy, także odebrany w częściach. Przy Bracketed Paste wklejone znaki sterujące nie przełączają widoku. Irssi nadal obsługuje potwierdzanie wielu wierszy. Save As i Rename sprawdzają wklejoną nazwę w całości i wymagają osobnego zatwierdzenia. Po wyładowaniu skryptu wracają paski, zegar i motyw Irssi.
 
@@ -56,8 +58,12 @@ Przy pierwszym uruchomieniu Auto sprawdza `TERM` widoczny w Irssi. Gdy zawiera `
 
 Najpierw zachowaj ustawienia przez **Save As**. **Menu → Manage profiles → Factory reset → Reset default** zastępuje profil `default` dla obu palet. Wyłącza Auto Save, logowanie rozmów w MATRIX, Privacy Timer i Auto Privacy. Przywraca domyślne filtry logów i opcje notatek. Pozostawia inne nazwane profile, dotychczasowe logi, notatki i terminy przypomnień. Logowanie w samym Irssi jest niezależne. **`/matrix profile reset` działa od razu.**
 
+## [Zakres testów](testing-5.7.0.md)
+
+Testy przeprowadzono w Irssi na Debianie, bezpośrednio i w GNU Screen. Wcześniejszą wersję sprawdzono również w PuTTY GTK na Linuksie. W tej serii nie uruchamiano natywnych aplikacji PuTTY, KiTTY ani Windows Terminal w systemie Windows. Nie testowano macOS ani BSD.
+
 ### SHA-256
 
 ```text
-cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl
+29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl
 ```

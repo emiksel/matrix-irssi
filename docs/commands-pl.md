@@ -60,7 +60,7 @@ Polecenia wydawaj w Irssi. Zastąp przykładowe cele własnymi. `/matrixhelp`, `
 | `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Próg bezczynności, powód i powiadomienie |
 | `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Zasłoń, odblokuj lub wybierz efekt |
 | `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | Zegar jednorazowy i bezczynności w minutach |
-| `/matrix logs status` · `/matrix logs on` | Sprawdź lub włącz logi. Wyłącz przez Menu → System → Logs → Logging |
+| `/matrix logs status` · `/matrix logs on` | Sprawdź lub włącz logi. Wyłącz przez Menu → System → Logs → Logging · [Lokalne logi](user-guide-pl.md#ch-26) |
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Lista, zapis i odczyt profili |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Zmień nazwę i ustaw Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Import kolorów lub natychmiastowy reset. Najpierw użyj Save As |

@@ -224,7 +224,7 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
         - Hidden channels
         - Rotation
         - Retention
-        - Log details
+        - Log details · [Log locali](user-guide-it.md#ch-26)
     - Help · [Comandi](user-guide-it.md#ch-29)
     - [Take the Red Pill](user-guide-it.md#red-pill) · **Ctrl+R**
 

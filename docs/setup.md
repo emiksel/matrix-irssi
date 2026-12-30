@@ -2,6 +2,12 @@
 
 [Overview](../README.md) · [Commands](commands.md) · [Demo](demo.md)
 
+## Before you start
+
+- MATRIX logging is off on first use. For names longer than 250 encoded bytes MATRIX uses Perl’s Digest::SHA. See [local logs](user-guide.md#ch-26).
+- Check the location of GNU Screen if the right-hand nicklist does not start. MATRIX 5.7.0 looks in `/usr/bin/screen` and `/bin/screen`. Use `/matrix doctor` to inspect the session.
+- [See the tested terminal configurations](testing-5.7.0.md) before reporting a display issue.
+
 ## First launch
 
 1. Install Irssi with Perl support and a terminal that supports mouse reporting. GNU Screen provides the embedded right-hand nicklist. The sidebar works independently.
@@ -97,7 +103,7 @@ mkdir -p "$HOME/.irssi/scripts/autorun"
 ln -s ../matrix-5.7.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.0.pl"
 ```
 
-To stop automatic loading, remove only that link. To unload the running copy, use `/script list` and `/script unload matrix_5_5_0`. Your saved profiles remain on disk.
+To stop automatic loading, remove only that link. To unload the running copy, run `/script list`, then `/script unload NAME` using the MATRIX name shown in that list. Your saved profiles remain on disk.
 
 ## Try a profile
 

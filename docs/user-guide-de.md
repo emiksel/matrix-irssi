@@ -65,7 +65,7 @@ Führe die Shell-Befehle in einem leeren Verzeichnis aus. Prüfe die Prüfsumme 
 
 ```sh
 curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/matrix-5.7.0.pl &&
-printf '%s\n' 'cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl' | sha256sum -c - &&
+printf '%s\n' '29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl' | sha256sum -c - &&
 install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 ```
 
@@ -150,7 +150,7 @@ Mit [−] klappst du ein Netz ein. [+] zeigt offene Erwähnungen oder PMs. Das A
 
 Bei aktivem `matrix_order_autosave` wird die Reihenfolge 1,1 Sekunden nach dem letzten Verschieben oder Rückgängigmachen gespeichert. Privacy und offene Kanal- oder Notizeditoren verzögern den Vorgang. Beim Entladen oder Beenden versucht MATRIX sofort zu speichern. Bei einem erzwungenen Abbruch kann die letzte Änderung verloren gehen.
 
-MATRIX gruppiert normale Kanalfenster nach Netz und ordnet private Fenster dahinter ein. Beim Betreten und Verlassen können sich die Nummern nachfolgender Netze ändern. Der Verlauf leerer Fenster bleibt erhalten. Park (`/pin`) setzt einen Kanal an den Anfang seines Netzes. `/unpin` stellt die frühere Position nach Möglichkeit wieder her. Benannte, fixierte und spezielle Fenster können Nummern belegen. Prüfe dies mit `/window list`.
+Im Desktop-Modus gruppiert MATRIX normale Kanalfenster nach Netz und ordnet private Fenster dahinter ein. Beim Betreten und Verlassen können sich die Nummern nachfolgender Netze ändern. Der Verlauf leerer Fenster bleibt erhalten. Park (`/pin`) verschiebt einen Kanal in die Gruppe der angehefteten Kanäle am Anfang seines Netzes. `/unpin` stellt die frühere Position nach Möglichkeit wieder her. Benannte, fixierte und spezielle Fenster können Nummern belegen. Prüfe dies mit `/window list`.
 
 <a name="ch-10"></a>
 
@@ -290,7 +290,13 @@ Erkannte Server-NOTICE werden an Irssi übergeben, bevor PRV-GUARD die Zähler a
 
 ## 26. Protokollierung
 
-Menu → System → Logs → Log details zeigt das Ziel. Protokollierung ist zunächst aus. Prüfe vor dem Einschalten private Chats und versteckte Kanäle getrennt. Wähle Rotation und Retention bewusst. Kürzere Aufbewahrung kann alte Protokolle löschen.
+**Menu → System → Logs → Log details** zeigt Status, Zähler und Speicherbedarf. Die Protokolle liegen unter `matrix/logs/` im Irssi-Konfigurationsverzeichnis, normalerweise unter `~/.irssi/matrix/logs/`. Protokollierung ist zunächst aus. Prüfe vor dem Einschalten private Chats und versteckte Kanäle getrennt. Wähle Rotation und Retention bewusst. Kürzere Aufbewahrung kann alte Protokolle löschen.
+
+Sehr lange Namen von Netzwerken oder Gesprächen stoppen die Protokollierung in MATRIX nicht mehr. Wartende Einträge anderer Gespräche bleiben erhalten. Bei Aktionen wie `* oper waves` bleibt der Nick sichtbar. MATRIX blendet vertrauliche Inhalte und mehrdeutige Formulierungen wie `secret recipe` weiterhin aus.
+
+Die Grenze von 250 Byte gilt für jeden kodierten Ordnernamen. Längere Namen ersetzt MATRIX durch `long.` und einen SHA-256-Hash. Fehlt Digest::SHA, warnt MATRIX einmal pro Ladevorgang und überspringt nur Einträge, die einen gekürzten Namen erfordern. Bestehende Pfade bleiben unverändert.
+
+Prüfe den Status mit `/matrix logs status`. Behebe zuerst den Fehler und aktiviere die Protokollierung wieder mit `/matrix logs on`. Bereits verlorene Einträge lassen sich nicht wiederherstellen.
 
 <a name="ch-27"></a>
 
@@ -448,7 +454,7 @@ Red Pill blendet beide Seitenleisten aus und stellt Irssi-Design, Uhr, Statuslei
 
 **Alt+← / Alt+→** wechselt in MATRIX zwischen privaten Gesprächen. In Red Pill durchläufst du zyklisch die verbundenen Kanäle nach Fensternummer, ohne Status und private Fenster. Falls das Terminal die Tasten abfängt, verwende `/matrixnavleft` und `/matrixnavright`. Entwürfe und Cursorpositionen bleiben beim jeweiligen Gespräch, auch bei gleichnamigen Kanälen in verschiedenen Netzen.
 
-MATRIX gruppiert normale Kanalfenster nach Netz und ordnet private Fenster dahinter ein. Beim Betreten und Verlassen können sich die Nummern nachfolgender Netze ändern. Der Verlauf leerer Fenster bleibt erhalten. Park (`/pin`) setzt einen Kanal an den Anfang seines Netzes. `/unpin` stellt die frühere Position nach Möglichkeit wieder her. Benannte, fixierte und spezielle Fenster können Nummern belegen. Prüfe dies mit `/window list`.
+Im Desktop-Modus gruppiert MATRIX normale Kanalfenster nach Netz und ordnet private Fenster dahinter ein. Beim Betreten und Verlassen können sich die Nummern nachfolgender Netze ändern. Der Verlauf leerer Fenster bleibt erhalten. Park (`/pin`) verschiebt einen Kanal in die Gruppe der angehefteten Kanäle am Anfang seines Netzes. `/unpin` stellt die frühere Position nach Möglichkeit wieder her. Benannte, fixierte und spezielle Fenster können Nummern belegen. Prüfe dies mit `/window list`.
 
 Nach **Esc** und einem Mausklick konnte eine SGR-Maussequenz in der Eingabe landen. MATRIX erkennt diese Meldung auch in mehreren Teilen. Bei Bracketed Paste lösen eingefügte Steuerzeichen keinen Ansichtswechsel aus. Irssi bestätigt weiterhin mehrzeilige Eingaben. Save As und Rename prüfen den ganzen eingefügten Namen und verlangen eine eigene Bestätigung. Beim Entladen kehren die ursprünglichen Leisten, die Uhr und das Design zurück.
 [CHANGELOG](../CHANGELOG.md) · [5.7.0 FINAL](release-5.7.0-de.md)

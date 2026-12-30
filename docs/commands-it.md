@@ -60,7 +60,7 @@ Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`,
 | `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Soglia di inattività, motivo e avviso |
 | `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Copri, sblocca o scegli effetto |
 | `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | Timer singolo e inattività in minuti |
-| `/matrix logs status` · `/matrix logs on` | Verifica o attiva. Disattiva da Menu → System → Logs → Logging |
+| `/matrix logs status` · `/matrix logs on` | Verifica o attiva. Disattiva da Menu → System → Logs → Logging · [Log locali](user-guide-it.md#ch-26) |
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Elenca, salva e carica profili |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rinomina e imposta Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Importa i colori o ripristina subito. Prima usa Save As |

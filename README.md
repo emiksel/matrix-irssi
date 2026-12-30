@@ -4,11 +4,9 @@
 
 MATRIX brings your networks, channels, private messages and reminders into one Irssi sidebar. Click a conversation to switch windows, open `[i]` to manage the current channel or use the Inbox to find a mention across networks.
 
-[![MATRIX browser demo with two networks, conversations and a nicklist](website/assets/poster.jpg)](https://matrixirc.org/#demo)
+[![MATRIX inbox for mentions and private messages across IRC networks](docs/media/inbox.gif)](docs/demo.md)
 
-[Watch the guided tour](https://matrixirc.org/#demo) · [Try it in your browser](https://matrixirc.org/#interactive) · [See the Irssi panels](docs/demo.md)
-
-The browser examples use fictional traffic. The [website source](website/README.md) runs locally without a build step.
+[See the panels](docs/demo.md) · [Read the quick start](docs/quick-start.md) · [Visit the project website](https://matrixirc.org/)
 
 ## [5.7.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.0) · 30 December 2026
 
@@ -19,6 +17,8 @@ On Desktop, **Profiles** now precedes **System**. The last item is **Menu → Sy
 **Alt+← / Alt+→** cycles through private conversations in MATRIX. In Red Pill it wraps through joined channels in window-number order, skipping Status and PMs. Use `/matrixnavleft` and `/matrixnavright` if your terminal intercepts the keys. Drafts and cursor positions stay with their conversations, even on identically named channels on different networks.
 
 [How to copy in Windows Terminal, PuTTY and KiTTY](docs/user-guide.md#red-pill) · [Factory settings](docs/user-guide.md#factory57) · [Release notes](docs/release-5.7.0.md)
+
+**[Local logs](docs/user-guide.md#ch-26)** · An unusually long network or conversation name no longer stops MATRIX logging or clears pending messages from other conversations. Actions such as `* oper waves` keep the sender’s name. MATRIX still masks sensitive message content and ambiguous phrases such as `secret recipe`.
 
 ## On a phone or a narrow terminal
 
@@ -36,6 +36,10 @@ Use `/matrix colours` to check the current mode. `/matrix colours 256` restores 
 
 The palettes keep separate colour choices. Back up your setup with **Save As** before resetting the default profile. A reset also turns off MATRIX logging and both privacy timers.
 
+### [Terminal checks](docs/testing-5.7.0.md)
+
+Tested on Debian with Irssi, directly and in GNU Screen. The previous build also ran in PuTTY GTK on Linux. Native Windows builds of PuTTY, KiTTY and Windows Terminal, macOS and BSD were outside this test run. The test report lists which terminal profiles were exercised on Linux. For the right-hand nicklist, 5.7.0 checks `/usr/bin/screen` and `/bin/screen`. [Additional installation paths and platform support](https://github.com/emiksel/matrix-irssi/issues/2) are planned for 5.7.1.
+
 ## Install
 
 Use Irssi with Perl support and a UTF-8 terminal. For the right-hand nicklist, start Irssi inside GNU Screen. The left sidebar works independently.
@@ -46,7 +50,7 @@ Run the first block in a fresh directory in your shell. Verify the script before
 
 ```sh
 curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/matrix-5.7.0.pl &&
-printf '%s\n' 'cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl' | sha256sum -c - &&
+printf '%s\n' '29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl' | sha256sum -c - &&
 install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 ```
 
@@ -67,7 +71,7 @@ ln -s ../matrix-5.7.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.0.pl"
 
 ## Channel order, profiles and input
 
-MATRIX groups ordinary channel windows by network and moves private windows after them. Joining or leaving a channel can renumber later networks. Empty buffers are reused or moved without losing history. Park (`/pin`) puts a channel first within its own network. `/unpin` restores its previous position where possible. Fixed, named, sticky or special windows may still reserve numbers. Use `/window list` to check.
+On Desktop, MATRIX groups ordinary channel windows by network and moves private windows after them. Joining or leaving a channel can renumber later networks. Empty buffers are reused or moved without losing history. Park (`/pin`) moves a channel into the pinned group at the top of its network. `/unpin` restores its previous position where possible. Fixed, named, sticky or special windows may still reserve numbers. Use `/window list` to check.
 
 Pressing **Esc** just before a mouse click could insert a raw SGR mouse report into the input line. MATRIX now handles this sequence, including split reports. Bracketed Paste keeps pasted control characters from switching views. Irssi still handles multiline confirmation. Save As and Rename check the whole pasted name and require a separate confirmation. Unloading restores native bars, clock and theme.
 

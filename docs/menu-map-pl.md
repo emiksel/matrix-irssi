@@ -224,7 +224,7 @@ Nicklist grupuje wyświetlanie, kolejność, szerokość i kolory rang. W Nick o
         - Hidden channels
         - Rotation
         - Retention
-        - Log details
+        - Log details · [Lokalne logi](user-guide-pl.md#ch-26)
     - Help · [Lista poleceń](user-guide-pl.md#ch-29)
     - [Take the Red Pill](user-guide-pl.md#red-pill) · **Ctrl+R**
 

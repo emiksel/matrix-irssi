@@ -224,7 +224,7 @@ Nicklist groups display, order, width and rank colours. Select Activity under Ni
         - Hidden channels
         - Rotation
         - Retention
-        - Log details
+        - Log details · [Local logs](user-guide.md#ch-26)
     - Help · [Command reference](user-guide.md#ch-29)
     - [Take the Red Pill](user-guide.md#red-pill) · **Ctrl+R**
 

@@ -224,7 +224,7 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
         - Hidden channels
         - Rotation
         - Retention
-        - Log details
+        - Log details · [Lokale Protokolle](user-guide-de.md#ch-26)
     - Help · [Befehlsreferenz](user-guide-de.md#ch-29)
     - [Take the Red Pill](user-guide-de.md#red-pill) · **Ctrl+R**
 

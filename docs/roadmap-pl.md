@@ -14,6 +14,12 @@ Po **Esc** i kliknięciu myszą do pola tekstowego mogła trafić surowa sekwenc
 
 [Opis wydania](release-5.7.0-pl.md) · [Testy](testing-5.7.0.md)
 
+Bardzo długa nazwa sieci lub rozmowy nie zatrzymuje już logowania MATRIX ani nie usuwa oczekujących wpisów z innych rozmów. W akcjach takich jak `* oper waves` widać nick autora. MATRIX nadal maskuje poufne dane w treści oraz niejednoznaczne zwroty, np. `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+
+## Plan na 5.7.1
+
+Sprawdzić dodatkowe lokalizacje GNU Screen i dostosować odczyt rozmiaru terminala do systemu. Zweryfikować zmianę rozmiaru okna, mysz oraz ponowne podłączenie sesji na docelowych platformach. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
 ## 5.6.0 HOTFIX · 2026-12-29
 
 **Windows Terminal** · Windows Terminal czasem podkreślał puste miejsce za adresem lub zgłaszał „Invalid URI”, gdy krótszy link zastępował dłuższy. Gdy widoczny link pojawia się, przesuwa lub znika, MATRIX na 200 ms wstrzymuje rysowanie Rain i Stars, aby terminal mógł ponownie rozpoznać adresy. Tryby Normal i Fast zachowują dotychczasowe prędkości. Podczas tej przerwy można pisać i odbierać wiadomości.

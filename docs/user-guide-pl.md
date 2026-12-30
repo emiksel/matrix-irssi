@@ -65,7 +65,7 @@ Uruchom poniższe polecenia powłoki w pustym katalogu. Sprawdź sumę przed ins
 
 ```sh
 curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/matrix-5.7.0.pl &&
-printf '%s\n' 'cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl' | sha256sum -c - &&
+printf '%s\n' '29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl' | sha256sum -c - &&
 install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 ```
 
@@ -150,7 +150,7 @@ Zwiń sieć przez [−]. [+] sygnalizuje oczekujące wzmianki lub PM. Rozwinięc
 
 Przy włączonym `matrix_order_autosave` przeciągnięcie kanału lub cofnięcie ruchu planuje zapis 1,1 s po ostatniej zmianie. Privacy i otwarty edytor kanału lub notatek opóźniają zapis. Przy zwykłym zamknięciu lub wyładowaniu skrypt próbuje zapisać zmiany od razu. Wymuszone zakończenie może utracić ostatnią zmianę.
 
-MATRIX grupuje zwykłe okna kanałów według sieci, a prywatne rozmowy umieszcza za nimi. Wejście na kanał lub wyjście z niego może przesunąć numery następnych sieci. Puste okna mogą zmienić miejsce bez utraty historii. Park (`/pin`) przenosi kanał na początek jego sieci. `/unpin` w miarę możliwości przywraca wcześniejszą pozycję. Nazwane, zablokowane i specjalne okna mogą nadal zajmować numery. Sprawdzisz je przez `/window list`.
+W trybie Desktop MATRIX grupuje zwykłe okna kanałów według sieci, a prywatne rozmowy umieszcza za nimi. Wejście na kanał lub wyjście z niego może przesunąć numery następnych sieci. Puste okna mogą zmienić miejsce bez utraty historii. Park (`/pin`) przenosi kanał do grupy przypiętych kanałów na początku listy danej sieci. `/unpin` w miarę możliwości przywraca wcześniejszą pozycję. Nazwane, zablokowane i specjalne okna mogą nadal zajmować numery. Sprawdzisz je przez `/window list`.
 
 <a name="ch-10"></a>
 
@@ -290,7 +290,13 @@ Rozpoznane serwerowe NOTICE trafiają do Irssi, zanim PRV-GUARD zaktualizuje lic
 
 ## 26. Dzienniki
 
-Menu → System → Logs → Log details wskazuje miejsce zapisu. Domyślnie logowanie jest wyłączone. Przed włączeniem sprawdź oddzielnie PM i ukryte kanały. Dobierz Rotation i Retention. Skrócenie retencji może usuwać stare dzienniki.
+**Menu → System → Logs → Log details** pokazuje stan, liczniki i zajęte miejsce. Pliki znajdziesz w `matrix/logs/` w katalogu konfiguracji Irssi, zwykle w `~/.irssi/matrix/logs/`. Domyślnie logowanie jest wyłączone. Przed włączeniem sprawdź oddzielnie PM i ukryte kanały. Dobierz Rotation i Retention. Skrócenie retencji może usuwać stare dzienniki.
+
+Bardzo długa nazwa sieci lub rozmowy nie zatrzymuje już logowania MATRIX ani nie usuwa oczekujących wpisów z innych rozmów. W akcjach takich jak `* oper waves` widać nick autora. MATRIX nadal maskuje poufne dane w treści oraz niejednoznaczne zwroty, np. `secret recipe`.
+
+Limit 250 bajtów dotyczy każdej nazwy katalogu po zakodowaniu. Dłuższe nazwy otrzymują prefiks `long.` i skrót SHA-256. Jeśli brakuje modułu Digest::SHA, MATRIX ostrzega raz po załadowaniu skryptu i pomija tylko wpisy wymagające skrócenia nazwy. Dotychczasowe ścieżki pozostają bez zmian.
+
+Stan sprawdzisz przez `/matrix logs status`. Po usunięciu przyczyny błędu wznów zapis przez `/matrix logs on`. Utraconych wpisów nie da się przywrócić.
 
 <a name="ch-27"></a>
 
@@ -448,7 +454,7 @@ Red Pill chowa oba panele i przywraca motyw Irssi, zegar, paski stanu i zaznacza
 
 **Alt+← / Alt+→** w MATRIX przełącza prywatne rozmowy. W Red Pill przechodzi w pętli po otwartych kanałach według numerów okien, pomijając Status i PM. Gdy terminal przechwytuje skróty, użyj `/matrixnavleft` i `/matrixnavright`. Szkic i pozycja kursora są przypisane do rozmowy, także na kanałach o identycznych nazwach w różnych sieciach.
 
-MATRIX grupuje zwykłe okna kanałów według sieci, a prywatne rozmowy umieszcza za nimi. Wejście na kanał lub wyjście z niego może przesunąć numery następnych sieci. Puste okna mogą zmienić miejsce bez utraty historii. Park (`/pin`) przenosi kanał na początek jego sieci. `/unpin` w miarę możliwości przywraca wcześniejszą pozycję. Nazwane, zablokowane i specjalne okna mogą nadal zajmować numery. Sprawdzisz je przez `/window list`.
+W trybie Desktop MATRIX grupuje zwykłe okna kanałów według sieci, a prywatne rozmowy umieszcza za nimi. Wejście na kanał lub wyjście z niego może przesunąć numery następnych sieci. Puste okna mogą zmienić miejsce bez utraty historii. Park (`/pin`) przenosi kanał do grupy przypiętych kanałów na początku listy danej sieci. `/unpin` w miarę możliwości przywraca wcześniejszą pozycję. Nazwane, zablokowane i specjalne okna mogą nadal zajmować numery. Sprawdzisz je przez `/window list`.
 
 Po **Esc** i kliknięciu myszą do pola tekstowego mogła trafić surowa sekwencja SGR. MATRIX rozpoznaje teraz taki raport myszy, także odebrany w częściach. Przy Bracketed Paste wklejone znaki sterujące nie przełączają widoku. Irssi nadal obsługuje potwierdzanie wielu wierszy. Save As i Rename sprawdzają wklejoną nazwę w całości i wymagają osobnego zatwierdzenia. Po wyładowaniu skryptu wracają paski, zegar i motyw Irssi.
 [CHANGELOG](../CHANGELOG.md) · [5.7.0 FINAL](release-5.7.0-pl.md)

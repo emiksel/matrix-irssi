@@ -28,9 +28,11 @@ Seleziona la conversazione col tasto sinistro senza Maiusc o Alt. Lascia fuori l
 
 ## Conversazioni e numerazione
 
-MATRIX raggruppa le finestre dei canali per rete e mette quelle private in coda. Entrare in un canale o uscirne può spostare i numeri delle reti successive. Le finestre vuote conservano la cronologia. Park (`/pin`) porta il canale in cima alla propria rete. `/unpin` ripristina la posizione precedente quando possibile. Le finestre con nome, bloccate o speciali possono riservare numeri. Controlla con `/window list`.
+In modalità Desktop, MATRIX raggruppa le finestre dei canali per rete e mette quelle private in coda. Entrare in un canale o uscirne può spostare i numeri delle reti successive. Le finestre vuote conservano la cronologia. Park (`/pin`) sposta il canale nel gruppo dei canali fissati in cima alla propria rete. `/unpin` ripristina la posizione precedente quando possibile. Le finestre con nome, bloccate o speciali possono riservare numeri. Controlla con `/window list`.
 
 ## Correzioni
+
+**Log locali** · Un nome di rete o di conversazione molto lungo non interrompe più la registrazione di MATRIX e non cancella le righe in attesa delle altre conversazioni. Le azioni come `* oper waves` conservano il nick del mittente. MATRIX continua a oscurare i dati sensibili e le frasi ambigue come `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
 
 Dopo **Esc** e un clic poteva comparire una sequenza SGR nella riga di input. MATRIX ora riconosce il rapporto del mouse anche in frammenti. Con Bracketed Paste i caratteri di controllo incollati non cambiano vista. Irssi gestisce ancora la conferma su più righe. Save As e Rename verificano il nome incollato per intero e chiedono una conferma separata. Dopo lo scaricamento tornano le barre, l’orologio e il tema di Irssi.
 
@@ -56,8 +58,12 @@ Al primo avvio Auto legge `TERM` dentro Irssi. Se contiene `256`, `direct` o `tr
 
 Prima salva una copia con **Save As**. **Menu → Manage profiles → Factory reset → Reset default** sostituisce `default` per entrambe le tavolozze. Disattiva Auto Save, la registrazione di MATRIX, Privacy Timer e Auto Privacy. Ripristina i filtri dei log e le opzioni delle note. Conserva gli altri profili, i log esistenti, le note e gli orari dei promemoria. I log di Irssi sono indipendenti. **`/matrix profile reset` agisce subito.**
 
+## [Ambito dei test](testing-5.7.0.md)
+
+Test eseguiti su Debian con Irssi, sia direttamente sia in GNU Screen. La versione precedente è stata provata anche con PuTTY GTK su Linux. In questa serie non sono state eseguite le applicazioni native PuTTY, KiTTY e Windows Terminal su Windows. macOS e BSD non sono stati verificati.
+
 ### SHA-256
 
 ```text
-cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl
+29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl
 ```

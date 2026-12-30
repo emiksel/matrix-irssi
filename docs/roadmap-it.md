@@ -14,6 +14,12 @@ Dopo **Esc** e un clic poteva comparire una sequenza SGR nella riga di input. MA
 
 [Note di rilascio](release-5.7.0-it.md) · [Test](testing-5.7.0.md)
 
+Un nome di rete o di conversazione molto lungo non interrompe più la registrazione di MATRIX e non cancella le righe in attesa delle altre conversazioni. Le azioni come `* oper waves` conservano il nick del mittente. MATRIX continua a oscurare i dati sensibili e le frasi ambigue come `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+
+## In programma per la 5.7.1
+
+Verificare altri percorsi di installazione di GNU Screen e leggere le dimensioni del terminale usando le costanti del sistema. Controllare il ridimensionamento, il mouse e la ripresa della sessione sulle piattaforme interessate. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
 ## 5.6.0 HOTFIX · 2026-12-29
 
 **Windows Terminal** · Quando un link breve sostituiva uno più lungo, Windows Terminal poteva sottolineare gli spazi successivi o mostrare “Invalid URI”. Quando un link appare, si sposta o scompare, MATRIX sospende per 200 ms il disegno di Rain e Stars per consentire al terminale di riconoscere i link. Normal e Fast mantengono le velocità originali. Puoi continuare a scrivere e ricevere messaggi.

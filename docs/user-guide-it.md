@@ -65,7 +65,7 @@ Esegui i comandi della shell in una cartella vuota. Verifica la somma prima di i
 
 ```sh
 curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/matrix-5.7.0.pl &&
-printf '%s\n' 'cbe70f22899ae485c5bd8484f41d6d7886df055bb088e6535341094d2b33b0a5  matrix-5.7.0.pl' | sha256sum -c - &&
+printf '%s\n' '29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl' | sha256sum -c - &&
 install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 ```
 
@@ -150,7 +150,7 @@ Usa [−] per comprimere una rete. [+] segnala menzioni e messaggi privati in at
 
 Con `matrix_order_autosave` attivo, un trascinamento o un annullamento pianifica il salvataggio 1,1 secondi dopo l’ultima modifica. Privacy e gli editor dei canali o delle note lo rimandano. Lo script tenta il salvataggio quando esci o lo scarichi dalla memoria. Una chiusura forzata può perdere l’ultima modifica.
 
-MATRIX raggruppa le finestre dei canali per rete e mette quelle private in coda. Entrare in un canale o uscirne può spostare i numeri delle reti successive. Le finestre vuote conservano la cronologia. Park (`/pin`) porta il canale in cima alla propria rete. `/unpin` ripristina la posizione precedente quando possibile. Le finestre con nome, bloccate o speciali possono riservare numeri. Controlla con `/window list`.
+In modalità Desktop, MATRIX raggruppa le finestre dei canali per rete e mette quelle private in coda. Entrare in un canale o uscirne può spostare i numeri delle reti successive. Le finestre vuote conservano la cronologia. Park (`/pin`) sposta il canale nel gruppo dei canali fissati in cima alla propria rete. `/unpin` ripristina la posizione precedente quando possibile. Le finestre con nome, bloccate o speciali possono riservare numeri. Controlla con `/window list`.
 
 <a name="ch-10"></a>
 
@@ -290,7 +290,13 @@ I NOTICE riconosciuti come provenienti da un server passano a Irssi prima dell�
 
 ## 26. Registrazione
 
-Menu → System → Logs → Log details mostra la destinazione. La registrazione è disattivata all’inizio. Verifica separatamente privati e canali nascosti prima di attivarla. Scegli Rotation e Retention con attenzione. Ridurre la durata può cancellare i vecchi log.
+**Menu → System → Logs → Log details** mostra lo stato, i contatori e lo spazio occupato. I log si trovano in `matrix/logs/` nella cartella di configurazione di Irssi, di solito `~/.irssi/matrix/logs/`. La registrazione è disattivata all’inizio. Verifica separatamente privati e canali nascosti prima di attivarla. Scegli Rotation e Retention con attenzione. Ridurre la durata può cancellare i vecchi log.
+
+Un nome di rete o di conversazione molto lungo non interrompe più la registrazione di MATRIX e non cancella le righe in attesa delle altre conversazioni. Le azioni come `* oper waves` conservano il nick del mittente. MATRIX continua a oscurare i dati sensibili e le frasi ambigue come `secret recipe`.
+
+Il limite di 250 byte vale per ogni nome di cartella dopo la codifica. I nomi più lunghi diventano `long.` seguito da un hash SHA-256. Se Digest::SHA non è disponibile, MATRIX avvisa una volta per caricamento dello script e salta solo le righe che richiedono un nome abbreviato. I percorsi esistenti restano invariati.
+
+Controlla lo stato con `/matrix logs status`. Dopo aver risolto il problema, riprendi la registrazione con `/matrix logs on`. Le righe già perse non sono recuperabili.
 
 <a name="ch-27"></a>
 
@@ -448,7 +454,7 @@ Red Pill nasconde entrambi i pannelli e ripristina tema, orologio, barre di stat
 
 **Alt+← / Alt+→** scorre le conversazioni private in MATRIX. In Red Pill passa ciclicamente tra i canali a cui partecipi in ordine di numero, saltando Status e messaggi privati. Se il terminale intercetta i tasti, usa `/matrixnavleft` e `/matrixnavright`. Bozza e posizione del cursore restano associate alla conversazione anche per canali omonimi su reti diverse.
 
-MATRIX raggruppa le finestre dei canali per rete e mette quelle private in coda. Entrare in un canale o uscirne può spostare i numeri delle reti successive. Le finestre vuote conservano la cronologia. Park (`/pin`) porta il canale in cima alla propria rete. `/unpin` ripristina la posizione precedente quando possibile. Le finestre con nome, bloccate o speciali possono riservare numeri. Controlla con `/window list`.
+In modalità Desktop, MATRIX raggruppa le finestre dei canali per rete e mette quelle private in coda. Entrare in un canale o uscirne può spostare i numeri delle reti successive. Le finestre vuote conservano la cronologia. Park (`/pin`) sposta il canale nel gruppo dei canali fissati in cima alla propria rete. `/unpin` ripristina la posizione precedente quando possibile. Le finestre con nome, bloccate o speciali possono riservare numeri. Controlla con `/window list`.
 
 Dopo **Esc** e un clic poteva comparire una sequenza SGR nella riga di input. MATRIX ora riconosce il rapporto del mouse anche in frammenti. Con Bracketed Paste i caratteri di controllo incollati non cambiano vista. Irssi gestisce ancora la conferma su più righe. Save As e Rename verificano il nome incollato per intero e chiedono una conferma separata. Dopo lo scaricamento tornano le barre, l’orologio e il tema di Irssi.
 [CHANGELOG](../CHANGELOG.md) · [5.7.0 FINAL](release-5.7.0-it.md)
