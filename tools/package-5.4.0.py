@@ -9,9 +9,9 @@ def build(dest):
     root = Path(__file__).resolve().parents[1]
     script = "matrix-5.4.0.pl"
     archive = "MATRIX-5.4.0-FINAL.zip"
-    checksum = (root / "website/assets" / (script + ".sha256")).read_bytes()
     source = (root / script).read_bytes()
-    if checksum != f"{hashlib.sha256(source).hexdigest()}  {script}\n".encode():
+    checksum = f"{hashlib.sha256(source).hexdigest()}  {script}\n".encode()
+    if checksum not in (root / "SHA256SUMS").read_bytes().splitlines(True):
         raise ValueError("Script and checksum differ")
     files = {
         script: source,

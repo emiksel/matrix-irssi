@@ -26,7 +26,7 @@ jobs:
           echo "754ed257ad88fad132e0b17b1f685100147adcbbea5d2c850c9e8f292a5167f1  matrix-5.4.0.pl" | sha256sum -c -
           sha256sum -c SHA256SUMS
           python3 tools/package-5.4.0.py
-          cp website/assets/matrix-5.4.0.pl.sha256 build/SHA256SUMS
+          awk '$2 == "matrix-5.4.0.pl"' SHA256SUMS > build/SHA256SUMS
           sha256sum -c build/SHA256SUMS
       - name: Publish the new release once
         env:

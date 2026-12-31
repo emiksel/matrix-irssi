@@ -15,8 +15,6 @@ def build(dest):
     archive = "MATRIX-5.5.0-FINAL.zip"
     source = (root / script).read_bytes()
     checksum = f"{digest(source)}  {script}\n".encode()
-    if (root / "website/assets" / (script + ".sha256")).read_bytes() != checksum:
-        raise ValueError("Script and website checksum differ")
     if checksum not in (root / "SHA256SUMS").read_bytes().splitlines(True):
         raise ValueError("Missing or incorrect repository checksum")
     files = {script: source, "SHA256SUMS": checksum,

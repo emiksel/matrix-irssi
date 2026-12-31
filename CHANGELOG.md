@@ -32,7 +32,7 @@ Pressing **Esc** just before a mouse click could insert a raw SGR mouse report i
 
 Use **Save As** to back up your setup first. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` for both palettes. Auto Save, MATRIX logging, Privacy Timer and Auto Privacy switch off. Log filters and note options return to factory values. Other named profiles, existing logs, notes and reminder times are preserved. Irssi’s own logging is independent. **`/matrix profile reset` applies immediately.**
 
-The download page in the repository now follows the [latest stable release](https://github.com/emiksel/matrix-irssi/releases/latest). The website archive includes the 5.7.0 guides, command lists and menu maps in four languages, plus checksums for 5.6.0, 5.6.0 HOTFIX and 5.7.0. [#3](https://github.com/emiksel/matrix-irssi/issues/3)
+The download button on [matrixirc.org](https://matrixirc.org/) opens the [latest stable release](https://github.com/emiksel/matrix-irssi/releases/latest). [#3](https://github.com/emiksel/matrix-irssi/issues/3)
 
 [Full release notes](docs/release-5.7.0.md) · [Regression results](docs/testing-5.7.0.md) · [Menu map](docs/menu-map.md)
 

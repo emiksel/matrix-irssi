@@ -4,7 +4,7 @@
 
 Press **Ctrl+R** in a channel or private conversation to use the full width of Irssi. Messages keep arriving while you read, select text or type. **Ctrl+B** or **Ctrl+R** brings the panels back.
 
-[Windows Terminal · PuTTY · KiTTY](user-guide.md#red-pill) · [256 / ANSI 16](user-guide.md#factory57) · [Website ZIP](https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/MATRIX-5.7.0-Website.zip)
+[Windows Terminal · PuTTY · KiTTY](user-guide.md#red-pill) · [256 / ANSI 16](user-guide.md#factory57)
 
 [Quick start](quick-start.md) · [Mobile EN](user-guide.md#mobile) · [Mobile PL](user-guide-pl.md#mobile) · [Mobile IT](user-guide-it.md#mobile) · [Mobile DE](user-guide-de.md#mobile)
 

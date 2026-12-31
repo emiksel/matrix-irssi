@@ -1,4 +1,4 @@
-"""Build the two verified release archives from the MATRIX v5.7.0 checkout."""
+"""Build and verify the MATRIX 5.7.0 script and documentation archive."""
 import hashlib
 import re
 import sys
@@ -30,15 +30,14 @@ def archive(target, files):
 
 def build(dest):
     dest = dest.resolve()
-    if dest == ROOT or any(p in dest.parents or p == dest for p in (ROOT / "website", ROOT / "docs")):
+    if dest == ROOT or dest == ROOT / "docs" or ROOT / "docs" in dest.parents:
         raise ValueError("Choose a separate output directory")
     source = (ROOT / SCRIPT).read_bytes()
     checksum = f"{EXPECTED}  {SCRIPT}\n".encode()
     if digest(source) != EXPECTED or checksum not in (ROOT / "SHA256SUMS").read_bytes().splitlines(True):
         raise ValueError("Unexpected release script or repository checksum")
     files = {SCRIPT: source, "SHA256SUMS": checksum}
-    for name in ("README.md", "LICENSE", "ROADMAP.md", "CHANGELOG.md",
-                 "website/assets/DMMono-LICENSE.txt", "website/assets/Inter-LICENSE.txt"):
+    for name in ("README.md", "LICENSE", "ROADMAP.md", "CHANGELOG.md"):
         files[name] = (ROOT / name).read_bytes()
     for path in (ROOT / "docs").rglob("*"):
         if path.is_file() and path.suffix in {".md", ".gif", ".png", ".jpg"}:
@@ -53,22 +52,8 @@ def build(dest):
             rb'\]\((?=[\w.-]+\.md(?:#|\)))', b'](docs/', notes)
     if EXPECTED.encode() not in files["docs/testing-5.7.0.md"]:
         raise ValueError("Test report for the release is missing")
-    site = ROOT / "website"
-    pages = ["README.md", "matrix.css", "rain.js", "styles.css", "docs.css", "site.js",
-             "index.html", "pl.html", "it.html", "de.html"]
-    pages.extend(f"{doc}{suffix}.html" for doc in ("user-guide", "commands", "menu-map")
-                 for suffix in ("", "-pl", "-it", "-de"))
-    pages.extend("assets/" + name for name in (
-        "Inter-LICENSE.txt", "DMMono-LICENSE.txt", "GPL-2.0.txt",
-        "Inter_400Regular.woff", "Inter_700Bold.woff", "DMMono_400Regular.woff",
-        "favicon.svg", "mark.svg", "social.jpg", "matrix-5.6.0.pl.sha256",
-        "matrix-5.6.0-hotfix.pl.sha256", SCRIPT + ".sha256"))
-    web = {name: (site / name).read_bytes() for name in pages}
-    if web["assets/" + SCRIPT + ".sha256"] != checksum:
-        raise ValueError("Incorrect website checksum")
     dest.mkdir(parents=True, exist_ok=True)
     archive(dest / "MATRIX-5.7.0-FINAL.zip", files)
-    archive(dest / "MATRIX-5.7.0-Website.zip", web)
     (dest / SCRIPT).write_bytes(source)
     (dest / "SHA256SUMS").write_bytes(checksum)
 

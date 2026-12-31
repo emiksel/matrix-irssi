@@ -20,8 +20,7 @@ def build(dest):
     if checksum not in (root / "SHA256SUMS").read_bytes().splitlines(True):
         raise ValueError("Missing or incorrect repository checksum")
     files = {script: source, "SHA256SUMS": checksum,
-             "README.md": (root / "README.md").read_bytes().replace(
-                 b"](website/", b"](https://github.com/emiksel/matrix-irssi/blob/v5.6.0/website/"),
+             "README.md": (root / "README.md").read_bytes(),
              "START.md": (root / "docs/quick-start.md").read_bytes(),
              "CHANGELOG.md": (root / "CHANGELOG.md").read_bytes(),
              "ROADMAP.md": (root / "ROADMAP.md").read_bytes(),
