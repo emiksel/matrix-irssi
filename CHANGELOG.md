@@ -1,5 +1,21 @@
 # Changelog
 
+## [5.7.1 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.1) · 31 December 2026
+
+**[Native Irssi logging](docs/user-guide.md#ch-26)** · Menu → System → Logs → Logging now controls `/set autolog ON` and `/set autolog OFF`. MATRIX no longer creates a second archive or replaces ordinary messages with `[redacted]`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+
+**Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings.
+
+The old `matrix/logs/` archive and `matrix/logging.json` stay untouched. MATRIX no longer rotates or deletes old files. Previous category and retention settings do not transfer. Irssi and the filesystem determine file naming limits. If Irssi cannot open one log, check the path and permissions. Running `/reload` restores the saved autolog setting.
+
+**Reload** · With unchanged settings, `/reload` preserves Red Pill, drafts, window numbers, the last valid `/matrixundo` operation, colours and alignment. Compact menus keep the current page. The divider stayed clear in the reload tests. Changes saved on disk still apply.
+
+**Mouse input** · Clicking after Esc no longer leaves coordinates such as `0;126;28M` in the input line in the tested cases, including missing bindings and split reports. Irssi keeps its paste confirmation.
+
+**GNU Screen** · MATRIX checks additional installation directories and trusted absolute entries in `PATH`. Terminal sizing uses the operating system and Perl architecture. After resizing or reattaching with `screen -r`, check the right nicklist and mouse with `/matrix doctor`. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
+[Release notes](docs/release-5.7.1.md) · [Test report](docs/testing-5.7.1.md)
+
 ## [5.7.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.0) · 30 December 2026
 
 **Local logs** · An unusually long network or conversation name no longer stops MATRIX logging or clears pending messages from other conversations. Actions such as `* oper waves` keep the sender’s name. MATRIX still masks sensitive message content and ambiguous phrases such as `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)

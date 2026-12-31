@@ -4,27 +4,35 @@
 
 ## Before you start
 
-- MATRIX logging is off on first use. For names longer than 250 encoded bytes MATRIX uses Perl’s Digest::SHA. See [local logs](user-guide.md#ch-26).
-- Check the location of GNU Screen if the right-hand nicklist does not start. MATRIX 5.7.0 looks in `/usr/bin/screen` and `/bin/screen`. Use `/matrix doctor` to inspect the session.
-- [See the tested terminal configurations](testing-5.7.0.md) before reporting a display issue.
+- **Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings. [Logging guide](user-guide.md#ch-26)
+- **GNU Screen** · MATRIX checks additional installation directories and trusted absolute entries in `PATH`. Terminal sizing uses the operating system and Perl architecture. After resizing or reattaching with `screen -r`, check the right nicklist and mouse with `/matrix doctor`.
+- [See the tested terminal configurations](testing-5.7.1.md) before reporting a display issue.
 
 ## First launch
 
 1. Install Irssi with Perl support and a terminal that supports mouse reporting. GNU Screen provides the embedded right-hand nicklist. The sidebar works independently.
 2. Follow the [verified installation steps](../README.md#install). If you already have this repository, you can instead install the root script directly using the commands below.
-3. Start Irssi in GNU Screen, run `/script load matrix-5.7.0.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
+3. Start Irssi in GNU Screen, run `/script load matrix-5.7.1.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
 4. Connect to a network using your usual Irssi setup, then join a channel. Open `/matrix menu` or select **Menu** at the top of the sidebar.
 
 From the repository root, for a new installation with Irssi's default configuration directory, run the following in a shell.
 
 ```sh
 sha256sum -c SHA256SUMS &&
-install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
+install -Dm644 matrix-5.7.1.pl "$HOME/.irssi/scripts/matrix-5.7.1.pl"
 ```
 
 If you use Irssi's `--home` option, substitute your scripts directory throughout. Keep the script on disk. Its loader reopens the same file to compile the embedded Perl code.
 
-## [5.7.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.0) · 30 December 2026
+## [5.7.1 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.1) · 31 December 2026
+
+Check `/set autolog_path` for the file names, `/set autolog_level` for message types and `/set autolog_ignore_targets` for exclusions. Review these settings before enabling logging. Hidden channels, PMs and messages received during Privacy may be recorded. MATRIX no longer masks words or credentials in message text. Review separately opened logs with `/log`. They can continue when autolog is off.
+
+The old `matrix/logs/` archive and `matrix/logging.json` stay untouched. MATRIX no longer rotates or deletes old files. Previous category and retention settings do not transfer. Irssi and the filesystem determine file naming limits. If Irssi cannot open one log, check the path and permissions. Running `/reload` restores the saved autolog setting.
+
+**Reload** · With unchanged settings, `/reload` preserves Red Pill, drafts, window numbers, the last valid `/matrixundo` operation, colours and alignment. Compact menus keep the current page. The divider stayed clear in the reload tests. Changes saved on disk still apply.
+
+### Full-width copy
 
 Press **Ctrl+R** in a channel or private conversation to use the full width of Irssi. Messages keep arriving while you read, select text or type. **Ctrl+B** or **Ctrl+R** brings the panels back.
 
@@ -36,7 +44,7 @@ Select the conversation with the left mouse button, without Shift or Alt. Leave 
 - **Check the result** · Paste three short messages into a text editor with word wrap off. The terminal and GNU Screen determine line breaks. MATRIX does not reconstruct long messages from wrapped screen rows.
 - **Back in Irssi** · Check the target. Use Ctrl+Shift+V in Windows Terminal or Shift+Insert in PuTTY/KiTTY with their usual bindings. At Irssi’s multiline prompt, Ctrl+P previews, Ctrl+C cancels and Ctrl+K sends.
 
-Use **Save As** to back up your setup first. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` for both palettes. Auto Save, MATRIX logging, Privacy Timer and Auto Privacy switch off. Log filters and note options return to factory values. Other named profiles, existing logs, notes and reminder times are preserved. Irssi’s own logging is independent. **`/matrix profile reset` applies immediately.**
+Back up the active profile with **Save As**. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` in both palettes, turns off Auto Save and both Privacy timers, and resets note options. Other named profiles, notes, reminder times and Irssi autolog stay intact. `/matrix profile reset` applies immediately.
 
 ## Mobile layout and SSH
 
@@ -74,7 +82,7 @@ Use `/matrix colours` to check the current mode. `/matrix colours 256` restores 
 | Events → Quit / Event details → Brackets | Neon / Classic | Bright Green / Bright Green |
 | Event details → JOIN / PART / QUIT Ident@Host | White / Minimal / Dark | Bright White / White / White |
 | Event details → Reason | #40 | Bright Green |
-| Logging / Privacy Timer / Auto Privacy / Auto Save | Off | Off |
+| Privacy Timer / Auto Privacy / Auto Save | Off | Off |
 
 ## Detaching from GNU Screen
 
@@ -88,7 +96,7 @@ Stop other sessions that share your configuration and back up the entire `~/.irs
 
 If MATRIX reports a conflict, reload the newer profile or save your changes under a new name. If a colour record is missing, stop saving and restore the matching files from the same backup. Keep `profiles.json`, `profile-colours.json`, `profile-ansi16.json`, `notes-ansi16.json`, `channel-confirm.json`, `notes.json` and `privacy.json` together when present. Keep a second private copy of any newer notes when rolling back.
 
-Run `/script list` and unload the previous MATRIX script by its displayed name. For a 5.5.0 script listed as `matrix_5_5_0`, use `/script unload matrix_5_5_0`. Remove any older MATRIX autorun link before adding a new one. Check for a separate nicklist script or other scripts that also control the sidebar, mouse or status bars.
+Run `/script list` and unload the previous MATRIX script by its displayed name. For the standard 5.7.0 script, use `/script unload matrix_5_7_0`. Remove only the previous MATRIX autorun link. After loading the new version, check `/matrix logs status`.
 
 Install the verified file, load it once, and check `/matrix doctor`. Test resizing the terminal, switching channels and opening a private chat before enabling autorun.
 
@@ -100,7 +108,7 @@ Once the manual load works, run this once in your shell.
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.7.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.0.pl"
+ln -s ../matrix-5.7.1.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.1.pl"
 ```
 
 To stop automatic loading, remove only that link. To unload the running copy, run `/script list`, then `/script unload NAME` using the MATRIX name shown in that list. Your saved profiles remain on disk.
@@ -142,7 +150,7 @@ Set **Nicklist → Nick order → Activity**, then select the number of names an
 | Irssi does not recognise `/script` | Check that your Irssi installation includes the Perl module. Try `/load perl` and then `/script list`. |
 | Need the full desktop menu | Use `/matrix mobile off` and enlarge the terminal. Restore `/matrix mobile auto` afterwards. |
 | No divider on the right | Black on black can make the line invisible. Try Style or a bright colour. In a busy GNU Screen session the extra column can increase terminal output. Choose Off to reduce it. |
-| No right-hand list | Run Irssi inside GNU Screen, join a channel and enter `/nicklist screen`. MATRIX looks for Screen in `/usr/bin/screen` or `/bin/screen`. |
+| No right-hand list | Run Irssi inside GNU Screen, join a channel and enter `/nicklist screen`. Check `/matrix doctor`. MATRIX checks `/usr/bin`, `/bin`, `/usr/local/bin`, `/opt/homebrew/bin`, `/run/current-system/sw/bin` and trusted absolute directories in `PATH`. |
 | Columns are displaced after resizing | Check `/matrix doctor`, then try `/nicklist screensize` and `/nicklist update` inside Screen. |
 | Selection includes a panel | Use Ctrl+R, then select in the native window. See [copy and paste](user-guide.md#red-pill). |
 | Right-click selects a PM without closing it | With **Confirm close** enabled, right-click the same PM twice within 1.5 seconds. Check `/alias WC` in custom setups. |

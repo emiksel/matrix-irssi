@@ -2,7 +2,21 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · **IT** · [DE](roadmap-de.md)
 
-[Note di rilascio](release-5.7.0-it.md) · [Mappa dei menu](menu-map-it.md) · [Mappa dello script](source-map-it.md) · [CHANGELOG](../CHANGELOG.md)
+[Note di rilascio](release-5.7.1-it.md) · [Mappa dei menu](menu-map-it.md) · [Mappa dello script](source-map-it.md) · [CHANGELOG](../CHANGELOG.md)
+
+<a id="in-programma-per-la-571"></a>
+
+## 5.7.1 FINAL · 2026-12-31
+
+**Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+
+**Ricaricamento** · A parità di configurazione, `/reload` conserva Red Pill, bozze, numeri delle finestre, l’ultima operazione valida di `/matrixundo`, colori e allineamento. I menu compatti mantengono la pagina corrente. Nei test di ricaricamento non è comparsa la striscia blu accanto al divisore. Le modifiche salvate su disco restano valide.
+
+**Mouse** · Nei casi verificati, un clic dopo Esc non inserisce più coordinate come `0;126;28M` nella riga di testo, anche con associazioni mancanti o sequenze ricevute in più parti. La conferma di Irssi per il testo incollato rimane attiva.
+
+**GNU Screen** · MATRIX cerca l’eseguibile anche in altre directory di installazione e nei percorsi assoluti attendibili di `PATH`. Le dimensioni del terminale vengono lette in base al sistema e all’architettura di Perl. Dopo il ridimensionamento o il rientro con `screen -r`, verifica la lista dei nick a destra e il mouse con `/matrix doctor`. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
+[Note di rilascio](release-5.7.1-it.md) · [Test](testing-5.7.1.md)
 
 ## 5.7.0 FINAL · 2026-12-30
 
@@ -15,10 +29,6 @@ Dopo **Esc** e un clic poteva comparire una sequenza SGR nella riga di input. MA
 [Note di rilascio](release-5.7.0-it.md) · [Test](testing-5.7.0.md)
 
 Un nome di rete o di conversazione molto lungo non interrompe più la registrazione di MATRIX e non cancella le righe in attesa delle altre conversazioni. Le azioni come `* oper waves` conservano il nick del mittente. MATRIX continua a oscurare i dati sensibili e le frasi ambigue come `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
-
-## In programma per la 5.7.1
-
-Verificare altri percorsi di installazione di GNU Screen e leggere le dimensioni del terminale usando le costanti del sistema. Controllare il ridimensionamento, il mouse e la ripresa della sessione sulle piattaforme interessate. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
 
 ## 5.6.0 HOTFIX · 2026-12-29
 

@@ -1,10 +1,10 @@
-# MATRIX 5.7.0 FINAL · Commands
+# MATRIX 5.7.1 FINAL · Commands
 
 **EN** · [PL](commands-pl.md) · [IT](commands-it.md) · [DE](commands-de.md)
 
-[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.7.0.md)
+[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.7.1.md)
 
-**[5.7.0 FINAL](release-5.7.0.md)** · Press **Ctrl+R** in a channel or private conversation to use the full width of Irssi. Messages keep arriving while you read, select text or type. **Ctrl+B** or **Ctrl+R** brings the panels back.
+**[5.7.1 FINAL](release-5.7.1.md)** · **Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings.
 
 **Alt+← / Alt+→** cycles through private conversations in MATRIX. In Red Pill it wraps through joined channels in window-number order, skipping Status and PMs. Use `/matrixnavleft` and `/matrixnavright` if your terminal intercepts the keys. Drafts and cursor positions stay with their conversations, even on identically named channels on different networks.
 
@@ -12,7 +12,7 @@ MATRIX starts in **Auto** unless a profile specifies a mode. Auto selects **256 
 
 Use `/matrix colours` to check the current mode. `/matrix colours 256` restores the extended palette. `/matrix colours auto` follows `TERM` as seen by Irssi, including inside GNU Screen. The setting affects the whole Irssi session. ANSI 16 uses the terminal’s own palette, so exact shades depend on the terminal settings.
 
-Use **Save As** to back up your setup first. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` for both palettes. Auto Save, MATRIX logging, Privacy Timer and Auto Privacy switch off. Log filters and note options return to factory values. Other named profiles, existing logs, notes and reminder times are preserved. Irssi’s own logging is independent. **`/matrix profile reset` applies immediately.**
+Back up the active profile with **Save As**. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` in both palettes, turns off Auto Save and both Privacy timers, and resets note options. Other named profiles, notes, reminder times and Irssi autolog stay intact. `/matrix profile reset` applies immediately.
 
 Run commands in Irssi. Replace example targets. `/matrixhelp`, `/matrix help` and Menu → System → Help print six project links in the client. Check Status if the links are not in the active window.
 
@@ -60,7 +60,7 @@ Run commands in Irssi. Replace example targets. `/matrixhelp`, `/matrix help` an
 | `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Idle threshold, reason and notice |
 | `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Mask, unlock or select effect |
 | `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | One-shot and inactivity timers in minutes |
-| `/matrix logs status` · `/matrix logs on` | Check or enable logs. Disable via Menu → System → Logs → Logging · [Local logs](user-guide.md#ch-26) |
+| `/matrix logs on` · `/matrix logs off` · `/matrix logs status` | Check, enable or disable Irssi autolog. [Menu → System → Logs → Logging](user-guide.md#ch-26) |
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | List, save and load profiles |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rename and control Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Import colours or reset immediately. Back up with Save As first |

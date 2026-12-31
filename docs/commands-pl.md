@@ -1,10 +1,10 @@
-# MATRIX 5.7.0 FINAL · Polecenia
+# MATRIX 5.7.1 FINAL · Polecenia
 
 [EN](commands.md) · **PL** · [IT](commands-it.md) · [DE](commands-de.md)
 
-[Instrukcja obsługi](user-guide-pl.md) · [Mapa Menu](menu-map-pl.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Plan rozwoju](roadmap-pl.md) · [Mapa skryptu](source-map-pl.md) · [Opis wydania](release-5.7.0-pl.md)
+[Instrukcja obsługi](user-guide-pl.md) · [Mapa Menu](menu-map-pl.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Plan rozwoju](roadmap-pl.md) · [Mapa skryptu](source-map-pl.md) · [Opis wydania](release-5.7.1-pl.md)
 
-**[5.7.0 FINAL](release-5.7.0-pl.md)** · Naciśnij **Ctrl+R** na kanale lub w rozmowie prywatnej, aby otworzyć Irssi na całą szerokość okna. Nadal odbierasz wiadomości, możesz pisać i zaznaczać tekst. **Ctrl+B** lub **Ctrl+R** przywraca panele MATRIX.
+**[5.7.1 FINAL](release-5.7.1-pl.md)** · **Aktualizacja z 5.7.0** · Sprawdź `/matrix logs status`. MATRIX korzysta teraz z globalnego ustawienia `autolog` w Irssi. Jeśli rozmowy zapisywał dotąd tylko MATRIX, sprawdź zakres zapisu i włącz `/matrix logs on`, żeby kontynuować logowanie. Polecenie `/save` zapisuje ustawienia Irssi.
 
 **Alt+← / Alt+→** w MATRIX przełącza prywatne rozmowy. W Red Pill przechodzi w pętli po otwartych kanałach według numerów okien, pomijając Status i PM. Gdy terminal przechwytuje skróty, użyj `/matrixnavleft` i `/matrixnavright`. Szkic i pozycja kursora są przypisane do rozmowy, także na kanałach o identycznych nazwach w różnych sieciach.
 
@@ -12,7 +12,7 @@ Domyślny tryb to **Auto**, chyba że profil ma zapisany inny wybór. Auto włą
 
 Bieżący tryb sprawdzisz przez `/matrix colours`. Polecenie `/matrix colours 256` przywraca pełną paletę, a `/matrix colours auto` dobiera tryb według `TERM` widocznego w Irssi, również pod GNU Screen. Wybór dotyczy całej sesji Irssi. ANSI 16 korzysta z palety terminala, więc dokładne odcienie zależą od jego ustawień.
 
-Najpierw zachowaj ustawienia przez **Save As**. **Menu → Manage profiles → Factory reset → Reset default** zastępuje profil `default` dla obu palet. Wyłącza Auto Save, logowanie rozmów w MATRIX, Privacy Timer i Auto Privacy. Przywraca domyślne filtry logów i opcje notatek. Pozostawia inne nazwane profile, dotychczasowe logi, notatki i terminy przypomnień. Logowanie w samym Irssi jest niezależne. **`/matrix profile reset` działa od razu.**
+Zachowaj kopię aktywnego profilu przez **Save As**. **Menu → Manage profiles → Factory reset → Reset default** zastępuje `default` dla obu palet, wyłącza Auto Save i oba timery Privacy oraz resetuje opcje notatnika. Pozostałe profile, notatki, terminy przypomnień i autolog Irssi pozostają bez zmian. Polecenie `/matrix profile reset` działa od razu.
 
 Polecenia wydawaj w Irssi. Zastąp przykładowe cele własnymi. `/matrixhelp`, `/matrix help` i Menu → System → Help wypisują sześć linków projektu. Sprawdź Status, jeżeli nie widzisz ich w aktywnym oknie.
 
@@ -60,7 +60,7 @@ Polecenia wydawaj w Irssi. Zastąp przykładowe cele własnymi. `/matrixhelp`, `
 | `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Próg bezczynności, powód i powiadomienie |
 | `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Zasłoń, odblokuj lub wybierz efekt |
 | `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | Zegar jednorazowy i bezczynności w minutach |
-| `/matrix logs status` · `/matrix logs on` | Sprawdź lub włącz logi. Wyłącz przez Menu → System → Logs → Logging · [Lokalne logi](user-guide-pl.md#ch-26) |
+| `/matrix logs on` · `/matrix logs off` · `/matrix logs status` | Sprawdź, włącz lub wyłącz autolog Irssi. [Menu → System → Logs → Logging](user-guide-pl.md#ch-26) |
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Lista, zapis i odczyt profili |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Zmień nazwę i ustaw Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Import kolorów lub natychmiastowy reset. Najpierw użyj Save As |

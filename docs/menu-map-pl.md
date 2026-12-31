@@ -1,4 +1,4 @@
-# MATRIX 5.7.0 FINAL · Mapa Menu
+# MATRIX 5.7.1 FINAL · Mapa Menu
 
 [EN](menu-map.md) · **PL** · [IT](menu-map-it.md) · [DE](menu-map-de.md)
 
@@ -8,7 +8,7 @@
 
 [Mobile · SSH](user-guide-pl.md#mobile) · [Typing Effects](user-guide-pl.md#menu-typing-options) · [Divider](user-guide-pl.md#menu-nicklist-divider)
 
-**[5.7.0 FINAL](release-5.7.0-pl.md)** · Na komputerze **Profiles** jest teraz przed **System**. Ostatnia pozycja to **Menu → System → Take the Red Pill** (Ctrl+R), zaraz pod Help. W wąskim panelu nazwa może się skrócić do **Red Pill**. Wiersz GNU Screen widać tylko w sesji Screen. Mobile zachowuje dotychczasową kolejność bez Red Pill.
+**[5.7.1 FINAL](release-5.7.1-pl.md)** · **Aktualizacja z 5.7.0** · Sprawdź `/matrix logs status`. MATRIX korzysta teraz z globalnego ustawienia `autolog` w Irssi. Jeśli rozmowy zapisywał dotąd tylko MATRIX, sprawdź zakres zapisu i włącz `/matrix logs on`, żeby kontynuować logowanie. Polecenie `/save` zapisuje ustawienia Irssi.
 
 | Ustawienie | 256 Colours | ANSI 16 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@
 | Events → Quit / Event details → Brackets | Neon / Classic | Bright Green / Bright Green |
 | Event details → JOIN / PART / QUIT Ident@Host | White / Minimal / Dark | Bright White / White / White |
 | Event details → Reason | #40 | Bright Green |
-| Logging / Privacy Timer / Auto Privacy / Auto Save | Off | Off |
+| Privacy Timer / Auto Privacy / Auto Save | Off | Off |
 
 Nagłówki grupują opcje. Klikaj wiersze pod nimi. Dostęp zależy od sieci, uprawnień i rozmiaru okna.
 
@@ -208,27 +208,19 @@ Nicklist grupuje wyświetlanie, kolejność, szerokość i kolory rang. W Nick o
         - Delete profile
         - Import colours · tylko starsze dane
         - Factory reset
-            - Auto Save off · Logging off · Privacy timers off
-            - Reset note options · Keep other profiles · Keep notes + logs
+            - Auto Save off · Keep Irssi autolog · Privacy timers off
+            - Reset note options · Keep other profiles · Keep notes
             - Cancel / Reset default
 - **SYSTEM**
     - GNU Screen · [GNU Screen](user-guide-pl.md#ch-28)
         - Transitions · on / off
         - Typing FX · on / off
     - Logs · [Dzienniki](user-guide-pl.md#ch-26)
-        - Logging
-        - Channels
-        - Private messages
-        - Channel events
-        - Network status
-        - Hidden channels
-        - Rotation
-        - Retention
-        - Log details · [Lokalne logi](user-guide-pl.md#ch-26)
+        - Logging · On / Off · Irssi autolog
     - Help · [Lista poleceń](user-guide-pl.md#ch-29)
     - [Take the Red Pill](user-guide-pl.md#red-pill) · **Ctrl+R**
 
-Najpierw zachowaj ustawienia przez **Save As**. **Menu → Manage profiles → Factory reset → Reset default** zastępuje profil `default` dla obu palet. Wyłącza Auto Save, logowanie rozmów w MATRIX, Privacy Timer i Auto Privacy. Przywraca domyślne filtry logów i opcje notatek. Pozostawia inne nazwane profile, dotychczasowe logi, notatki i terminy przypomnień. Logowanie w samym Irssi jest niezależne. **`/matrix profile reset` działa od razu.**
+Zachowaj kopię aktywnego profilu przez **Save As**. **Menu → Manage profiles → Factory reset → Reset default** zastępuje `default` dla obu palet, wyłącza Auto Save i oba timery Privacy oraz resetuje opcje notatnika. Pozostałe profile, notatki, terminy przypomnień i autolog Irssi pozostają bez zmian. Polecenie `/matrix profile reset` działa od razu.
 
 ## [i] · Channel
 

@@ -22,7 +22,7 @@ Give the menu path, command or mouse sequence. For sidebar problems include the 
 
 ## Environment
 
-- MATRIX version (e.g. 5.7.0 FINAL), previous working version and Irssi version:
+- MATRIX version (e.g. 5.7.1 FINAL), previous working version and Irssi version:
 - OS and terminal emulator:
 - GNU Screen version, if used:
 - Terminal size, `TERM` and output of `/matrix colours`:

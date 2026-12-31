@@ -1,10 +1,10 @@
-# MATRIX 5.7.0 FINAL · Guida utente
+# MATRIX 5.7.1 FINAL · Guida utente
 
 [EN](user-guide.md) · [PL](user-guide-pl.md) · **IT** · [DE](user-guide-de.md)
 
-[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.7.0-it.md)
+[Mappa dei menu](menu-map-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.7.1-it.md)
 
-**[5.7.0 FINAL](release-5.7.0-it.md)** · Premi **Ctrl+R** in un canale o in una conversazione privata per usare Irssi a tutta larghezza. Puoi leggere, selezionare testo e scrivere mentre arrivano nuovi messaggi. Con **Ctrl+B** o **Ctrl+R** ripristini i pannelli di MATRIX.
+**[5.7.1 FINAL](release-5.7.1-it.md)** · **Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi.
 
 [Copia e incolla in Red Pill](#red-pill) · [Impostazioni di fabbrica](#factory57)
 
@@ -64,15 +64,15 @@ Usa Irssi con Perl e un terminale UTF-8 che trasmetta gli eventi del mouse. GNU 
 Esegui i comandi della shell in una cartella vuota. Verifica la somma prima di installare. Carica lo script in Irssi e controlla la diagnostica. Attiva l’avvio automatico dopo una prova manuale riuscita.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.0/matrix-5.7.0.pl &&
-printf '%s\n' '29474e98463eedc9b03f65b09d7f4e8d2fa8211bf66ca0ccc20a62e36db78f1e  matrix-5.7.0.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.1/matrix-5.7.1.pl &&
+printf '%s\n' '800028aa2db154b1c2cd0e75a7e3405c647bb69f31824cbdf5d468f7427db2c9  matrix-5.7.1.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.7.1.pl "$HOME/.irssi/scripts/matrix-5.7.1.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.7.0.pl
+/script load matrix-5.7.1.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -81,12 +81,14 @@ install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.7.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.0.pl"
+ln -s ../matrix-5.7.1.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.1.pl"
 ```
 
 <a name="ch-04"></a>
 
 ## 4. Aggiornamento
+
+**Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi.
 
 Crea una copia privata della configurazione, degli script e di `~/.irssi/matrix/`. Identifica la versione con `/script list`, scaricala con `/script unload NOME` e togli il vecchio collegamento da autorun. Lascia attiva una sola copia. Ripeti l’installazione, carica il profilo e verifica freccia e avvisi. Se ripristini la vecchia versione evita di sovrascrivere il profilo nuovo.
 
@@ -290,13 +292,19 @@ I NOTICE riconosciuti come provenienti da un server passano a Irssi prima dell�
 
 ## 26. Registrazione
 
-**Menu → System → Logs → Log details** mostra lo stato, i contatori e lo spazio occupato. I log si trovano in `matrix/logs/` nella cartella di configurazione di Irssi, di solito `~/.irssi/matrix/logs/`. La registrazione è disattivata all’inizio. Verifica separatamente privati e canali nascosti prima di attivarla. Scegli Rotation e Retention con attenzione. Ridurre la durata può cancellare i vecchi log.
+**Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi.
 
-Un nome di rete o di conversazione molto lungo non interrompe più la registrazione di MATRIX e non cancella le righe in attesa delle altre conversazioni. Le azioni come `* oper waves` conservano il nick del mittente. MATRIX continua a oscurare i dati sensibili e le frasi ambigue come `secret recipe`.
+**Menu → System → Logs → Logging** controlla la registrazione automatica di Irssi. Il menu riflette subito le modifiche apportate con `/set autolog`. Lo stato indica l’impostazione e non verifica i permessi di scrittura dei singoli file.
 
-Il limite di 250 byte vale per ogni nome di cartella dopo la codifica. I nomi più lunghi diventano `long.` seguito da un hash SHA-256. Se Digest::SHA non è disponibile, MATRIX avvisa una volta per caricamento dello script e salta solo le righe che richiedono un nome abbreviato. I percorsi esistenti restano invariati.
+| MATRIX | Irssi |
+| --- | --- |
+| `/matrix logs on` | `/set autolog ON` |
+| `/matrix logs off` | `/set autolog OFF` |
+| `/matrix logs status` | `/set autolog` |
 
-Controlla lo stato con `/matrix logs status`. Dopo aver risolto il problema, riprendi la registrazione con `/matrix logs on`. Le righe già perse non sono recuperabili.
+Prima di attivare i log, controlla i percorsi con `/set autolog_path`, i tipi di messaggi con `/set autolog_level` e le esclusioni con `/set autolog_ignore_targets`. Irssi può registrare anche i canali nascosti, i messaggi privati e le conversazioni durante Privacy. MATRIX non oscura più parole o credenziali nei messaggi. Controlla con `/log` i log aperti separatamente. Possono restare attivi anche con autolog disattivato.
+
+L’archivio `matrix/logs/` e il file `matrix/logging.json` restano intatti. MATRIX non esegue più la rotazione o la cancellazione dei file. Le impostazioni precedenti delle categorie e della conservazione non vengono trasferite. I limiti dei nomi dipendono da Irssi e dal file system. Se un file non si apre, verifica percorso e permessi. Con `/reload` ripristini il valore salvato di autolog.
 
 <a name="ch-27"></a>
 
@@ -322,9 +330,9 @@ Save As crea un profilo, Save Matrix aggiorna quello attivo. Controlla Load Matr
 | Events → Quit / Event details → Brackets | Neon / Classic | Bright Green / Bright Green |
 | Event details → JOIN / PART / QUIT Ident@Host | White / Minimal / Dark | Bright White / White / White |
 | Event details → Reason | #40 | Bright Green |
-| Logging / Privacy Timer / Auto Privacy / Auto Save | Off | Off |
+| Privacy Timer / Auto Privacy / Auto Save | Off | Off |
 
-Prima salva una copia con **Save As**. **Menu → Manage profiles → Factory reset → Reset default** sostituisce `default` per entrambe le tavolozze. Disattiva Auto Save, la registrazione di MATRIX, Privacy Timer e Auto Privacy. Ripristina i filtri dei log e le opzioni delle note. Conserva gli altri profili, i log esistenti, le note e gli orari dei promemoria. I log di Irssi sono indipendenti. **`/matrix profile reset` agisce subito.**
+Prima salva una copia del profilo attivo con **Save As**. **Menu → Manage profiles → Factory reset → Reset default** sostituisce `default` in entrambe le tavolozze, disattiva Auto Save e i due timer Privacy e ripristina le opzioni delle note. Gli altri profili, le note, gli orari dei promemoria e autolog di Irssi restano invariati. Il comando `/matrix profile reset` ha effetto immediato.
 
 <a name="ch-28"></a>
 
@@ -332,7 +340,7 @@ Prima salva una copia con **Save As**. **Menu → Manage profiles → Factory re
 
 Avvia Irssi in GNU Screen ed esegui `/nicklist screen`. Dopo un ridimensionamento prova `/nicklist screensize`. Le opzioni Screen dipendono dall’ambiente. Con un lettore FIFO separato usa `/nicklist fifo`. Disattiva la lista con `/nicklist off`.
 
-La lista dei nick si ripristina più rapidamente dopo un ridimensionamento in GNU Screen. Le aree cliccabili restano allineate anche in elenchi di canali larghi. Il cambio di tavolozza annulla un gesto del mouse incompleto. Il filtro dei log riconosce anche comandi sensibili separati da tabulazioni.
+**GNU Screen** · MATRIX cerca l’eseguibile anche in altre directory di installazione e nei percorsi assoluti attendibili di `PATH`. Le dimensioni del terminale vengono lette in base al sistema e all’architettura di Perl. Dopo il ridimensionamento o il rientro con `screen -r`, verifica la lista dei nick a destra e il mouse con `/matrix doctor`.
 
 <a name="ch-29"></a>
 
@@ -383,7 +391,7 @@ Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`,
 | `/autoaway status` · `/autoaway duration 30min` · `/autoaway on` · `/autoaway off` · `/autoaway reason Lunch` · `/autoaway notice default` | Soglia di inattività, motivo e avviso |
 | `/matrix privacy on` · `/matrix privacy off` · `/matrix privacy effect stars` | Copri, sblocca o scegli effetto |
 | `/matrix privacy timer 10` · `/matrix privacy timer off` · `/matrix privacy auto 15` · `/matrix privacy auto off` | Timer singolo e inattività in minuti |
-| `/matrix logs status` · `/matrix logs on` | Verifica o attiva. Disattiva da Menu → System → Logs → Logging |
+| `/matrix logs on` · `/matrix logs off` · `/matrix logs status` | Controlla, attiva o disattiva autolog di Irssi. [Menu → System → Logs → Logging](#ch-26) |
 | `/matrix profile list` · `/matrix profile save night` · `/matrix profile load night` | Elenca, salva e carica profili |
 | `/matrix profile rename night dusk` · `/matrix profile autosave on` · `/matrix profile autosave off` | Rinomina e imposta Auto Save |
 | `/matrix profile import` · `/matrix profile reset` | Importa i colori o ripristina subito. Prima usa Save As |
@@ -446,18 +454,15 @@ Se una conversazione sostituisce la barra laterale, annota rete, canale, numeri 
 
 ## 32. Novità
 
-Premi **Ctrl+R** in un canale o in una conversazione privata per usare Irssi a tutta larghezza. Puoi leggere, selezionare testo e scrivere mentre arrivano nuovi messaggi. Con **Ctrl+B** o **Ctrl+R** ripristini i pannelli di MATRIX.
+**Ricaricamento** · A parità di configurazione, `/reload` conserva Red Pill, bozze, numeri delle finestre, l’ultima operazione valida di `/matrixundo`, colori e allineamento. I menu compatti mantengono la pagina corrente. Nei test di ricaricamento non è comparsa la striscia blu accanto al divisore. Le modifiche salvate su disco restano valide.
 
-Su desktop **Profiles** precede **System**. L’ultima voce è **Menu → System → Take the Red Pill** (Ctrl+R), subito sotto Help. Con poco spazio può apparire **Red Pill**. La voce GNU Screen compare solo dentro Screen. Mobile conserva l’ordine precedente senza Red Pill.
+**Mouse** · Nei casi verificati, un clic dopo Esc non inserisce più coordinate come `0;126;28M` nella riga di testo, anche con associazioni mancanti o sequenze ricevute in più parti. La conferma di Irssi per il testo incollato rimane attiva.
 
-Red Pill nasconde entrambi i pannelli e ripristina tema, orologio, barre di stato di Irssi e selezione del terminale. A destra del topic appare **Take the Blue Pill [Ctrl+B]**. Con 20–39 colonne resta solo la scorciatoia. Sotto le 20 colonne o con la barra disattivata il suggerimento scompare. Il topic sul server resta intatto. Entrambe le scorciatoie funzionano nei due sensi su desktop. Chiudi prima eventuali editor e finestre di conferma.
+**GNU Screen** · MATRIX cerca l’eseguibile anche in altre directory di installazione e nei percorsi assoluti attendibili di `PATH`. Le dimensioni del terminale vengono lette in base al sistema e all’architettura di Perl. Dopo il ridimensionamento o il rientro con `screen -r`, verifica la lista dei nick a destra e il mouse con `/matrix doctor`. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
 
-**Alt+← / Alt+→** scorre le conversazioni private in MATRIX. In Red Pill passa ciclicamente tra i canali a cui partecipi in ordine di numero, saltando Status e messaggi privati. Se il terminale intercetta i tasti, usa `/matrixnavleft` e `/matrixnavright`. Bozza e posizione del cursore restano associate alla conversazione anche per canali omonimi su reti diverse.
+**Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
 
-In modalità Desktop, MATRIX raggruppa le finestre dei canali per rete e mette quelle private in coda. Entrare in un canale o uscirne può spostare i numeri delle reti successive. Le finestre vuote conservano la cronologia. Park (`/pin`) sposta il canale nel gruppo dei canali fissati in cima alla propria rete. `/unpin` ripristina la posizione precedente quando possibile. Le finestre con nome, bloccate o speciali possono riservare numeri. Controlla con `/window list`.
-
-Dopo **Esc** e un clic poteva comparire una sequenza SGR nella riga di input. MATRIX ora riconosce il rapporto del mouse anche in frammenti. Con Bracketed Paste i caratteri di controllo incollati non cambiano vista. Irssi gestisce ancora la conferma su più righe. Save As e Rename verificano il nome incollato per intero e chiedono una conferma separata. Dopo lo scaricamento tornano le barre, l’orologio e il tema di Irssi.
-[CHANGELOG](../CHANGELOG.md) · [5.7.0 FINAL](release-5.7.0-it.md)
+[CHANGELOG](../CHANGELOG.md) · [5.7.1 FINAL](release-5.7.1-it.md)
 
 ## Indice delle opzioni
 
@@ -512,7 +517,7 @@ Dopo **Esc** e un clic poteva comparire una sequenza SGR nella riga di input. MA
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | [GNU Screen](#menu-screen-settings) | Apre il sottomenu | Configura le funzioni specifiche di Screen (visibili solo in GNU Screen). |
-| [Logs](#menu-logs) | Apre il sottomenu | Registra le chat e gestisci lo spazio dei log. |
+| [Logs](#menu-logs) | Apre il sottomenu | Gestisci autolog di Irssi. |
 | Help | Azione | Sei link del progetto |
 | [Take the Red Pill](#red-pill) | Ctrl+R | Irssi a tutta larghezza |
 
@@ -1063,132 +1068,7 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
-| Logging | On / Off · **Off** | Attiva i log testuali locali di MATRIX. Se il logging segnala Error, controlla spazio e permessi. |
-
-#### RECORD
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Channels | On / Off · **On** | Registra le conversazioni dei canali. |
-| Private messages | On / Off · **On** | Registra le normali conversazioni private. MATRIX salta i target di servizi IRC conosciuti e i prefissi di autenticazione riconosciuti. Evita di condividere testo sensibile: il filtro non garantisce la riservatezza. |
-| Channel events | On / Off · **On** | Registra gli eventi dei canali. |
-| Network status | On / Off · **On** | Registra i messaggi di stato. |
-
-#### PRIVACY
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Hidden channels | On / Off · **Off** | Includi i canali mascherati con Hide. Privacy da sola non sospende il logging. |
-
-#### STORAGE
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| [Rotation](#menu-rotation) | Apre il sottomenu | Scegli come suddividere i file per data. |
-| [Retention](#menu-retention) | Apre il sottomenu | Scegli per quanto tempo MATRIX conserva i log. |
-| [Log details](#menu-details) | Apre il sottomenu | Mostra informazioni correnti su logging e spazio. |
-
-<a name="menu-rotation"></a>
-
-### Rotation
-
-- **Percorso:** Menu → System → Logs → Rotation
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Daily | Select · **Default** | Separa i file per giorno. |
-| Monthly | Azione | Separa i file per mese. |
-| Single | Azione | Usa un unico log continuo per destinazione. |
-
-<a name="menu-retention"></a>
-
-### Retention
-
-- **Percorso:** Menu → System → Logs → Retention
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Forever | Select · **Default** | Non eliminare automaticamente i vecchi log. |
-| [7 days](#menu-keep-7) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-| [30 days](#menu-keep-30) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-| [90 days](#menu-keep-90) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-| [180 days](#menu-keep-180) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-| [365 days](#menu-keep-365) | Apre il sottomenu | Conserva i log per questo numero di giorni. una durata inferiore può rimuovere vecchie voci MATRIX dopo approvazione. |
-
-<a name="menu-keep-7"></a>
-
-### 7 days
-
-- **Percorso:** Menu → System → Logs → Retention → 7 days
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 7 giorni. le voci MATRIX più vecchie possono essere eliminate. |
-
-<a name="menu-keep-30"></a>
-
-### 30 days
-
-- **Percorso:** Menu → System → Logs → Retention → 30 days
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 30 giorni. le voci MATRIX più vecchie possono essere eliminate. |
-
-<a name="menu-keep-90"></a>
-
-### 90 days
-
-- **Percorso:** Menu → System → Logs → Retention → 90 days
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 90 giorni. le voci MATRIX più vecchie possono essere eliminate. |
-
-<a name="menu-keep-180"></a>
-
-### 180 days
-
-- **Percorso:** Menu → System → Logs → Retention → 180 days
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 180 giorni. le voci MATRIX più vecchie possono essere eliminate. |
-
-<a name="menu-keep-365"></a>
-
-### 365 days
-
-- **Percorso:** Menu → System → Logs → Retention → 365 days
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Cancel | Azione | Mantieni la durata di conservazione esistente. |
-| Apply | Azione | Applica una conservazione di 365 giorni. le voci MATRIX più vecchie possono essere eliminate. |
-
-<a name="menu-details"></a>
-
-### Log details
-
-- **Percorso:** Menu → System → Logs → Log details
-
-| Opzione | Valori / predefinito | Descrizione |
-| --- | --- | --- |
-| Logging | Sola lettura | Stato corrente: On, Off o Error. |
-| Networks | Sola lettura | Numero di reti registrate nei log. |
-| Channels | Sola lettura | Numero di canali registrati nei log. |
-| PM | Sola lettura | Numero di conversazioni private registrate nei log. |
-| Today (session) | Sola lettura | Byte scritti oggi in questa sessione. |
-| Total | Sola lettura | Spazio totale conteggiato dei log. |
-| Rotation | Sola lettura | Rotazione corrente dei file. |
-| Keep | Sola lettura | Durata di conservazione corrente. |
-| Errors | Sola lettura | Numero di errori del logging. |
-| Skipped | Sola lettura | Voci o file saltati durante la scansione. |
-| Refresh | Azione | Scrivi i log ancora in attesa e riesamina lo spazio. Le directory grandi possono richiedere tempo. |
+| Logging | On / Off · Irssi | Controlla, attiva o disattiva autolog di Irssi. [Autolog](#ch-26) |
 
 <a name="menu-screen-settings"></a>
 
@@ -1315,12 +1195,12 @@ In Colour settings → Events, Join, Part e Quit definiscono i colori principali
 
 - **Percorso:** Menu → Manage profiles → Factory reset
 
-Prima salva una copia con **Save As**. **Menu → Manage profiles → Factory reset → Reset default** sostituisce `default` per entrambe le tavolozze. Disattiva Auto Save, la registrazione di MATRIX, Privacy Timer e Auto Privacy. Ripristina i filtri dei log e le opzioni delle note. Conserva gli altri profili, i log esistenti, le note e gli orari dei promemoria. I log di Irssi sono indipendenti. **`/matrix profile reset` agisce subito.**
+Prima salva una copia del profilo attivo con **Save As**. **Menu → Manage profiles → Factory reset → Reset default** sostituisce `default` in entrambe le tavolozze, disattiva Auto Save e i due timer Privacy e ripristina le opzioni delle note. Gli altri profili, le note, gli orari dei promemoria e autolog di Irssi restano invariati. Il comando `/matrix profile reset` ha effetto immediato.
 
 | Opzione | Valori / predefinito | Descrizione |
 | --- | --- | --- |
 | Cancel | Azione | Lascia invariate le preferenze correnti. |
-| Reset default | Azione | [Impostazioni di fabbrica](#factory57) · Auto Save, Logging, Privacy Timer, Auto Privacy → Off |
+| Reset default | Azione | [Impostazioni di fabbrica](#factory57) · Auto Save, Privacy Timer, Auto Privacy → Off |
 
 <a name="menu-nick-menu"></a>
 

@@ -1,0 +1,40 @@
+name: Publish MATRIX 5.7.1 FINAL
+
+on:
+  push:
+    branches: [main]
+    paths: ['matrix-5.7.1.pl']
+
+permissions:
+  contents: write
+
+concurrency: release-matrix-5.7.1
+
+jobs:
+  publish:
+    if: github.repository == 'emiksel/matrix-irssi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the script and package
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 tools/package-5.7.1.py
+          (cd build && sha256sum -c SHA256SUMS)
+      - name: Publish the new release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v5.7.1 >/dev/null 2>&1; then
+            echo "v5.7.1 already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh release create v5.7.1 build/matrix-5.7.1.pl build/SHA256SUMS build/MATRIX-5.7.1-FINAL.zip \
+            --target "$GITHUB_SHA" --title "MATRIX 5.7.1 FINAL" \
+            --notes-file tools/release-5.7.1.md --latest

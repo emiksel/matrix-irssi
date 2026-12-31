@@ -1,4 +1,4 @@
-# MATRIX 5.7.0 FINAL for Irssi
+# MATRIX 5.7.1 FINAL for Irssi
 
 [Website](https://matrixirc.org) · [Guides](https://docs.matrixirc.org) · [GitHub](https://github.matrixirc.org) · [Downloads](https://download.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
 
@@ -6,11 +6,13 @@
 
 Press **Ctrl+R** in a channel or private conversation to use the full width of Irssi. Messages keep arriving while you read, select text or type. **Ctrl+B** or **Ctrl+R** brings the panels back.
 
-Use **Save As** to back up your setup first. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` for both palettes. Auto Save, MATRIX logging, Privacy Timer and Auto Privacy switch off. Log filters and note options return to factory values. Other named profiles, existing logs, notes and reminder times are preserved. Irssi’s own logging is independent. **`/matrix profile reset` applies immediately.**
+**Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings.
+
+Back up the active profile with **Save As**. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` in both palettes, turns off Auto Save and both Privacy timers, and resets note options. Other named profiles, notes, reminder times and Irssi autolog stay intact. `/matrix profile reset` applies immediately.
 
 **Mobile Auto · Touch On** · MATRIX adapts to a narrow terminal, including an SSH session on a phone. Check the current size and layout with `/matrix mobile status`. Desktop keeps the full settings menu. Mobile gives the chat more room by hiding the sidebar, pausing the Screen nicklist and stopping decorative motion.
 
-[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.7.0/docs/user-guide.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.7.0/docs/menu-map.md)
+[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.7.1/docs/user-guide.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.7.1/docs/menu-map.md)
 
 MATRIX starts in **Auto** unless a profile specifies a mode. Auto selects **256 Colours** when `TERM` contains `256`, `direct` or `truecolor`. Otherwise it selects **ANSI 16**. If shades look wrong in PuTTY or KiTTY, choose **Menu → Personalisation → Appearance → Colour mode → ANSI 16** or type `/matrix colours 16`. The change takes effect immediately, without restarting Irssi or reconnecting to IRC.
 
@@ -20,11 +22,13 @@ Use a UTF-8 terminal and Irssi with Perl support. GNU Screen adds the right-hand
 
 Naciśnij **Ctrl+R** na kanale lub w rozmowie prywatnej, aby otworzyć Irssi na całą szerokość okna. Nadal odbierasz wiadomości, możesz pisać i zaznaczać tekst. **Ctrl+B** lub **Ctrl+R** przywraca panele MATRIX.
 
-Najpierw zachowaj ustawienia przez **Save As**. **Menu → Manage profiles → Factory reset → Reset default** zastępuje profil `default` dla obu palet. Wyłącza Auto Save, logowanie rozmów w MATRIX, Privacy Timer i Auto Privacy. Przywraca domyślne filtry logów i opcje notatek. Pozostawia inne nazwane profile, dotychczasowe logi, notatki i terminy przypomnień. Logowanie w samym Irssi jest niezależne. **`/matrix profile reset` działa od razu.**
+**Aktualizacja z 5.7.0** · Sprawdź `/matrix logs status`. MATRIX korzysta teraz z globalnego ustawienia `autolog` w Irssi. Jeśli rozmowy zapisywał dotąd tylko MATRIX, sprawdź zakres zapisu i włącz `/matrix logs on`, żeby kontynuować logowanie. Polecenie `/save` zapisuje ustawienia Irssi.
+
+Zachowaj kopię aktywnego profilu przez **Save As**. **Menu → Manage profiles → Factory reset → Reset default** zastępuje `default` dla obu palet, wyłącza Auto Save i oba timery Privacy oraz resetuje opcje notatnika. Pozostałe profile, notatki, terminy przypomnień i autolog Irssi pozostają bez zmian. Polecenie `/matrix profile reset` działa od razu.
 
 **Mobile Auto · Touch On** · MATRIX dostosowuje widok do wąskiego terminala, także w sesji SSH na telefonie. Wpisz `/matrix mobile status`, aby sprawdzić wymiary i układ. Desktop zachowuje pełne menu ustawień. W trybie Mobile rozmowa zajmuje więcej miejsca, bo znikają lewy panel i nicklista Screen, a animacje zostają wstrzymane.
 
-[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.7.0/docs/user-guide-pl.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.7.0/docs/menu-map-pl.md)
+[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.7.1/docs/user-guide-pl.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.7.1/docs/menu-map-pl.md)
 
 Domyślny tryb to **Auto**, chyba że profil ma zapisany inny wybór. Auto włącza **256 Colours**, gdy `TERM` zawiera `256`, `direct` lub `truecolor`. W pozostałych przypadkach wybiera **ANSI 16**. Jeśli odcienie w PuTTY lub KiTTY wyglądają nieprawidłowo, wybierz **Menu → Personalisation → Appearance → Colour mode → ANSI 16** albo wpisz `/matrix colours 16`. Zmiana działa od razu, bez restartu Irssi i ponownego łączenia z IRC.
 
@@ -34,11 +38,13 @@ Użyj terminala UTF-8 oraz Irssi z obsługą Perla. GNU Screen pozwala wyświetl
 
 Premi **Ctrl+R** in un canale o in una conversazione privata per usare Irssi a tutta larghezza. Puoi leggere, selezionare testo e scrivere mentre arrivano nuovi messaggi. Con **Ctrl+B** o **Ctrl+R** ripristini i pannelli di MATRIX.
 
-Prima salva una copia con **Save As**. **Menu → Manage profiles → Factory reset → Reset default** sostituisce `default` per entrambe le tavolozze. Disattiva Auto Save, la registrazione di MATRIX, Privacy Timer e Auto Privacy. Ripristina i filtri dei log e le opzioni delle note. Conserva gli altri profili, i log esistenti, le note e gli orari dei promemoria. I log di Irssi sono indipendenti. **`/matrix profile reset` agisce subito.**
+**Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi.
+
+Prima salva una copia del profilo attivo con **Save As**. **Menu → Manage profiles → Factory reset → Reset default** sostituisce `default` in entrambe le tavolozze, disattiva Auto Save e i due timer Privacy e ripristina le opzioni delle note. Gli altri profili, le note, gli orari dei promemoria e autolog di Irssi restano invariati. Il comando `/matrix profile reset` ha effetto immediato.
 
 **Mobile Auto · Touch On** · MATRIX adatta la vista ai terminali stretti, anche nelle sessioni SSH da telefono. Controlla dimensioni e modalità con `/matrix mobile status`. Desktop conserva il menu completo. Mobile lascia più spazio alla chat nascondendo la barra laterale e sospendendo la lista dei nick di Screen e le animazioni.
 
-[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.7.0/docs/user-guide-it.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.7.0/docs/menu-map-it.md)
+[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.7.1/docs/user-guide-it.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.7.1/docs/menu-map-it.md)
 
 La modalità iniziale è **Auto**, salvo una diversa scelta nel profilo. Se `TERM` contiene `256`, `direct` o `truecolor`, Auto seleziona **256 Colours**. Negli altri casi seleziona **ANSI 16**. Se i colori in PuTTY o KiTTY appaiono diversi da quelli attesi, scegli **Menu → Personalisation → Appearance → Colour mode → ANSI 16** o digita `/matrix colours 16`. La modifica è immediata, senza riavviare Irssi o riconnettersi a IRC.
 
@@ -48,11 +54,13 @@ Usa un terminale UTF-8 e Irssi con il supporto Perl. GNU Screen consente di visu
 
 Mit **Strg+R** nutzt du in einem Kanal oder privaten Gespräch die volle Breite von Irssi. Während du liest, Text markierst oder schreibst, kommen weiterhin Nachrichten an. **Strg+B** oder **Strg+R** bringt die MATRIX-Seitenleisten zurück.
 
-Sichere deine Einstellungen zuerst mit **Save As**. **Menu → Manage profiles → Factory reset → Reset default** ersetzt `default` für beide Paletten. Auto Save, MATRIX-Protokollierung, Privacy Timer und Auto Privacy werden ausgeschaltet. Protokollfilter und Notizoptionen werden zurückgesetzt. Andere benannte Profile, bestehende Protokolle, Notizen und Erinnerungstermine bleiben erhalten. Irssi protokolliert unabhängig davon. **`/matrix profile reset` wirkt sofort.**
+**Umstieg von 5.7.0** · Prüfe `/matrix logs status`. MATRIX verwendet jetzt die globale Irssi-Einstellung `autolog`. Falls bisher nur MATRIX deine Gespräche protokolliert hat, prüfe die Auswahl der Gespräche und aktiviere die Aufzeichnung mit `/matrix logs on`. Mit `/save` speicherst du deine Irssi-Einstellungen.
+
+Sichere das aktive Profil mit **Save As**. **Menu → Manage profiles → Factory reset → Reset default** ersetzt `default` in beiden Paletten, deaktiviert Auto Save sowie beide Privacy-Timer und setzt die Notizoptionen zurück. Andere Profile, Notizen, Erinnerungszeiten und Irssi-Autolog bleiben erhalten. `/matrix profile reset` wirkt sofort.
 
 **Mobile Auto · Touch On** · MATRIX passt sich an schmale Terminals an, auch bei SSH auf dem Smartphone. Mit `/matrix mobile status` prüfst du Größe und Ansicht. Desktop bietet das vollständige Menü. Mobile schafft mehr Platz für den Chat, blendet die Seitenleiste aus und pausiert die Screen-Nickliste und die Animationen.
 
-[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.7.0/docs/user-guide-de.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.7.0/docs/menu-map-de.md)
+[Mobile · SSH](https://github.com/emiksel/matrix-irssi/blob/v5.7.1/docs/user-guide-de.md#mobile) · [Menu](https://github.com/emiksel/matrix-irssi/blob/v5.7.1/docs/menu-map-de.md)
 
 Die Voreinstellung ist **Auto**, sofern das Profil keinen anderen Modus vorgibt. Enthält `TERM` den Wert `256`, `direct` oder `truecolor`, wählt Auto **256 Colours**. Andernfalls gilt **ANSI 16**. Falls die Farben in PuTTY oder KiTTY anders als erwartet aussehen, wähle **Menu → Personalisation → Appearance → Colour mode → ANSI 16** oder gib `/matrix colours 16` ein. Die Änderung wirkt sofort, ohne Irssi neu zu starten oder die IRC-Verbindung zu trennen.
 
@@ -62,14 +70,15 @@ Nutze ein UTF-8-Terminal und Irssi mit Perl-Unterstützung. GNU Screen ermöglic
 
 ```sh
 sha256sum -c SHA256SUMS &&
-install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
+install -Dm644 matrix-5.7.1.pl "$HOME/.irssi/scripts/matrix-5.7.1.pl"
 ```
 
 ## 2 · Irssi
 
 ```text
-/script load matrix-5.7.0.pl
+/script load matrix-5.7.1.pl
 /matrix doctor
+/matrix logs status
 /matrixhelp
 ```
 
@@ -77,7 +86,7 @@ install -Dm644 matrix-5.7.0.pl "$HOME/.irssi/scripts/matrix-5.7.0.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.7.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.0.pl"
+ln -s ../matrix-5.7.1.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.1.pl"
 ```
 
 MATRIX by [mxl](https://github.com/emiksel). GNU GPL v2. See LICENSE.

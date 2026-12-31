@@ -2,7 +2,21 @@
 
 **EN** · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Release notes](release-5.7.0.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+[Release notes](release-5.7.1.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+
+<a id="planned-for-571"></a>
+
+## 5.7.1 FINAL · 2026-12-31
+
+**Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+
+**Reload** · With unchanged settings, `/reload` preserves Red Pill, drafts, window numbers, the last valid `/matrixundo` operation, colours and alignment. Compact menus keep the current page. The divider stayed clear in the reload tests. Changes saved on disk still apply.
+
+**Mouse input** · Clicking after Esc no longer leaves coordinates such as `0;126;28M` in the input line in the tested cases, including missing bindings and split reports. Irssi keeps its paste confirmation.
+
+**GNU Screen** · MATRIX checks additional installation directories and trusted absolute entries in `PATH`. Terminal sizing uses the operating system and Perl architecture. After resizing or reattaching with `screen -r`, check the right nicklist and mouse with `/matrix doctor`. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
+[Release notes](release-5.7.1.md) · [Tests](testing-5.7.1.md)
 
 ## 5.7.0 FINAL · 2026-12-30
 
@@ -15,10 +29,6 @@ Pressing **Esc** just before a mouse click could insert a raw SGR mouse report i
 [Release notes](release-5.7.0.md) · [Tests](testing-5.7.0.md)
 
 An unusually long network or conversation name no longer stops MATRIX logging or clears pending messages from other conversations. Actions such as `* oper waves` keep the sender’s name. MATRIX still masks sensitive message content and ambiguous phrases such as `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
-
-## Planned for 5.7.1
-
-Check additional GNU Screen installation paths and read terminal dimensions using platform-specific constants. Verify resizing, mouse input and reattaching on the target systems. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
 
 ## 5.6.0 HOTFIX · 2026-12-29
 

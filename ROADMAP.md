@@ -1,12 +1,19 @@
 # MATRIX development roadmap
 
-[5.7.0 FINAL](docs/release-5.7.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 30 December 2026
+[5.7.1 FINAL](docs/release-5.7.1.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 31 December 2026
 
 [EN](docs/roadmap.md) · [PL](docs/roadmap-pl.md) · [IT](docs/roadmap-it.md) · [DE](docs/roadmap-de.md)
 
-## Planned for 5.7.1
+<a id="planned-for-571"></a>
 
-- [ ] Check additional GNU Screen installation paths and read terminal dimensions using platform-specific constants. Verify resizing, mouse input and reattaching on the target systems. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+## Released in 5.7.1 FINAL
+
+- [x] **[Native Irssi logging](docs/user-guide.md#ch-26)** · Menu → System → Logs → Logging now controls `/set autolog ON` and `/set autolog OFF`. MATRIX no longer creates a second archive or replaces ordinary messages with `[redacted]`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+- [x] **Reload** · With unchanged settings, `/reload` preserves Red Pill, drafts, window numbers, the last valid `/matrixundo` operation, colours and alignment. Compact menus keep the current page. The divider stayed clear in the reload tests. Changes saved on disk still apply.
+- [x] **Mouse input** · Clicking after Esc no longer leaves coordinates such as `0;126;28M` in the input line in the tested cases, including missing bindings and split reports. Irssi keeps its paste confirmation.
+- [x] **GNU Screen** · MATRIX checks additional installation directories and trusted absolute entries in `PATH`. Terminal sizing uses the operating system and Perl architecture. After resizing or reattaching with `screen -r`, check the right nicklist and mouse with `/matrix doctor`. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
+[Release notes](docs/release-5.7.1.md) · [Test report](docs/testing-5.7.1.md) · [Source map](docs/source-map.md)
 
 ## Released in 5.7.0 FINAL
 

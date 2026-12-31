@@ -2,7 +2,21 @@
 
 [EN](roadmap.md) · **PL** · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Opis wydania](release-5.7.0-pl.md) · [Mapa menu](menu-map-pl.md) · [Mapa skryptu](source-map-pl.md) · [CHANGELOG](../CHANGELOG.md)
+[Opis wydania](release-5.7.1-pl.md) · [Mapa menu](menu-map-pl.md) · [Mapa skryptu](source-map-pl.md) · [CHANGELOG](../CHANGELOG.md)
+
+<a id="plan-na-571"></a>
+
+## 5.7.1 FINAL · 2026-12-31
+
+**Aktualizacja z 5.7.0** · Sprawdź `/matrix logs status`. MATRIX korzysta teraz z globalnego ustawienia `autolog` w Irssi. Jeśli rozmowy zapisywał dotąd tylko MATRIX, sprawdź zakres zapisu i włącz `/matrix logs on`, żeby kontynuować logowanie. Polecenie `/save` zapisuje ustawienia Irssi. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+
+**Przeładowanie** · Przy niezmienionej konfiguracji `/reload` zachowuje Red Pill, szkice, numery okien, ostatnią prawidłową operację `/matrixundo`, kolory i wyrównanie. Menu kompaktowe zachowuje bieżącą stronę. W testach po przeładowaniu nie pojawił się niebieski pasek przy separatorze. Zapisane na dysku zmiany nadal są wczytywane.
+
+**Mysz** · W sprawdzonych scenariuszach kliknięcie po Esc nie dopisuje już współrzędnych typu `0;126;28M` do pola tekstowego. Testy objęły brakujące przypisania oraz zdarzenia odebrane w częściach. Irssi nadal potwierdza wklejanie wielu wierszy.
+
+**GNU Screen** · MATRIX sprawdza dodatkowe katalogi instalacyjne oraz zaufane ścieżki bezwzględne w `PATH`. Dobiera sposób odczytu rozmiaru terminala do systemu i architektury Perla. Po zmianie rozmiaru lub powrocie przez `screen -r` sprawdź prawą listę nicków i mysz poleceniem `/matrix doctor`. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
+[Opis wydania](release-5.7.1-pl.md) · [Testy](testing-5.7.1.md)
 
 ## 5.7.0 FINAL · 2026-12-30
 
@@ -15,10 +29,6 @@ Po **Esc** i kliknięciu myszą do pola tekstowego mogła trafić surowa sekwenc
 [Opis wydania](release-5.7.0-pl.md) · [Testy](testing-5.7.0.md)
 
 Bardzo długa nazwa sieci lub rozmowy nie zatrzymuje już logowania MATRIX ani nie usuwa oczekujących wpisów z innych rozmów. W akcjach takich jak `* oper waves` widać nick autora. MATRIX nadal maskuje poufne dane w treści oraz niejednoznaczne zwroty, np. `secret recipe`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
-
-## Plan na 5.7.1
-
-Sprawdzić dodatkowe lokalizacje GNU Screen i dostosować odczyt rozmiaru terminala do systemu. Zweryfikować zmianę rozmiaru okna, mysz oraz ponowne podłączenie sesji na docelowych platformach. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
 
 ## 5.6.0 HOTFIX · 2026-12-29
 

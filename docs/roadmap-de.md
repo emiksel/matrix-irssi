@@ -2,7 +2,21 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · **DE**
 
-[Versionshinweise](release-5.7.0-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+[Versionshinweise](release-5.7.1-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+
+<a id="für-571-geplant"></a>
+
+## 5.7.1 FINAL · 2026-12-31
+
+**Umstieg von 5.7.0** · Prüfe `/matrix logs status`. MATRIX verwendet jetzt die globale Irssi-Einstellung `autolog`. Falls bisher nur MATRIX deine Gespräche protokolliert hat, prüfe die Auswahl der Gespräche und aktiviere die Aufzeichnung mit `/matrix logs on`. Mit `/save` speicherst du deine Irssi-Einstellungen. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+
+**Neu laden** · Bei unveränderten Einstellungen behält `/reload` Red Pill, Entwürfe, Fensternummern, die letzte gültige Aktion für `/matrixundo`, Farben und Ausrichtung bei. Beim erneuten Laden war in den Tests kein blauer Streifen neben der Trennlinie zu sehen. Kompakte Menüs behalten ihre Seite. Auf der Festplatte gespeicherte Änderungen werden weiterhin eingelesen.
+
+**Maus** · In den geprüften Fällen fügt ein Klick nach Esc keine Koordinaten wie `0;126;28M` mehr in die Eingabezeile ein. Geprüft wurden auch fehlende Tastenzuordnungen und aufgeteilte Sequenzen. Die Bestätigung beim Einfügen bleibt erhalten.
+
+**GNU Screen** · MATRIX prüft weitere Installationsverzeichnisse und vertrauenswürdige absolute Pfade in `PATH`. Die Ermittlung der Terminalgröße berücksichtigt Betriebssystem und Perl-Architektur. Prüfe nach einer Größenänderung oder nach `screen -r` die rechte Nickliste und die Maus mit `/matrix doctor`. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
+
+[Versionshinweise](release-5.7.1-de.md) · [Tests](testing-5.7.1.md)
 
 ## 5.7.0 FINAL · 2026-12-30
 
@@ -15,10 +29,6 @@ Nach **Esc** und einem Mausklick konnte eine SGR-Maussequenz in der Eingabe land
 [Versionshinweise](release-5.7.0-de.md) · [Tests](testing-5.7.0.md)
 
 Sehr lange Namen von Netzwerken oder Gesprächen stoppen die Protokollierung in MATRIX nicht mehr. Wartende Einträge anderer Gespräche bleiben erhalten. Bei Aktionen wie `* oper waves` bleibt der Nick sichtbar. MATRIX blendet vertrauliche Inhalte und mehrdeutige Formulierungen wie `secret recipe` weiterhin aus. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
-
-## Für 5.7.1 geplant
-
-Weitere Installationspfade für GNU Screen prüfen und die Terminalgröße mit systemspezifischen Konstanten ermitteln. Größenänderungen, Mausbedienung und das erneute Verbinden auf den Zielsystemen testen. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
 
 ## 5.6.0 HOTFIX · 2026-12-29
 
