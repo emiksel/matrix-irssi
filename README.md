@@ -42,6 +42,34 @@ Use `/matrix colours` to check the current mode. `/matrix colours 256` restores 
 
 The palettes keep separate colour choices. A factory reset leaves Irssi autolog unchanged.
 
+### How to enable 256 colours in PuTTY / KiTTY
+
+**Option 1 — Standard configuration**
+
+1. Open PuTTY / KiTTY.
+2. Go to **Connection → Data**.
+3. Find **Terminal-type string** and set it to:
+
+```text
+xterm-256color
+```
+
+**Option 2 — Recommended for GNU Screen**
+
+1. Open PuTTY / KiTTY.
+2. Go to **Connection → Data**.
+3. Find **Terminal-type string** and set it to:
+
+```text
+putty-256color
+```
+
+This option may prevent unexpected window resizing when using `screen -r`.
+
+**Save your configuration**
+
+Go to **Session → Saved Sessions → Save** and reconnect to your SSH server.
+
 ### [Terminal checks](docs/testing-5.9.0.md)
 
 Two local networks per client, 26 channels and 48,000 messages in each 20-minute RC14 run. See the report for redraw and timing limits.
