@@ -1,10 +1,28 @@
-# MATRIX 5.7.1 FINAL · Comandi
+# MATRIX 5.9.0 FINAL · Comandi
 
 [EN](commands.md) · [PL](commands-pl.md) · **IT** · [DE](commands-de.md)
 
-[Guida utente](user-guide-it.md) · [Mappa dei menu](menu-map-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.7.1-it.md)
+[Guida utente](user-guide-it.md) · [Mappa dei menu](menu-map-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md) · [Note di rilascio](release-5.9.0-it.md)
 
-**[5.7.1 FINAL](release-5.7.1-it.md)** · **Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi.
+## [5.9.0 FINAL](release-5.9.0-it.md) · Split View
+
+Fai clic destro su un canale nella barra laterale. **Sticky Vertical** lo fissa a sinistra e **Sticky Horizontal** in alto. Gli altri canali si aprono nel riquadro libero.
+
+```text
+/matrix split vertical
+/matrix split horizontal
+/matrix split sticky vertical 3
+/matrix split sticky horizontal 3
+/matrix split next
+/matrix split unstick
+/matrix split remember on
+/matrix split remember off
+/matrix split off
+```
+
+---
+
+**Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi.
 
 **Alt+← / Alt+→** scorre le conversazioni private in MATRIX. In Red Pill passa ciclicamente tra i canali a cui partecipi in ordine di numero, saltando Status e messaggi privati. Se il terminale intercetta i tasti, usa `/matrixnavleft` e `/matrixnavright`. Bozza e posizione del cursore restano associate alla conversazione anche per canali omonimi su reti diverse.
 
@@ -53,7 +71,7 @@ Esegui i comandi in Irssi sostituendo le destinazioni di esempio. `/matrixhelp`,
 | `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Transizioni e durata in ms (180–900) |
 | `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Effetti e digitazione in Screen |
 | `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Animazioni e lampo di digitazione in ms (20–120) |
-| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect off` · `/matrix effect on` | Sfondo del canale |
+| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect random` · `/matrix effect off` · `/matrix effect on` | Sfondo del canale |
 | `/rain status` · `/rain on` · `/rain off` · `/rain speed slow` · `/rain light` · `/rain colour ice` | Opzioni Rain |
 | `/matrix stars status` · `/matrix stars speed slow` · `/matrix stars brightness bright` · `/matrix stars frequency rare` · `/matrix stars density light` · `/matrix stars colour pink` | Opzioni Stars |
 | `/gaway Back in 10 minutes` · `/gaway off` | Attiva o disattiva Away su tutte le reti |

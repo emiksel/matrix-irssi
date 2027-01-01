@@ -1,10 +1,28 @@
-# MATRIX 5.7.1 FINAL · Commands
+# MATRIX 5.9.0 FINAL · Commands
 
 **EN** · [PL](commands-pl.md) · [IT](commands-it.md) · [DE](commands-de.md)
 
-[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.7.1.md)
+[User guide](user-guide.md) · [Menu map](menu-map.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md) · [Release notes](release-5.9.0.md)
 
-**[5.7.1 FINAL](release-5.7.1.md)** · **Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings.
+## [5.9.0 FINAL](release-5.9.0.md) · Split View
+
+Keep one channel in view while you browse another network. Right-click a joined channel in the desktop sidebar and choose **Sticky Vertical** to pin it on the left or **Sticky Horizontal** to pin it above the other conversation. Select another channel to change the free pane.
+
+```text
+/matrix split vertical
+/matrix split horizontal
+/matrix split sticky vertical 3
+/matrix split sticky horizontal 3
+/matrix split next
+/matrix split unstick
+/matrix split remember on
+/matrix split remember off
+/matrix split off
+```
+
+---
+
+**Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings.
 
 **Alt+← / Alt+→** cycles through private conversations in MATRIX. In Red Pill it wraps through joined channels in window-number order, skipping Status and PMs. Use `/matrixnavleft` and `/matrixnavright` if your terminal intercepts the keys. Drafts and cursor positions stay with their conversations, even on identically named channels on different networks.
 
@@ -53,7 +71,7 @@ Run commands in Irssi. Replace example targets. `/matrixhelp`, `/matrix help` an
 | `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Transitions and duration in ms (180–900) |
 | `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Screen effects and typing |
 | `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Global motion and typing flash in ms (20–120) |
-| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect off` · `/matrix effect on` | Channel background |
+| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect random` · `/matrix effect off` · `/matrix effect on` | Channel background |
 | `/rain status` · `/rain on` · `/rain off` · `/rain speed slow` · `/rain light` · `/rain colour ice` | Rain settings |
 | `/matrix stars status` · `/matrix stars speed slow` · `/matrix stars brightness bright` · `/matrix stars frequency rare` · `/matrix stars density light` · `/matrix stars colour pink` | Stars settings |
 | `/gaway Back in 10 minutes` · `/gaway off` | Set or clear Away on all networks |

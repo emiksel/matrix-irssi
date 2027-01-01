@@ -1,10 +1,18 @@
 # MATRIX development roadmap
 
-[5.7.1 FINAL](docs/release-5.7.1.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 31 December 2026
+[5.9.0 FINAL](docs/release-5.9.0.md) · [Changelog](CHANGELOG.md) · [Documentation](docs/README.md) · Updated 1 January 2027
 
 [EN](docs/roadmap.md) · [PL](docs/roadmap-pl.md) · [IT](docs/roadmap-it.md) · [DE](docs/roadmap-de.md)
 
 <a id="planned-for-571"></a>
+
+## 5.9.0 FINAL · 2027-01-01
+
+Keep one channel in view while you browse another network. Right-click a joined channel in the desktop sidebar and choose **Sticky Vertical** to pin it on the left or **Sticky Horizontal** to pin it above the other conversation. Select another channel to change the free pane.
+
+**Alt+S** or a click in the conversation moves the input field. Check the network and channel beside it before sending. Each conversation keeps its own draft and cursor position. **Tab** stays with Irssi for nickname completion. Existing custom Meta+S bindings take priority.
+
+**Effects** now has separate channel and sidebar settings. Choose Fireflies, Cyber Dust, Embers, Meteors, DNA, Glitch, Rain, Stars or Random.
 
 ## Released in 5.7.1 FINAL
 

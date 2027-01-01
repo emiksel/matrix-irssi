@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.9.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.9.0) · 1 January 2027
+
+Keep one channel in view while you browse another network. Right-click a joined channel in the desktop sidebar and choose **Sticky Vertical** to pin it on the left or **Sticky Horizontal** to pin it above the other conversation. Select another channel to change the free pane.
+
+**Alt+S** or a click in the conversation moves the input field. Check the network and channel beside it before sending. Each conversation keeps its own draft and cursor position. **Tab** stays with Irssi for nickname completion. Existing custom Meta+S bindings take priority.
+
+**Effects** now has separate channel and sidebar settings. Choose Fireflies, Cyber Dust, Embers, Meteors, DNA, Glitch, Rain, Stars or Random.
+
+[Split controls and fixes](docs/release-5.9.0.md) · [Test report](docs/testing-5.9.0.md)
+
 ## [5.7.1 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.1) · 31 December 2026
 
 **[Native Irssi logging](docs/user-guide.md#ch-26)** · Menu → System → Logs → Logging now controls `/set autolog ON` and `/set autolog OFF`. MATRIX no longer creates a second archive or replaces ordinary messages with `[redacted]`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)

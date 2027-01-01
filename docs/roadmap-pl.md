@@ -2,7 +2,11 @@
 
 [EN](roadmap.md) · **PL** · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Opis wydania](release-5.7.1-pl.md) · [Mapa menu](menu-map-pl.md) · [Mapa skryptu](source-map-pl.md) · [CHANGELOG](../CHANGELOG.md)
+[Opis wydania](release-5.9.0-pl.md) · [Mapa menu](menu-map-pl.md) · [Mapa skryptu](source-map-pl.md) · [CHANGELOG](../CHANGELOG.md)
+
+## [5.9.0 FINAL](release-5.9.0-pl.md) · 2027-01-01
+
+Kliknij prawym przyciskiem kanał na bocznej liście. **Sticky Vertical** przypina go po lewej, a **Sticky Horizontal** u góry. Kolejne kanały otwierają się w wolnym panelu.
 
 <a id="plan-na-571"></a>
 

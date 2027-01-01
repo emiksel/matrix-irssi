@@ -6,25 +6,25 @@
 
 - **Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings. [Logging guide](user-guide.md#ch-26)
 - **GNU Screen** · MATRIX checks additional installation directories and trusted absolute entries in `PATH`. Terminal sizing uses the operating system and Perl architecture. After resizing or reattaching with `screen -r`, check the right nicklist and mouse with `/matrix doctor`.
-- [See the tested terminal configurations](testing-5.7.1.md) before reporting a display issue.
+- [See the tested terminal configurations](testing-5.9.0.md) before reporting a display issue.
 
 ## First launch
 
 1. Install Irssi with Perl support and a terminal that supports mouse reporting. GNU Screen provides the embedded right-hand nicklist. The sidebar works independently.
 2. Follow the [verified installation steps](../README.md#install). If you already have this repository, you can instead install the root script directly using the commands below.
-3. Start Irssi in GNU Screen, run `/script load matrix-5.7.1.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
+3. Start Irssi in GNU Screen, run `/script load matrix-5.9.0.pl`, then `/matrix doctor`. Check the detected terminal, colours, mouse and Screen status.
 4. Connect to a network using your usual Irssi setup, then join a channel. Open `/matrix menu` or select **Menu** at the top of the sidebar.
 
 From the repository root, for a new installation with Irssi's default configuration directory, run the following in a shell.
 
 ```sh
 sha256sum -c SHA256SUMS &&
-install -Dm644 matrix-5.7.1.pl "$HOME/.irssi/scripts/matrix-5.7.1.pl"
+install -Dm644 matrix-5.9.0.pl "$HOME/.irssi/scripts/matrix-5.9.0.pl"
 ```
 
 If you use Irssi's `--home` option, substitute your scripts directory throughout. Keep the script on disk. Its loader reopens the same file to compile the embedded Perl code.
 
-## [5.7.1 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.1) · 31 December 2026
+## Native logging since 5.7.1
 
 Check `/set autolog_path` for the file names, `/set autolog_level` for message types and `/set autolog_ignore_targets` for exclusions. Review these settings before enabling logging. Hidden channels, PMs and messages received during Privacy may be recorded. MATRIX no longer masks words or credentials in message text. Review separately opened logs with `/log`. They can continue when autolog is off.
 
@@ -108,7 +108,7 @@ Once the manual load works, run this once in your shell.
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.7.1.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.1.pl"
+ln -s ../matrix-5.9.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.9.0.pl"
 ```
 
 To stop automatic loading, remove only that link. To unload the running copy, run `/script list`, then `/script unload NAME` using the MATRIX name shown in that list. Your saved profiles remain on disk.

@@ -1,14 +1,40 @@
-# MATRIX 5.7.1 FINAL · Mappa dei menu
+# MATRIX 5.9.0 FINAL · Mappa dei menu
 
 [EN](menu-map.md) · [PL](menu-map-pl.md) · **IT** · [DE](menu-map-de.md)
 
 [Guida utente](user-guide-it.md) · [Comandi](commands-it.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Piano di sviluppo](roadmap-it.md) · [Mappa dello script](source-map-it.md)
 
+## [5.9.0 FINAL](release-5.9.0-it.md) · Split View
+
+Fai clic destro su un canale nella barra laterale. **Sticky Vertical** lo fissa a sinistra e **Sticky Horizontal** in alto. Gli altri canali si aprono nel riquadro libero.
+
+**Alt+S** o un clic nella conversazione sposta il campo di testo. Ogni conversazione conserva bozza e cursore. Controlla rete e canale prima di inviare. **Tab** completa i nick. Una combinazione Meta+S personalizzata ha la precedenza.
+
+**Unstick** mantiene i due riquadri. **Remove Split** torna alla vista singola senza lasciare i canali. **Remember Sticky** ricorda il canale fissato. **Stick Here** e **Replace Sticky** cambiano il canale fisso.
+
+**[x]** accanto a **[i]** agisce sulla conversazione attiva. **Leave channel** invia PART dopo la conferma predefinita. **Close PM** chiude la conversazione privata. Nel menu **[x]** chiude il menu.
+
+In **Effects** puoi configurare separatamente canale e barra laterale con Fireflies, Cyber Dust, Embers, Meteors, DNA, Glitch, Rain, Stars e Random.
+
+```text
+/matrix split vertical
+/matrix split horizontal
+/matrix split sticky vertical 3
+/matrix split sticky horizontal 3
+/matrix split next
+/matrix split unstick
+/matrix split remember on
+/matrix split remember off
+/matrix split off
+```
+
+---
+
 **Desktop** · La freccia indica la finestra attiva. [i] riguarda il canale, Menu le preferenze generali. In basso nella barra trovi REMINDER a sinistra e Privacy a destra. Usa Prev e Next negli spazi ridotti. Allarga il terminale se il pannello scompare.
 
 [Mobile · SSH](user-guide-it.md#mobile) · [Typing Effects](user-guide-it.md#menu-typing-options) · [Divider](user-guide-it.md#menu-nicklist-divider)
 
-**[5.7.1 FINAL](release-5.7.1-it.md)** · **Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi.
+**Aggiornamento dalla 5.7.0** · Controlla `/matrix logs status`. MATRIX usa ora l’impostazione globale `autolog` di Irssi. Se prima solo MATRIX registrava le chat, controlla quali conversazioni includere e usa `/matrix logs on` per continuare la registrazione. Con `/save` salvi le impostazioni di Irssi.
 
 | Opzione | 256 Colours | ANSI 16 |
 | --- | --- | --- |
@@ -102,9 +128,13 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
     - [Effects](user-guide-it.md#menu-effects)
         - Motion · On / Off
         - **CHANNEL EFFECTS**
-            - Mode · Rain / Stars / Off
+            - Mode · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
             - Rain → Colour / Speed / Density
             - Stars → Colour / Brightness / Frequency / Twinkle speed / Star density
+            - More effects / Random settings
+        - **SIDEBAR EFFECTS**
+            - Mode · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
+            - Rain / Stars / More effects / Random settings
         - **WINDOW TRANSITIONS**
             - Mode · Window / Join / Off
             - Colour
@@ -169,7 +199,7 @@ Nicklist riunisce visualizzazione, ordine, larghezza e colori dei ruoli. Scegli 
     - [Privacy](user-guide-it.md#menu-privacy-options) · [Automazione](user-guide-it.md#ch-23)
         - **PRIVACY**
             - Privacy
-            - Effect · rain / stars / off
+            - Effect · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
         - **AUTOMATION**
             - Privacy Timer · off / 5 / 10 / 15 / 30 / 60
             - Auto Privacy · off / 5 / 10 / 15 / 30 / 60

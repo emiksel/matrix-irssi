@@ -4,7 +4,7 @@
 
 ## Inbox
 
-The Inbox collects private messages and mentions across networks. The images here illustrate earlier versions. Use the [5.7.1 menu map](menu-map.md) for the current controls.
+The Inbox collects private messages and mentions across networks. The images here illustrate earlier versions. Use the [5.9.0 menu map](menu-map.md) for the current controls.
 
 ![MATRIX Inbox showing conversations and mentions](media/inbox.gif)
 

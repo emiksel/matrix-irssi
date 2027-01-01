@@ -1,14 +1,40 @@
-# MATRIX 5.7.1 FINAL · Menu map
+# MATRIX 5.9.0 FINAL · Menu map
 
 **EN** · [PL](menu-map-pl.md) · [IT](menu-map-it.md) · [DE](menu-map-de.md)
 
 [User guide](user-guide.md) · [Commands](commands.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Roadmap](roadmap.md) · [Source map](source-map.md)
 
+## [5.9.0 FINAL](release-5.9.0.md) · Split View
+
+Keep one channel in view while you browse another network. Right-click a joined channel in the desktop sidebar and choose **Sticky Vertical** to pin it on the left or **Sticky Horizontal** to pin it above the other conversation. Select another channel to change the free pane.
+
+**Alt+S** or a click in the conversation moves the input field. Check the network and channel beside it before sending. Each conversation keeps its own draft and cursor position. **Tab** stays with Irssi for nickname completion. Existing custom Meta+S bindings take priority.
+
+**Unstick** leaves two independent panes open. **Remove Split** returns to a single view without leaving either channel. **Remember Sticky** saves the pin preference. Use **Stick Here** or **Replace Sticky** to choose a different anchor.
+
+The **[x]** beside **[i]** acts on the active conversation. **Leave channel** sends PART after confirmation with default settings. **Close PM** closes the query. Inside a menu, **[x]** closes the menu.
+
+**Effects** now has separate channel and sidebar settings. Choose Fireflies, Cyber Dust, Embers, Meteors, DNA, Glitch, Rain, Stars or Random.
+
+```text
+/matrix split vertical
+/matrix split horizontal
+/matrix split sticky vertical 3
+/matrix split sticky horizontal 3
+/matrix split next
+/matrix split unstick
+/matrix split remember on
+/matrix split remember off
+/matrix split off
+```
+
+---
+
 **Desktop** · The arrow marks the active window. Open [i] on a channel. Menu holds global preferences. REMINDER appears at bottom left and Privacy at bottom right of the sidebar. On small terminals follow Prev and Next. Widen the terminal if a panel disappears.
 
 [Mobile · SSH](user-guide.md#mobile) · [Typing Effects](user-guide.md#menu-typing-options) · [Divider](user-guide.md#menu-nicklist-divider)
 
-**[5.7.1 FINAL](release-5.7.1.md)** · **Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings.
+**Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings.
 
 | Control | 256 Colours | ANSI 16 |
 | --- | --- | --- |
@@ -102,9 +128,13 @@ Nicklist groups display, order, width and rank colours. Select Activity under Ni
     - [Effects](user-guide.md#menu-effects)
         - Motion · On / Off
         - **CHANNEL EFFECTS**
-            - Mode · Rain / Stars / Off
+            - Mode · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
             - Rain → Colour / Speed / Density
             - Stars → Colour / Brightness / Frequency / Twinkle speed / Star density
+            - More effects / Random settings
+        - **SIDEBAR EFFECTS**
+            - Mode · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
+            - Rain / Stars / More effects / Random settings
         - **WINDOW TRANSITIONS**
             - Mode · Window / Join / Off
             - Colour
@@ -169,7 +199,7 @@ Nicklist groups display, order, width and rank colours. Select Activity under Ni
     - [Privacy](user-guide.md#menu-privacy-options) · [Automation](user-guide.md#ch-23)
         - **PRIVACY**
             - Privacy
-            - Effect · rain / stars / off
+            - Effect · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
         - **AUTOMATION**
             - Privacy Timer · off / 5 / 10 / 15 / 30 / 60
             - Auto Privacy · off / 5 / 10 / 15 / 30 / 60

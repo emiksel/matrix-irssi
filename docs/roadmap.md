@@ -2,7 +2,11 @@
 
 **EN** · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · [DE](roadmap-de.md)
 
-[Release notes](release-5.7.1.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+[Release notes](release-5.9.0.md) · [Menu map](menu-map.md) · [Source map](source-map.md) · [CHANGELOG](../CHANGELOG.md)
+
+## [5.9.0 FINAL](release-5.9.0.md) · 2027-01-01
+
+Keep one channel in view while you browse another network. Right-click a joined channel in the desktop sidebar and choose **Sticky Vertical** to pin it on the left or **Sticky Horizontal** to pin it above the other conversation. Select another channel to change the free pane.
 
 <a id="planned-for-571"></a>
 

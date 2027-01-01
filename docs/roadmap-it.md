@@ -2,7 +2,11 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · **IT** · [DE](roadmap-de.md)
 
-[Note di rilascio](release-5.7.1-it.md) · [Mappa dei menu](menu-map-it.md) · [Mappa dello script](source-map-it.md) · [CHANGELOG](../CHANGELOG.md)
+[Note di rilascio](release-5.9.0-it.md) · [Mappa dei menu](menu-map-it.md) · [Mappa dello script](source-map-it.md) · [CHANGELOG](../CHANGELOG.md)
+
+## [5.9.0 FINAL](release-5.9.0-it.md) · 2027-01-01
+
+Fai clic destro su un canale nella barra laterale. **Sticky Vertical** lo fissa a sinistra e **Sticky Horizontal** in alto. Gli altri canali si aprono nel riquadro libero.
 
 <a id="in-programma-per-la-571"></a>
 

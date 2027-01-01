@@ -2,7 +2,11 @@
 
 [EN](roadmap.md) · [PL](roadmap-pl.md) · [IT](roadmap-it.md) · **DE**
 
-[Versionshinweise](release-5.7.1-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+[Versionshinweise](release-5.9.0-de.md) · [Menüübersicht](menu-map-de.md) · [Skriptübersicht](source-map-de.md) · [CHANGELOG](../CHANGELOG.md)
+
+## [5.9.0 FINAL](release-5.9.0-de.md) · 2027-01-01
+
+Klicke mit der rechten Maustaste auf einen Kanal in der Seitenleiste. **Sticky Vertical** fixiert ihn links, **Sticky Horizontal** oben. Weitere Kanäle öffnen sich im freien Bereich.
 
 <a id="für-571-geplant"></a>
 

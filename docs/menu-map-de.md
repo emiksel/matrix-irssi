@@ -1,14 +1,40 @@
-# MATRIX 5.7.1 FINAL · Menüübersicht
+# MATRIX 5.9.0 FINAL · Menüübersicht
 
 [EN](menu-map.md) · [PL](menu-map-pl.md) · [IT](menu-map-it.md) · **DE**
 
 [Benutzerhandbuch](user-guide-de.md) · [Befehle](commands-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md)
 
+## [5.9.0 FINAL](release-5.9.0-de.md) · Split View
+
+Klicke mit der rechten Maustaste auf einen Kanal in der Seitenleiste. **Sticky Vertical** fixiert ihn links, **Sticky Horizontal** oben. Weitere Kanäle öffnen sich im freien Bereich.
+
+Mit **Alt+S** oder einem Klick in den Chat wechselst du das Eingabefeld. Jeder Chat behält Entwurf und Cursorposition. Prüfe vor dem Senden Netzwerk und Kanal. **Tab** vervollständigt Nicknamen. Eigene Meta+S-Belegungen haben Vorrang.
+
+**Unstick** erhält beide Bereiche. **Remove Split** kehrt zur Einzelansicht zurück, ohne Kanäle zu verlassen. **Remember Sticky** merkt sich die Fixierung. **Stick Here** und **Replace Sticky** wechseln den fixierten Kanal.
+
+**[x]** neben **[i]** bezieht sich auf den aktiven Chat. **Leave channel** sendet nach der standardmäßigen Bestätigung PART. **Close PM** schließt das Privatgespräch. Im Menü schließt **[x]** das Menü.
+
+Unter **Effects** lassen sich Kanal und Seitenleiste getrennt einstellen. Zur Auswahl stehen Fireflies, Cyber Dust, Embers, Meteors, DNA, Glitch, Rain, Stars und Random.
+
+```text
+/matrix split vertical
+/matrix split horizontal
+/matrix split sticky vertical 3
+/matrix split sticky horizontal 3
+/matrix split next
+/matrix split unstick
+/matrix split remember on
+/matrix split remember off
+/matrix split off
+```
+
+---
+
 **Desktop** · Der Pfeil markiert das aktive Fenster. [i] gehört zum Kanal, Menu enthält die allgemeinen Einstellungen. Unten in der Leiste steht REMINDER links, Privacy rechts. Nutze Prev und Next bei wenig Platz. Verbreitere das Terminal, wenn die Leiste verschwindet.
 
 [Mobile · SSH](user-guide-de.md#mobile) · [Typing Effects](user-guide-de.md#menu-typing-options) · [Divider](user-guide-de.md#menu-nicklist-divider)
 
-**[5.7.1 FINAL](release-5.7.1-de.md)** · **Umstieg von 5.7.0** · Prüfe `/matrix logs status`. MATRIX verwendet jetzt die globale Irssi-Einstellung `autolog`. Falls bisher nur MATRIX deine Gespräche protokolliert hat, prüfe die Auswahl der Gespräche und aktiviere die Aufzeichnung mit `/matrix logs on`. Mit `/save` speicherst du deine Irssi-Einstellungen.
+**Umstieg von 5.7.0** · Prüfe `/matrix logs status`. MATRIX verwendet jetzt die globale Irssi-Einstellung `autolog`. Falls bisher nur MATRIX deine Gespräche protokolliert hat, prüfe die Auswahl der Gespräche und aktiviere die Aufzeichnung mit `/matrix logs on`. Mit `/save` speicherst du deine Irssi-Einstellungen.
 
 | Option | 256 Colours | ANSI 16 |
 | --- | --- | --- |
@@ -102,9 +128,13 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
     - [Effects](user-guide-de.md#menu-effects)
         - Motion · On / Off
         - **CHANNEL EFFECTS**
-            - Mode · Rain / Stars / Off
+            - Mode · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
             - Rain → Colour / Speed / Density
             - Stars → Colour / Brightness / Frequency / Twinkle speed / Star density
+            - More effects / Random settings
+        - **SIDEBAR EFFECTS**
+            - Mode · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
+            - Rain / Stars / More effects / Random settings
         - **WINDOW TRANSITIONS**
             - Mode · Window / Join / Off
             - Colour
@@ -169,7 +199,7 @@ Nicklist bündelt Anzeige, Sortierung, Breite und Rangfarben. Wähle Activity un
     - [Privacy](user-guide-de.md#menu-privacy-options) · [Automatisierung](user-guide-de.md#ch-23)
         - **PRIVACY**
             - Privacy
-            - Effect · rain / stars / off
+            - Effect · Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off
         - **AUTOMATION**
             - Privacy Timer · off / 5 / 10 / 15 / 30 / 60
             - Auto Privacy · off / 5 / 10 / 15 / 30 / 60

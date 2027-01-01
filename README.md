@@ -1,6 +1,6 @@
 # MATRIX for Irssi
 
-**5.7.1 FINAL** · [Download the script](https://github.com/emiksel/matrix-irssi/releases/download/v5.7.1/matrix-5.7.1.pl) · [Download the ZIP](https://github.com/emiksel/matrix-irssi/releases/download/v5.7.1/MATRIX-5.7.1-FINAL.zip) · [SHA256SUMS](https://github.com/emiksel/matrix-irssi/releases/download/v5.7.1/SHA256SUMS) · [Release notes](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.1) · [Website](https://matrixirc.org) · [Documentation](https://docs.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
+**5.9.0 FINAL** · [Download the script](https://github.com/emiksel/matrix-irssi/releases/download/v5.9.0/matrix-5.9.0.pl) · [Release notes](https://github.com/emiksel/matrix-irssi/releases/tag/v5.9.0) · [Website](https://matrixirc.org) · [Documentation](https://docs.matrixirc.org) · [Roadmap](https://roadmap.matrixirc.org) · [Issues](https://issues.matrixirc.org)
 
 MATRIX brings your networks, channels, private messages and reminders into one Irssi sidebar. Click a conversation to switch windows, open `[i]` to manage the current channel or use the Inbox to find a mention across networks.
 
@@ -8,19 +8,15 @@ MATRIX brings your networks, channels, private messages and reminders into one I
 
 [See the panels](docs/demo.md) · [Read the quick start](docs/quick-start.md) · [Visit the project website](https://matrixirc.org/)
 
-## [5.7.1 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.7.1) · 31 December 2026
+## [5.9.0 FINAL](https://github.com/emiksel/matrix-irssi/releases/tag/v5.9.0) · 1 January 2027
 
-**[Native Irssi logging](docs/user-guide.md#ch-26)** · Menu → System → Logs → Logging now controls `/set autolog ON` and `/set autolog OFF`. MATRIX no longer creates a second archive or replaces ordinary messages with `[redacted]`. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
+Keep one channel in view while you browse another network. Right-click a joined channel in the desktop sidebar and choose **Sticky Vertical** to pin it on the left or **Sticky Horizontal** to pin it above the other conversation. Select another channel to change the free pane.
 
-**Upgrading from 5.7.0** · Check `/matrix logs status`. MATRIX now uses Irssi’s global `autolog` setting. If only MATRIX used to record your chats, review the targets and enable `/matrix logs on` to continue recording. Use `/save` to persist your Irssi settings.
+**Alt+S** or a click in the conversation moves the input field. Check the network and channel beside it before sending. Each conversation keeps its own draft and cursor position. **Tab** stays with Irssi for nickname completion. Existing custom Meta+S bindings take priority.
 
-Check `/set autolog_path` for the file names, `/set autolog_level` for message types and `/set autolog_ignore_targets` for exclusions. Review these settings before enabling logging. Hidden channels, PMs and messages received during Privacy may be recorded. MATRIX no longer masks words or credentials in message text. Review separately opened logs with `/log`. They can continue when autolog is off.
+**Effects** now has separate channel and sidebar settings. Choose Fireflies, Cyber Dust, Embers, Meteors, DNA, Glitch, Rain, Stars or Random.
 
-**Reload** · With unchanged settings, `/reload` preserves Red Pill, drafts, window numbers, the last valid `/matrixundo` operation, colours and alignment. Compact menus keep the current page. The divider stayed clear in the reload tests. Changes saved on disk still apply.
-
-**GNU Screen** · MATRIX checks additional installation directories and trusted absolute entries in `PATH`. Terminal sizing uses the operating system and Perl architecture. After resizing or reattaching with `screen -r`, check the right nicklist and mouse with `/matrix doctor`. [#2](https://github.com/emiksel/matrix-irssi/issues/2)
-
-**Mouse input** · Clicking after Esc no longer leaves coordinates such as `0;126;28M` in the input line in the tested cases, including missing bindings and split reports. Irssi keeps its paste confirmation.
+[Split controls and fixes](docs/release-5.9.0.md) · [Test report](docs/testing-5.9.0.md)
 
 ### Copy a conversation
 
@@ -28,7 +24,7 @@ Press **Ctrl+R** in a channel or private conversation to use the full width of I
 
 **Alt+← / Alt+→** cycles through private conversations in MATRIX. In Red Pill it wraps through joined channels in window-number order, skipping Status and PMs. Use `/matrixnavleft` and `/matrixnavright` if your terminal intercepts the keys. Drafts and cursor positions stay with their conversations, even on identically named channels on different networks.
 
-[How to copy in Windows Terminal, PuTTY and KiTTY](docs/user-guide.md#red-pill) · [Factory settings](docs/user-guide.md#factory57) · [Release notes](docs/release-5.7.1.md)
+[How to copy in Windows Terminal, PuTTY and KiTTY](docs/user-guide.md#red-pill) · [Factory settings](docs/user-guide.md#factory57) · [Release notes](docs/release-5.9.0.md)
 
 ## On a phone or a narrow terminal
 
@@ -46,9 +42,9 @@ Use `/matrix colours` to check the current mode. `/matrix colours 256` restores 
 
 The palettes keep separate colour choices. A factory reset leaves Irssi autolog unchanged.
 
-### [Terminal checks](docs/testing-5.7.1.md)
+### [Terminal checks](docs/testing-5.9.0.md)
 
-The 30-minute comparison used Irssi 1.4.5 on Debian 13, directly and in GNU Screen 4.9.1. Native macOS, BSD and Windows terminals were outside this test.
+Two local networks per client, 26 channels and 48,000 messages in each 20-minute RC14 run. See the report for redraw and timing limits.
 
 ## Install
 
@@ -59,15 +55,15 @@ Use Irssi with Perl support and a UTF-8 terminal. For the right-hand nicklist, s
 Run the first block in a fresh directory in your shell. Verify the script before loading it. If you use `irssi --home`, adjust the configuration paths. Enable autorun only after a successful manual load.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.1/matrix-5.7.1.pl &&
-printf '%s\n' '800028aa2db154b1c2cd0e75a7e3405c647bb69f31824cbdf5d468f7427db2c9  matrix-5.7.1.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.7.1.pl "$HOME/.irssi/scripts/matrix-5.7.1.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.9.0/matrix-5.9.0.pl &&
+printf '%s\n' 'bbe8a077b87ab60ecaca55ceba2ebb593c9635a5c4c905e290d282bf82256e9a  matrix-5.9.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.9.0.pl "$HOME/.irssi/scripts/matrix-5.9.0.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.7.1.pl
+/script load matrix-5.9.0.pl
 /matrix doctor
 /matrix logs status
 /matrixhelp
@@ -77,7 +73,7 @@ install -Dm644 matrix-5.7.1.pl "$HOME/.irssi/scripts/matrix-5.7.1.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.7.1.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.1.pl"
+ln -s ../matrix-5.9.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.9.0.pl"
 ```
 
 ## Channel order, profiles and input
@@ -104,16 +100,16 @@ Pressing **Esc** just before a mouse click could insert a raw SGR mouse report i
 
 Back up the active profile with **Save As**. **Menu → Manage profiles → Factory reset → Reset default** replaces `default` in both palettes, turns off Auto Save and both Privacy timers, and resets note options. Other named profiles, notes, reminder times and Irssi autolog stay intact. `/matrix profile reset` applies immediately.
 
-[Full release notes](docs/release-5.7.1.md) · [Test report](docs/testing-5.7.1.md) · [Source map](docs/source-map.md)
+[Full release notes](docs/release-5.9.0.md) · [Test report](docs/testing-5.9.0.md) · [Source map](docs/source-map.md)
 
 ## Documentation
 
 | Language | Guide | Navigation | Commands | Code | Release | Roadmap |
 | --- | --- | --- | --- | --- | --- | --- |
-| English | [User guide](docs/user-guide.md) | [Menu map](docs/menu-map.md) | [Commands](docs/commands.md) | [Source map](docs/source-map.md) | [Release notes](docs/release-5.7.1.md) | [Roadmap](docs/roadmap.md) |
-| Polski | [Instrukcja obsługi](docs/user-guide-pl.md) | [Mapa Menu](docs/menu-map-pl.md) | [Polecenia](docs/commands-pl.md) | [Mapa skryptu](docs/source-map-pl.md) | [Opis wydania](docs/release-5.7.1-pl.md) | [Plan rozwoju](docs/roadmap-pl.md) |
-| Italiano | [Guida utente](docs/user-guide-it.md) | [Mappa dei menu](docs/menu-map-it.md) | [Comandi](docs/commands-it.md) | [Mappa dello script](docs/source-map-it.md) | [Note di rilascio](docs/release-5.7.1-it.md) | [Piano di sviluppo](docs/roadmap-it.md) |
-| Deutsch | [Benutzerhandbuch](docs/user-guide-de.md) | [Menüübersicht](docs/menu-map-de.md) | [Befehle](docs/commands-de.md) | [Skriptübersicht](docs/source-map-de.md) | [Versionshinweise](docs/release-5.7.1-de.md) | [Entwicklungsplan](docs/roadmap-de.md) |
+| English | [User guide](docs/user-guide.md) | [Menu map](docs/menu-map.md) | [Commands](docs/commands.md) | [Source map](docs/source-map.md) | [Release notes](docs/release-5.9.0.md) | [Roadmap](docs/roadmap.md) |
+| Polski | [Instrukcja obsługi](docs/user-guide-pl.md) | [Mapa Menu](docs/menu-map-pl.md) | [Polecenia](docs/commands-pl.md) | [Mapa skryptu](docs/source-map-pl.md) | [Opis wydania](docs/release-5.9.0-pl.md) | [Plan rozwoju](docs/roadmap-pl.md) |
+| Italiano | [Guida utente](docs/user-guide-it.md) | [Mappa dei menu](docs/menu-map-it.md) | [Comandi](docs/commands-it.md) | [Mappa dello script](docs/source-map-it.md) | [Note di rilascio](docs/release-5.9.0-it.md) | [Piano di sviluppo](docs/roadmap-it.md) |
+| Deutsch | [Benutzerhandbuch](docs/user-guide-de.md) | [Menüübersicht](docs/menu-map-de.md) | [Befehle](docs/commands-de.md) | [Skriptübersicht](docs/source-map-de.md) | [Versionshinweise](docs/release-5.9.0-de.md) | [Entwicklungsplan](docs/roadmap-de.md) |
 
 Menu section headings group the items below them. The text of controls is preserved in English to match Irssi. For project links, type `/matrixhelp` or `/matrix help`.
 

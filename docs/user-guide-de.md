@@ -1,10 +1,36 @@
-# MATRIX 5.7.1 FINAL · Benutzerhandbuch
+# MATRIX 5.9.0 FINAL · Benutzerhandbuch
 
 [EN](user-guide.md) · [PL](user-guide-pl.md) · [IT](user-guide-it.md) · **DE**
 
-[Menüübersicht](menu-map-de.md) · [Befehle](commands-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md) · [Versionshinweise](release-5.7.1-de.md)
+[Menüübersicht](menu-map-de.md) · [Befehle](commands-de.md) · [MATRIX](https://matrixirc.org/) · [GitHub](https://github.com/emiksel/matrix-irssi) · [Entwicklungsplan](roadmap-de.md) · [Skriptübersicht](source-map-de.md) · [Versionshinweise](release-5.9.0-de.md)
 
-**[5.7.1 FINAL](release-5.7.1-de.md)** · **Umstieg von 5.7.0** · Prüfe `/matrix logs status`. MATRIX verwendet jetzt die globale Irssi-Einstellung `autolog`. Falls bisher nur MATRIX deine Gespräche protokolliert hat, prüfe die Auswahl der Gespräche und aktiviere die Aufzeichnung mit `/matrix logs on`. Mit `/save` speicherst du deine Irssi-Einstellungen.
+## [5.9.0 FINAL](release-5.9.0-de.md) · Split View
+
+Klicke mit der rechten Maustaste auf einen Kanal in der Seitenleiste. **Sticky Vertical** fixiert ihn links, **Sticky Horizontal** oben. Weitere Kanäle öffnen sich im freien Bereich.
+
+Mit **Alt+S** oder einem Klick in den Chat wechselst du das Eingabefeld. Jeder Chat behält Entwurf und Cursorposition. Prüfe vor dem Senden Netzwerk und Kanal. **Tab** vervollständigt Nicknamen. Eigene Meta+S-Belegungen haben Vorrang.
+
+**Unstick** erhält beide Bereiche. **Remove Split** kehrt zur Einzelansicht zurück, ohne Kanäle zu verlassen. **Remember Sticky** merkt sich die Fixierung. **Stick Here** und **Replace Sticky** wechseln den fixierten Kanal.
+
+**[x]** neben **[i]** bezieht sich auf den aktiven Chat. **Leave channel** sendet nach der standardmäßigen Bestätigung PART. **Close PM** schließt das Privatgespräch. Im Menü schließt **[x]** das Menü.
+
+Unter **Effects** lassen sich Kanal und Seitenleiste getrennt einstellen. Zur Auswahl stehen Fireflies, Cyber Dust, Embers, Meteors, DNA, Glitch, Rain, Stars und Random.
+
+```text
+/matrix split vertical
+/matrix split horizontal
+/matrix split sticky vertical 3
+/matrix split sticky horizontal 3
+/matrix split next
+/matrix split unstick
+/matrix split remember on
+/matrix split remember off
+/matrix split off
+```
+
+---
+
+**Umstieg von 5.7.0** · Prüfe `/matrix logs status`. MATRIX verwendet jetzt die globale Irssi-Einstellung `autolog`. Falls bisher nur MATRIX deine Gespräche protokolliert hat, prüfe die Auswahl der Gespräche und aktiviere die Aufzeichnung mit `/matrix logs on`. Mit `/save` speicherst du deine Irssi-Einstellungen.
 
 [Kopieren und Einfügen in Red Pill](#red-pill) · [Werkseinstellungen](#factory57)
 
@@ -64,15 +90,15 @@ Du brauchst Irssi mit Perl und ein UTF-8-Terminal mit Mausunterstützung. Die in
 Führe die Shell-Befehle in einem leeren Verzeichnis aus. Prüfe die Prüfsumme vor der Installation. Lade das Skript in Irssi und prüfe die Diagnose. Aktiviere den Autostart erst nach einem erfolgreichen manuellen Start.
 
 ```sh
-curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.7.1/matrix-5.7.1.pl &&
-printf '%s\n' '800028aa2db154b1c2cd0e75a7e3405c647bb69f31824cbdf5d468f7427db2c9  matrix-5.7.1.pl' | sha256sum -c - &&
-install -Dm644 matrix-5.7.1.pl "$HOME/.irssi/scripts/matrix-5.7.1.pl"
+curl -fLO https://github.com/emiksel/matrix-irssi/releases/download/v5.9.0/matrix-5.9.0.pl &&
+printf '%s\n' 'bbe8a077b87ab60ecaca55ceba2ebb593c9635a5c4c905e290d282bf82256e9a  matrix-5.9.0.pl' | sha256sum -c - &&
+install -Dm644 matrix-5.9.0.pl "$HOME/.irssi/scripts/matrix-5.9.0.pl"
 ```
 
 **Irssi**
 
 ```text
-/script load matrix-5.7.1.pl
+/script load matrix-5.9.0.pl
 /matrix doctor
 /matrixhelp
 ```
@@ -81,7 +107,7 @@ install -Dm644 matrix-5.7.1.pl "$HOME/.irssi/scripts/matrix-5.7.1.pl"
 
 ```sh
 mkdir -p "$HOME/.irssi/scripts/autorun"
-ln -s ../matrix-5.7.1.pl "$HOME/.irssi/scripts/autorun/matrix-5.7.1.pl"
+ln -s ../matrix-5.9.0.pl "$HOME/.irssi/scripts/autorun/matrix-5.9.0.pl"
 ```
 
 <a name="ch-04"></a>
@@ -384,7 +410,7 @@ Führe die Befehle in Irssi mit deinen Zielen aus. `/matrixhelp`, `/matrix help`
 | `/matrix on` · `/matrix off` · `/matrix join` · `/matrix window` · `/matrix duration 400` | Übergänge und Dauer in ms (180–900) |
 | `/matrix screen on` · `/matrix screen off` · `/matrix screen input on` | Effekte und Eingabe in Screen |
 | `/matrix motion on` · `/matrix motion off` · `/matrix input on` · `/matrix input off` · `/matrix input test` · `/matrix input duration 60` | Animation und Tippblitz in ms (20–120) |
-| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect off` · `/matrix effect on` | Kanalhintergrund |
+| `/matrix effect rain` · `/matrix effect stars` · `/matrix effect random` · `/matrix effect off` · `/matrix effect on` | Kanalhintergrund |
 | `/rain status` · `/rain on` · `/rain off` · `/rain speed slow` · `/rain light` · `/rain colour ice` | Rain-Einstellungen |
 | `/matrix stars status` · `/matrix stars speed slow` · `/matrix stars brightness bright` · `/matrix stars frequency rare` · `/matrix stars density light` · `/matrix stars colour pink` | Stars-Einstellungen |
 | `/gaway Back in 10 minutes` · `/gaway off` | Away in allen Netzen setzen oder beenden |
@@ -462,7 +488,7 @@ Falls ein Chat die Seitenleiste ersetzt, notiere Netzwerk, Kanal, Fensternummern
 
 **Umstieg von 5.7.0** · Prüfe `/matrix logs status`. MATRIX verwendet jetzt die globale Irssi-Einstellung `autolog`. Falls bisher nur MATRIX deine Gespräche protokolliert hat, prüfe die Auswahl der Gespräche und aktiviere die Aufzeichnung mit `/matrix logs on`. Mit `/save` speicherst du deine Irssi-Einstellungen. [#1](https://github.com/emiksel/matrix-irssi/issues/1)
 
-[CHANGELOG](../CHANGELOG.md) · [5.7.1 FINAL](release-5.7.1-de.md)
+[CHANGELOG](../CHANGELOG.md) · [5.9.0 FINAL](release-5.9.0-de.md)
 
 ## Optionsverzeichnis
 
@@ -663,7 +689,7 @@ Schwarz auf Schwarz bleibt unsichtbar. Probiere Style oder eine helle Farbe aus.
 
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
-| Mode | Rain / Stars / Off · **Rain** | Dekorativen Kanaleffekt auswählen. Er gilt für aktive Kanalansichten. alleinige Änderungen der Rain- oder Stars-Einstellungen ändern den gewählten Effekt nicht. |
+| Mode | Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off · **Rain** | Dekorativen Kanaleffekt auswählen. Er gilt für aktive Kanalansichten. alleinige Änderungen der Rain- oder Stars-Einstellungen ändern den gewählten Effekt nicht. |
 | [Rain](#menu-rain-options) | Öffnet Untermenü | Farbe, Geschwindigkeit und Dichte des Regens einstellen. |
 | [Stars](#menu-star-options) | Öffnet Untermenü | Aussehen und Animation der Sterne einstellen. |
 
@@ -815,7 +841,7 @@ Unter Colour settings → Events bestimmen Join, Part und Quit die Grundfarben. 
 
 | Option | Werte / Standard | Funktion |
 | --- | --- | --- |
-| Effect | Rain / Stars / Off · **Rain** | `/matrix privacy effect stars` |
+| Effect | Rain / Stars / Fireflies / Cyber Dust / Embers / Meteors / DNA / Glitch / Random / Off · **Rain** | `/matrix privacy effect stars` |
 | Rain | Privacy | Colour / Speed / Density |
 | Stars | Privacy | Colour / Brightness / Frequency / Twinkle speed / Star density |
 | Clock | **HH:MM:SS** / HH:MM | Uhrzeit und Datum in Privacy · Colour / Date colour |

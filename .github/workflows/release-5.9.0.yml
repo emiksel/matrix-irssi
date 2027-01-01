@@ -1,0 +1,42 @@
+name: Publish MATRIX 5.9.0 FINAL
+
+on:
+  push:
+    branches: [main]
+    paths: ['matrix-5.9.0.pl']
+
+permissions:
+  contents: write
+
+concurrency: release-matrix-5.9.0
+
+jobs:
+  publish:
+    if: github.repository == 'emiksel/matrix-irssi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the script
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+      - name: Publish the new release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v5.9.0 >/dev/null 2>&1; then
+            echo "v5.9.0 already exists. Leaving it unchanged."
+            exit 0
+          fi
+          gh release create v5.9.0 matrix-5.9.0.pl \
+            --target "$GITHUB_SHA" --title "MATRIX 5.9.0 FINAL" \
+            --notes-file tools/release-5.9.0.md --latest
+          gh release view v5.9.0 --json tagName,assets,isDraft,isPrerelease,url --jq '.url, .assets[].name'
+          test "$(gh release view v5.9.0 --json assets --jq '.assets[].name')" = matrix-5.9.0.pl
+          gh release download v5.9.0 --pattern matrix-5.9.0.pl --dir "$RUNNER_TEMP/verify"
+          cmp matrix-5.9.0.pl "$RUNNER_TEMP/verify/matrix-5.9.0.pl"
